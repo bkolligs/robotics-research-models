@@ -1,8 +1,8 @@
 # Monthly mention trends
 
 `.github/workflows/monthly.yml` refreshes the full-text mention corpus on the
-first of each month at 12:30 UTC, targeting the previous UTC calendar month
-(e.g. December 1 catalogs November). It can also be started manually on `main`.
+20th of each month at 12:30 UTC, targeting the previous UTC calendar month
+(e.g. December 20 catalogs November). It can also be started manually on `main`.
 It synchronizes cached OAI-PMH metadata, resumes the persistent Modal pipeline, downloads
 the validated database, rebuilds the mention analysis, commits the yearly
 corpus and aggregate outputs, and dispatches the Pages workflow. Each monthly
@@ -69,8 +69,8 @@ analysis artifacts without committing the test corpus or publishing Pages.
 Test Volumes remain available for inspection after the run.
 
 To publish or retry a specific production month, dispatch with `-f month=2026-10`.
-This is useful when arXiv's approximately monthly bulk release is not yet
-available on the first. Do not set both `month` and `test_month`. October 2026
+This is useful when arXiv's approximately monthly bulk release arrives after
+the scheduled run. Do not set both `month` and `test_month`. October 2026
 was promoted from the validated test Volume `robotics-research-test-44467441721`;
 retain that Volume because the production catalog references its PDF/text files.
 
