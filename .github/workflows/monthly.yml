@@ -2,7 +2,7 @@ name: monthly trends update
 
 on:
   schedule:
-    - cron: "30 12 1 * *"
+    - cron: "30 12 20 * *"
   workflow_dispatch:
     inputs:
       month:
