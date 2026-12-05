@@ -125,7 +125,7 @@ DATASETS = {
     ),
     "furniturebench": (
         "FurnitureBench", "Robot demonstrations",
-        "https://clvrai.com/furniture-bench/",
+        "https://github.com/clvrai/furniture-bench",
         ("FurnitureBench", "Furniture Bench"),
     ),
     "something-something": (
