@@ -27,11 +27,17 @@
   <header>
     <p class="kicker">cs.RO mentions since January 2023</p>
     <h1>Robotics Research Roundup</h1>
-    <p class="lede">How popular are open robot models, and who makes them?</p>
+    <p class="lede">How robotics papers use policies, architectures, and training data.</p>
     <p class="note">Inspired by the <a href="https://dashboard.interconnects.ai/#arxiv-mentions">Interconnects arXiv-mentions</a> study.</p>
-    <p id="status" class="status">Loading…</p>
   </header>
 
+  <div class="roundup-tabs group" role="tablist" aria-label="Research roundup">
+    <button type="button" role="tab" id="policy-tab" aria-controls="policy-panel" aria-selected="true" data-panel="policy" class="on">Policy &amp; Architecture</button>
+    <button type="button" role="tab" id="datasets-tab" aria-controls="datasets-panel" aria-selected="false" data-panel="datasets" tabindex="-1">Datasets</button>
+  </div>
+
+  <main id="policy-panel" role="tabpanel" aria-labelledby="policy-tab">
+  <p id="status" class="status">Loading…</p>
   <section class="stats" id="stats"></section>
 
   <section class="controls">
@@ -184,18 +190,6 @@
     </details>
   </section>
 
-  <section aria-labelledby="citation-title">
-    <h2 id="citation-title">Cite this website</h2>
-    <button type="button" id="copy-citation">Copy BibTeX</button>
-    <span id="citation-status" class="note" role="status"></span>
-    <pre class="citation"><code id="citation-text">@misc{kolligs2026robotics,
-  author       = {Kolligs, Ben},
-  title        = {Robotics Research Roundup},
-  year         = {2026},
-  howpublished = {\url{https://bkolligs.github.io/robotics-research-models/}}
-}</code></pre>
-  </section>
-
   <section>
     <h2>Papers</h2>
     <div class="filters">
@@ -212,6 +206,70 @@
     <ul id="papers"></ul>
   </section>
 
+  </main>
+
+  <main id="datasets-panel" role="tabpanel" aria-labelledby="datasets-tab" hidden>
+    <p id="dataset-overview-status" class="status" role="status">Loading dataset survey…</p>
+    <section class="chart-card dataset-card" id="dataset-trends-section" aria-labelledby="dataset-trends-title">
+      <div class="chart-heading">
+        <h2 id="dataset-trends-title">Dataset mentions and training over time</h2>
+        <label id="dataset-trend-control" hidden>Dataset <select id="dataset-trend-select"></select></label>
+      </div>
+      <p class="note" id="dataset-trend-note">Monthly shares use all successfully scanned cs.RO papers.</p>
+      <div id="dataset-trend-chart"></div>
+      <p class="stack-detail" id="dataset-trend-detail" aria-live="polite" hidden></p>
+    </section>
+
+    <section class="chart-card dataset-card" aria-labelledby="dataset-rank-title">
+      <div class="chart-heading"><h2 id="dataset-rank-title">Most-used datasets</h2></div>
+      <p class="note" id="dataset-rank-note"></p>
+      <div id="dataset-rank-chart"></div>
+    </section>
+
+  <section id="dataset-usage" class="chart-card dataset-card" aria-labelledby="dataset-title">
+    <div class="chart-heading">
+      <h2 id="dataset-title">Training use by period</h2>
+      <div class="dataset-controls" id="dataset-controls" hidden>
+        <label>Training role
+          <select id="dataset-role">
+            <option value="all">All training uses</option>
+            <option value="post-training">Post-training and co-training</option>
+            <option value="transfer">Pretraining for downstream transfer</option>
+          </select>
+        </label>
+        <label>Group by
+          <select id="dataset-period">
+            <option value="year">Year</option>
+            <option value="quarter">Quarter</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <p id="dataset-status" class="note" role="status">Loading verified dataset uses…</p>
+    <div id="dataset-chart"></div>
+    <div id="dataset-evidence" aria-live="polite"></div>
+    <details class="method-details">
+      <summary>Dataset usage methodology</summary>
+      <p class="note">Counts use the paper’s first submission date. Each paper counts once per dataset, and may count for multiple datasets. Jev needs at least 70% probability for the training role and must identify a supporting excerpt. During the manual pilot, empty cells mean no documented examples in the pilot. In a complete Jev run, zero means no qualifying uses found.</p>
+      <p class="note">Publicly released data qualify when authors use them to train, adapt, or co-train a downstream robot policy, or pretrain a representation they then transfer to a downstream robot task. Human video and simulation data qualify. Citations, inherited checkpoint provenance, and evaluation-only use are excluded. Dataset pages provide release terms, including research restrictions where applicable.</p>
+      <p class="note"><a id="dataset-download" href="dataset-usage.json">Download the evidence records</a> · <a href="https://github.com/bkolligs/robotics-research-models/blob/main/docs/DATASET_USAGE.md">Full methodology</a></p>
+    </details>
+  </section>
+
+  </main>
+
+  <section aria-labelledby="citation-title">
+    <h2 id="citation-title">Cite this website</h2>
+    <button type="button" id="copy-citation">Copy BibTeX</button>
+    <span id="citation-status" class="note" role="status"></span>
+    <pre class="citation"><code id="citation-text">@misc{kolligs2026robotics,
+  author       = {Kolligs, Ben},
+  title        = {Robotics Research Roundup},
+  year         = {2026},
+  howpublished = {\url{https://bkolligs.github.io/robotics-research-models/}}
+}</code></pre>
+  </section>
+
   <footer>
     <a href="https://github.com/bkolligs/robotics-research-models">Source</a>
     · method notes in the repository README
@@ -221,6 +279,8 @@
   <script src="analysis.js"></script>
   <script src="architecture.js?v=date-spacing"></script>
   <script src="llm.js?v=date-spacing"></script>
+  <script src="roundup-tabs.js"></script>
+  <script src="dataset-usage.js"></script>
   <script src="evaluations.js"></script>
   <script src="lifecycle.js?v=date-spacing"></script>
 </body>

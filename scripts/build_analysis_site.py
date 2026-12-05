@@ -30,6 +30,25 @@ def check_plot_coverage(output, summary):
             or lifecycle['through'] != max(expected)):
         raise ValueError('Lifecycle plot does not cover the current scanned corpus')
 
+
+def copy_dataset_survey(output, target, summary):
+    expected = {month: row['papers_scanned'] for month, row in summary['monthly'].items()
+                if row['papers_scanned']}
+    catalog_hash = json.loads((output/'analysis_provenance.json').read_text())['database_sha256']
+    destination = target/'dataset-survey.json'
+    for name in ('summary.json', 'coverage.json'):
+        source = output/'dataset-survey'/name
+        if not source.is_file():
+            continue
+        dataset = json.loads(source.read_text())
+        coverage = {month: row['papers_scanned'] for month, row in dataset['monthly'].items()}
+        if dataset['source_database_sha256'] == catalog_hash and coverage == expected:
+            shutil.copyfile(source, destination)
+            return
+        print(f'Skipping dataset {name} from a different corpus snapshot')
+    destination.write_text('null\n')
+
+
 def main():
     output, site = ROOT/'output', ROOT/'site'
     summary = json.loads((output/'summary.json').read_text())
@@ -51,6 +70,7 @@ def main():
     shutil.copyfile(output/'papers.json',site/'data/papers.json')
     target=site/'analysis'
     target.mkdir(exist_ok=True)
+    copy_dataset_survey(output, target, summary)
     for name in ['summary.json','analysis_provenance.json','date_diagnostics.json','mentions.png','origin.png','coverage.csv']:
         shutil.copyfile(output/name,target/name)
     for path in output.glob('*_totals.csv'):
