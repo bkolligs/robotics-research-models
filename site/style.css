@@ -230,6 +230,7 @@ select { padding: 6px; border: 1px solid var(--line); background: var(--card); c
 .dataset-count:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 #dataset-evidence h3 { margin: 16px 0 8px; font-size: 1rem; }
 .dataset-papers { margin: 0; padding-left: 1.25rem; }
+.dataset-papers { max-height: 32rem; overflow: auto; }
 .dataset-papers li + li { margin-top: 12px; }
 .dataset-papers .note { margin: 5px 0; }
 
@@ -238,9 +239,6 @@ select { padding: 6px; border: 1px solid var(--line); background: var(--card); c
 #datasets-panel > .status { margin: 12px 0; }
 #datasets-panel .dataset-card:first-of-type { margin-top: 0; }
 #dataset-trend-note, #dataset-rank-note, #dataset-rank-chart { margin: 0 12px 12px; }
-.dataset-key { display: flex; flex-wrap: wrap; gap: 16px; margin: 8px 12px; font-size: .8rem; }
-.dataset-key span { display: inline-flex; align-items: center; gap: 6px; }
-.dataset-key .swatch { width: 20px; }
 .dataset-rank-list { display: grid; gap: 9px; list-style: none; padding: 0; margin: 0; }
 .dataset-rank-list li {
   display: grid;

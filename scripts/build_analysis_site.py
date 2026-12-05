@@ -3,6 +3,7 @@ import json
 import hashlib
 import os
 import shutil
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,6 +37,7 @@ def copy_dataset_survey(output, target, summary):
                 if row['papers_scanned']}
     catalog_hash = json.loads((output/'analysis_provenance.json').read_text())['database_sha256']
     destination = target/'dataset-survey.json'
+    corpus_destination = target/'dataset-corpus.jsonl'
     for name in ('summary.json', 'coverage.json'):
         source = output/'dataset-survey'/name
         if not source.is_file():
@@ -43,10 +45,27 @@ def copy_dataset_survey(output, target, summary):
         dataset = json.loads(source.read_text())
         coverage = {month: row['papers_scanned'] for month, row in dataset['monthly'].items()}
         if dataset['source_database_sha256'] == catalog_hash and coverage == expected:
+            if dataset.get('schema') == 2:
+                corpus_source = source.with_name('corpus.jsonl')
+                counts, seen = Counter(), set()
+                with corpus_source.open() as rows:
+                    for line in rows:
+                        paper = json.loads(line)
+                        if (paper['catalog_sha256'] != catalog_hash or paper['id'] in seen
+                                or paper['model'] != dataset['model']):
+                            raise ValueError('Dataset corpus has inconsistent source or duplicate paper IDs')
+                        seen.add(paper['id'])
+                        counts[paper['month']] += 1
+                if counts != expected:
+                    raise ValueError('Dataset corpus does not cover the current scanned corpus')
+                shutil.copyfile(corpus_source, corpus_destination)
+            else:
+                corpus_destination.unlink(missing_ok=True)
             shutil.copyfile(source, destination)
             return
         print(f'Skipping dataset {name} from a different corpus snapshot')
     destination.write_text('null\n')
+    corpus_destination.unlink(missing_ok=True)
 
 
 def main():

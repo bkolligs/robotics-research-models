@@ -1,9 +1,11 @@
 """Scan every cached cs.RO PDF extract in the catalog's source Volumes."""
 
+import sqlite3
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
+from functools import partial
 from pathlib import Path
-import sqlite3
 
 import modal
 
@@ -19,7 +21,7 @@ CACHE_VOLUME = "robotics-research-dataset-survey"
 def restore_cache(volume, cache):
     if cache.is_file():
         return
-    if not any(entry.path == cache.name for entry in volume.iterdir("/")):
+    if not any(entry.path.lstrip("/") == cache.name for entry in volume.iterdir("/")):
         return
     temporary = cache.with_suffix(".part")
     with temporary.open("wb") as handle:
@@ -31,7 +33,7 @@ def restore_cache(volume, cache):
 def save_cache(volume, cache):
     if not cache.is_file():
         return
-    with sqlite3.connect(cache) as db:
+    with closing(sqlite3.connect(cache)) as db:
         if db.execute("PRAGMA quick_check").fetchone() != ("ok",):
             raise ValueError("Dataset decision cache failed its integrity check")
     with volume.batch_upload(force=True) as upload:
@@ -92,11 +94,13 @@ def main(database: str = "", scan_only: bool = False, model: str = DEFAULT_MODEL
             print(f"Full-text scan shards ready: {len(shards)}/{len(batches)}", flush=True)
     cache = data / "dataset-jev.sqlite"
     cache_volume = modal.Volume.from_name(CACHE_VOLUME, create_if_missing=True) if persist_cache else None
+    checkpoint = None
     if cache_volume is not None:
         restore_cache(cache_volume, cache)
+        checkpoint = partial(save_cache, cache_volume, cache)
     try:
         write_result(catalog, shards, cache, output_dir() / "dataset-survey/summary.json",
-                     model, concurrency, scan_only)
+                     model, concurrency, scan_only, checkpoint)
     finally:
-        if cache_volume is not None:
-            save_cache(cache_volume, cache)
+        if checkpoint is not None:
+            checkpoint()

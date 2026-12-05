@@ -2,6 +2,7 @@
   const roleNames = {
     "post-training": "Post-training or co-training",
     transfer: "Pretraining for downstream transfer",
+    evaluation: "Evaluation on the dataset or its benchmark",
   };
   const controls = document.getElementById("dataset-controls");
   const role = document.getElementById("dataset-role");
@@ -14,22 +15,29 @@
   const trendNote = document.getElementById("dataset-trend-note");
   const trendChart = document.getElementById("dataset-trend-chart");
   const trendDetail = document.getElementById("dataset-trend-detail");
+  const rankSelect = document.getElementById("dataset-rank-select");
+
+  function matchesRole(stage, selection) {
+    return selection === "all" ? stage !== "evaluation" : stage === selection;
+  }
 
   function renderRank({datasets, papers}, complete) {
     const totals = new Map();
     for (const paper of papers) {
-      for (const datasetId of Object.keys(paper.datasets)) {
+      for (const [datasetId, stages] of Object.entries(paper.datasets)) {
+        if (!Object.keys(stages).some(stage => matchesRole(stage, rankSelect.value))) continue;
         totals.set(datasetId, (totals.get(datasetId) || 0) + 1);
       }
     }
     const ranks = [...totals.entries()].sort((a, b) =>
       b[1] - a[1] || datasets[a[0]].label.localeCompare(datasets[b[0]].label));
+    const roleLabel = rankSelect.value === "evaluation" ? "evaluation" : "training";
     document.getElementById("dataset-rank-note").textContent = complete
-      ? "Distinct papers with a Jev-supported training use across all periods and roles."
+      ? `Distinct papers with Jev-supported ${roleLabel} use across all periods.`
       : "Distinct papers with a documented training use in the manual pilot.";
     const rankChart = document.getElementById("dataset-rank-chart");
     if (!ranks.length) {
-      rankChart.innerHTML = '<p class="note">No qualifying training uses found.</p>';
+      rankChart.innerHTML = '<p class="note">No qualifying uses found.</p>';
       return;
     }
     rankChart.innerHTML = `<ol class="dataset-rank-list">${ranks.map(([id, count]) => `
@@ -38,26 +46,18 @@
         <span class="num">${count.toLocaleString()}</span></li>`).join("")}</ol>`;
   }
 
-  function renderTrend(survey, complete) {
-    const datasetId = trendSelect.value;
-    const label = survey.datasets[datasetId].label;
+  function renderTrend(survey, ids, hidden) {
+    const metric = trendSelect.value;
+    const label = trendSelect.selectedOptions[0].textContent;
     const months = Object.keys(survey.monthly).sort();
-    const usage = new Map();
-    for (const paper of survey.papers || []) {
-      if (Object.hasOwn(paper.datasets, datasetId)) {
-        usage.set(paper.month, (usage.get(paper.month) || 0) + 1);
-      }
-    }
-    const series = [{label: "Named in full text", color: "#7A5195", counts: months.map(
-      (month) => survey.monthly[month].mentions[datasetId] || 0,
-    )}];
-    if (complete) series.push({label: "Jev-supported training use", color: "#2258C3", counts: months.map(
-      (month) => usage.get(month) || 0,
-    )});
-    const rates = series.map(({counts}) => counts.map(
-      (count, i) => 100 * count / survey.monthly[months[i]].papers_scanned,
-    ));
-    const max = Math.max(0.25, Math.ceil(Math.max(...rates.flat()) * 4) / 4);
+    const series = ids.map((id, index) => {
+      const color = index < COLORS.length ? COLORS[index] : `hsl(${(index * 137.508) % 360} 60% 43%)`;
+      const counts = months.map(month => survey.monthly[month][metric]?.[id] || 0);
+      return {id, label: survey.datasets[id].label, color, counts,
+        rates: counts.map((count, i) => 100 * count / survey.monthly[months[i]].papers_scanned)};
+    });
+    const active = series.filter(item => !hidden.has(item.id));
+    const max = Math.ceil(Math.max(0.25, ...active.flatMap(item => item.rates)) * 4) / 4;
     const width = 1040, height = 330;
     const left = 60, right = 42, top = 22, bottom = 44;
     const span = width - left - right;
@@ -72,29 +72,30 @@
     for (const i of chartTickIndices(months.length, span, 3)) {
       axis.push(`<text x="${x(i)}" y="${height - 19}" text-anchor="middle">${escapeHtml(months[i])}</text>`);
     }
-    const lines = series.map(({label: seriesLabel, color, counts}, line) => {
-      const points = rates[line].map((value, i) => `${x(i)},${y(value)}`).join(" ");
-      const markers = counts.map((count, i) => {
+    const lines = active.slice().reverse().map(item => {
+      const points = item.rates.map((value, i) => `${x(i)},${y(value)}`).join(" ");
+      const last = item.counts.findLastIndex(count => count > 0);
+      const markers = item.counts.map((count, i) => {
+        if (!count) return "";
         const total = survey.monthly[months[i]].papers_scanned;
-        const detail = `${months[i]} · ${label} · ${seriesLabel} · ${count.toLocaleString()} of ${total.toLocaleString()} papers (${rates[line][i].toFixed(2)}%)`;
+        const detail = `${months[i]} · ${item.label} · ${label} · ${count.toLocaleString()} of ${total.toLocaleString()} papers (${item.rates[i].toFixed(2)}%)`;
         return `<circle class="trend-point dataset-trend-point" data-detail="${escapeAttr(detail)}"
-          aria-label="${escapeAttr(detail)}" tabindex="0" cx="${x(i)}" cy="${y(rates[line][i])}"
-          r="3.5" fill="${color}"><title>${escapeHtml(detail)}</title></circle>`;
+          aria-label="${escapeAttr(detail)}" tabindex="${i === last ? 0 : -1}" cx="${x(i)}" cy="${y(item.rates[i])}"
+          r="3.5" fill="${item.color}"><title>${escapeHtml(detail)}</title></circle>`;
       });
-      return `<polyline points="${points}" fill="none" stroke="${color}" stroke-width="2.5"/>${markers.join("")}`;
+      return `<polyline points="${points}" fill="none" stroke="${item.color}" stroke-width="2"/>${markers.join("")}`;
     });
     trendChart.innerHTML = `<div class="stack-scroll" tabindex="0" role="region" aria-label="Monthly dataset trends">
-      <svg viewBox="0 0 ${width} ${height}" aria-label="${escapeAttr(label)} monthly paper shares"
+      <svg viewBox="0 0 ${width} ${height}" aria-label="${escapeAttr(label)} by dataset and month"
         font-size="12" fill="#5c564c">${axis.join("")}${lines.join("")}</svg>
-      </div><div class="dataset-key">${series.map((item) =>
-        `<span><i class="swatch" style="background:${item.color}"></i>${item.label}</span>`).join("")}</div>`;
+      </div><div class="legend">${series.map(({id, label, color}) =>
+        `<button type="button" data-dataset-series="${escapeAttr(id)}" aria-pressed="${!hidden.has(id)}"
+          class="${hidden.has(id) ? "off" : ""}"><i class="swatch" style="background:${color}"></i>
+          <strong>${escapeHtml(label)}</strong></button>`).join("")}</div>`;
     trendDetail.hidden = false;
-    trendDetail.textContent = "Hover, tap, or focus a point for the monthly paper count.";
-    for (const point of trendChart.querySelectorAll("[data-detail]")) {
-      for (const event of ["mouseenter", "click", "focus"]) {
-        point.addEventListener(event, () => { trendDetail.textContent = point.dataset.detail; });
-      }
-    }
+    trendDetail.textContent = active.length
+      ? "Select a dataset in the legend to hide or show it. Hover or tap a point for the paper count."
+      : "Select a dataset in the legend to show its trend.";
   }
 
   function loadOverview(survey, complete) {
@@ -110,14 +111,29 @@
     ]));
     ids.sort((a, b) => totals[b] - totals[a] || survey.datasets[a].label.localeCompare(survey.datasets[b].label));
     overviewStatus.textContent = `${survey.papers_scanned.toLocaleString()} full-text cs.RO papers scanned for ${ids.length} named datasets through ${months.at(-1)}.` +
-      (complete ? ` Jev classified ${survey.candidate_pairs.toLocaleString()} paper–dataset pairs.` : " Jev classification is pending. Training charts show the manual pilot.");
-    trendNote.textContent = "Monthly shares use all successfully scanned cs.RO papers. Full-text matches include citations." +
-      (complete ? "" : " The training-use series will appear after Jev classification.");
-    trendSelect.innerHTML = ids.map((id) =>
-      `<option value="${escapeAttr(id)}">${escapeHtml(survey.datasets[id].label)}</option>`).join("");
+      (complete ? ` Jev classified ${survey.candidate_pairs.toLocaleString()} paper–dataset pairs.` : " Jev classification is pending. Usage charts show the manual training pilot.");
+    trendNote.textContent = "Monthly shares use all successfully scanned cs.RO papers. Full-text mentions include citations." +
+      (complete ? "" : " Training and evaluation trends will appear after Jev classification.");
     document.getElementById("dataset-trend-control").hidden = false;
-    trendSelect.addEventListener("change", () => renderTrend(survey, complete));
-    renderTrend(survey, complete);
+    const hidden = new Set();
+    trendSelect.addEventListener("change", () => renderTrend(survey, ids, hidden));
+    function showPoint(event) {
+      const point = event.target.closest("[data-detail]");
+      if (point) trendDetail.textContent = point.dataset.detail;
+    }
+    trendChart.addEventListener("pointerover", showPoint);
+    trendChart.addEventListener("focusin", showPoint);
+    trendChart.addEventListener("click", (event) => {
+      showPoint(event);
+      const toggle = event.target.closest("[data-dataset-series]");
+      if (!toggle) return;
+      const id = toggle.dataset.datasetSeries;
+      if (hidden.has(id)) hidden.delete(id);
+      else hidden.add(id);
+      renderTrend(survey, ids, hidden);
+      trendChart.querySelector(`[data-dataset-series="${CSS.escape(id)}"]`).focus({preventScroll: true});
+    });
+    renderTrend(survey, ids, hidden);
   }
 
   function periodIndex(month) {
@@ -133,7 +149,7 @@
     const count = papers.length;
     evidence.innerHTML = `
       <h3>${escapeHtml(dataset.label)} · ${label} · ${count} ${count === 1 ? "paper" : "papers"}</h3>
-      <ul class="dataset-papers">${papers.map(({paper, uses}) => `
+      <ul class="dataset-papers" tabindex="0" aria-label="Supporting papers">${papers.map(({paper, uses}) => `
         <li>
           <a href="https://arxiv.org/abs/${escapeAttr(paper.version)}">${escapeHtml(paper.title)}</a>
           <span class="meta">${escapeHtml(paper.month)}</span>
@@ -160,7 +176,7 @@
     const matchingPapers = new Set();
     for (const paper of papers) {
       for (const [datasetId, stages] of Object.entries(paper.datasets)) {
-        const uses = Object.entries(stages).filter(([stage]) => role.value === "all" || role.value === stage);
+        const uses = Object.entries(stages).filter(([stage]) => matchesRole(stage, role.value));
         if (!uses.length) continue;
         const key = `${datasetId}:${periodIndex(paper.month)}`;
         if (!cells.has(key)) cells.set(key, []);
@@ -173,7 +189,7 @@
     const scope = complete ? "Jev survey" : "Manual pilot";
     status.textContent = count
       ? `${scope} · ${count.toLocaleString()} cs.RO ${count === 1 ? "paper" : "papers"}. Select a count to see the supporting evidence.`
-      : `${scope} · No qualifying uses for this training role.`;
+      : `${scope} · No qualifying uses for this role.`;
     const max = Math.max(1, ...[...cells.values()].map((rows) => rows.length));
     chart.innerHTML = `
       <div class="table-wrap dataset-scroll" tabindex="0" role="region" aria-label="Dataset usage by first submission date">
@@ -216,19 +232,39 @@
     if (!response.ok) throw new Error(String(response.status));
     return response.json();
   });
-  readJson("analysis/dataset-survey.json").catch(() => null).then(async (survey) => {
-    const complete = Array.isArray(survey?.papers);
+  async function loadDatasetCharts() {
+    const survey = await readJson("analysis/dataset-survey.json").catch(() => null);
+    const complete = survey?.schema === 2 && Array.isArray(survey.papers);
     const data = complete ? survey : await readJson("dataset-usage.json");
     const months = complete ? Object.keys(survey.monthly) : data.papers.map((paper) => paper.month);
     loadOverview(survey, complete);
     renderRank(data, complete);
     render(data, complete, months);
     controls.hidden = !months.length;
-    if (complete) document.getElementById("dataset-download").href = "analysis/dataset-survey.json";
+    if (complete) {
+      document.getElementById("dataset-download").href = "analysis/dataset-survey.json";
+      document.getElementById("dataset-corpus-link").hidden = false;
+      document.getElementById("dataset-rank-control").hidden = false;
+      trendSelect.querySelector('[value="training"]').disabled = false;
+      for (const select of [trendSelect, rankSelect, role]) {
+        select.querySelector('[value="evaluation"]').disabled = false;
+      }
+      rankSelect.addEventListener("change", () => renderRank(data, complete));
+    }
     role.addEventListener("change", () => render(data, complete, months));
     period.addEventListener("change", () => render(data, complete, months));
-  }).catch(() => {
-    status.textContent = "Dataset usage records could not be loaded.";
-    overviewStatus.textContent = "Dataset survey could not be loaded.";
-  });
+  }
+
+  const panel = document.getElementById("datasets-panel");
+  function loadWhenVisible() {
+    if (panel.hidden) return;
+    observer.disconnect();
+    loadDatasetCharts().catch(() => {
+      status.textContent = "Dataset usage records could not be loaded.";
+      overviewStatus.textContent = "Dataset survey could not be loaded.";
+    });
+  }
+  const observer = new MutationObserver(loadWhenVisible);
+  observer.observe(panel, {attributes: true, attributeFilter: ["hidden"]});
+  loadWhenVisible();
 }

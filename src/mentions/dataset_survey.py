@@ -274,7 +274,7 @@ def coverage_summary(records, candidates, catalog_hash):
 
 
 def summarize(records, candidates, catalog_hash, cache_path, model, key, concurrency,
-              classifier=classify, corpus_path=None):
+              classifier=classify, corpus_path=None, checkpoint=None):
     jobs = []
     papers = {}
     decisions = defaultdict(dict)
@@ -327,6 +327,8 @@ def summarize(records, candidates, catalog_hash, cache_path, model, key, concurr
                     record_uses(paper, dataset, payload, decision)
                 if start == 0 or (start // concurrency) % 10 == 0:
                     print(f"Classified {start + len(batch):,}/{len(pending):,} uncached pairs", flush=True)
+                if checkpoint is not None and (start // concurrency + 1) % 50 == 0:
+                    checkpoint()
     if corpus_path is not None:
         write_corpus(corpus_path, records, decisions, catalog_hash, model)
     result = coverage_summary(records, candidates, catalog_hash)
@@ -356,7 +358,7 @@ def write_corpus(path, records, decisions, catalog_hash, model):
 
 
 def write_result(database: Path, shards: list[Path], cache: Path, output: Path, model: str,
-                 concurrency: int, scan_only: bool = False):
+                 concurrency: int, scan_only: bool = False, checkpoint=None):
     catalog_hash = database_sha256(database)
     records = catalog_records(database)
     candidates = load_candidates(shards, records, catalog_hash)
@@ -366,7 +368,7 @@ def write_result(database: Path, shards: list[Path], cache: Path, output: Path, 
     if scan_only:
         return
     result = summarize(records, candidates, catalog_hash, cache, model, os.getenv("TYPESAFE_API_KEY"),
-                       concurrency, corpus_path=output.with_name("corpus.jsonl"))
+                       concurrency, corpus_path=output.with_name("corpus.jsonl"), checkpoint=checkpoint)
     write_json(output, result)
     print(f"Wrote {len(result['papers']):,} usage papers from {result['papers_scanned']:,} scanned to {output}", flush=True)
 
@@ -374,7 +376,7 @@ def write_result(database: Path, shards: list[Path], cache: Path, output: Path, 
 def write_json(output: Path, result: dict):
     output.parent.mkdir(parents=True, exist_ok=True)
     temporary = output.with_suffix(".json.part")
-    temporary.write_text(json.dumps(result, ensure_ascii=False) + "\n")
+    temporary.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     temporary.replace(output)
 
 

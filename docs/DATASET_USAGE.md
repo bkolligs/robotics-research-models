@@ -1,9 +1,9 @@
 # Dataset usage survey
 
-The roundup’s **Datasets** tab shows monthly mention and training-use shares,
-ranks datasets by the number of papers using them, and links period counts to
-the evidence in individual papers. **Policy & Architecture** shows the model,
-baseline, and architecture analyses.
+The roundup’s **Datasets** tab shows monthly shares for every tracked dataset
+in one chart. Choose full-text mentions, training use, or evaluation use.
+Rankings and period counts link to the evidence in individual papers.
+**Policy & Architecture** shows the model, baseline, and architecture analyses.
 
 ## Corpus and evidence
 
@@ -19,9 +19,9 @@ and aliases can be added to the registry.
 An alias hit gives Jev a candidate. Mentions can include citations and
 benchmarks, and the complete set of named datasets depends on registry
 coverage. Jev receives the paper title and up to eight full-text windows
-around each dataset’s aliases, prioritizing excerpts with training language.
-A training role requires at least 70% probability and a selected supporting
-excerpt.
+around each dataset’s aliases, prioritizing excerpts about training and
+evaluation. Each role requires at least 70% probability and a selected
+supporting excerpt.
 
 - **Post-training and co-training.** The authors use the data to adapt an
   existing model, train a downstream robot policy, or co-train a policy for a
@@ -31,17 +31,37 @@ excerpt.
   or representation on the data and use the result in a downstream robot
   task. This includes transfer from human video and training on robot
   demonstrations generated from it.
+- **Evaluation.** The authors report their own evaluation on the dataset,
+  its test set, or its named benchmark tasks. Evidence for both training
+  and evaluation lets the same paper count in both views.
 
-Evaluation-only use, citations, inherited checkpoint provenance, copied
-results, and proposed experiments are excluded. A mixture and its components
-can each count when the evidence names them and establishes use.
+Citations, inherited checkpoint provenance, copied results, and proposed
+experiments are excluded from usage. A mixture and its components can
+each count when the evidence names them and establishes use.
 
 The counting unit is a versionless arXiv paper × dataset. The monthly
 denominator is all successfully scanned papers that month, including papers
 with no matching names. Papers are binned by first submission month and the
 evidence links lead to the available scanned revision. Each paper counts once
 per dataset, including when both training roles apply. The evidence chart
-can filter to one training role.
+can filter to one role. The combined training view counts a paper only
+once when both training roles qualify.
+
+## Historical backfill and monthly refresh
+
+The **Dataset survey backfill** Actions workflow reads the cumulative Modal
+catalog and uses the existing GitHub Actions `TYPESAFE_API_KEY`. It uploads
+the coverage, summary, and corpus as the `dataset-survey` artifact for
+preview. The existing monthly workflow runs the same survey on the newly
+merged catalog before publishing. Both jobs share a concurrency group and
+reuse the classifier checkpoint from the `robotics-research-dataset-survey`
+Modal Volume. Revised evidence, classifier instructions, or model versions
+generate new decisions.
+
+The assembled `corpus.jsonl` has one line per scanned paper, including
+papers with no dataset matches. Each named dataset entry contains the
+per-role probabilities and any accepted evidence. The chart summary uses
+the same source catalog hash and matching monthly coverage.
 
 ## Run and preview
 
@@ -63,8 +83,9 @@ With `TYPESAFE_API_KEY` configured, run the same command without
 `--scan-only`. It reuses the completed full-text shards and checkpoints Jev
 decisions in `data/dataset-jev.sqlite` keyed by evidence, instructions, and
 model. A complete run writes `output/dataset-survey/summary.json`, which
-replaces the pilot in the dataset charts. For a fresh snapshot, supply the
-new catalog explicitly and keep the Jev cache to reuse unchanged decisions.
+replaces the pilot in the dataset charts and writes `corpus.jsonl` next to it.
+For a fresh snapshot, supply the new catalog explicitly and keep the Jev
+cache to reuse unchanged decisions.
 
 To classify already downloaded shards without launching Modal, use:
 
