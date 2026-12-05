@@ -44,14 +44,36 @@ DATASETS = {
     "umi": (
         "UMI demonstrations (Chi et al.)", "Handheld gripper demonstrations",
         "https://huggingface.co/datasets/real-stanford/universal_manipulation_interface",
-        ("Universal Manipulation Interface", "original UMI dataset", "UMI dataset",
-         "UMI demonstrations", "cup-in-the-wild", "cup_in_the_wild"),
+        ("Universal Manipulation Interface", "original UMI dataset", "original UMI data",
+         "cup-in-the-wild", "cup_in_the_wild"),
     ),
     "hy-umi-10k": (
         "Hy-UMI-10K (public subset)", "Handheld gripper demonstrations",
         "https://huggingface.co/datasets/tencent/Hy-Embodied-0.5-VLA-Data",
         ("Hy-UMI-10K", "Hy-Embodied-0.5-VLA-Data"),
     ),
+    "umi-on-legs": (
+        "UMI on Legs demonstrations", "Handheld gripper demonstrations",
+        "https://github.com/real-stanford/umi-on-legs",
+        ("UMI on Legs",),
+    ),
+    "hifi-umi": (
+        "HiFi-UMI-2K", "Handheld gripper demonstrations",
+        "https://huggingface.co/datasets/simple-world-lab/HiFi-UMI-2K",
+        ("HiFi-UMI-2K", "HiFi-UMI"),
+    ),
+}
+DATASET_SCOPE = {
+    "umi": "Only the public demonstrations released by Chi et al. (2024), such as Cup in the Wild, "
+           "or data explicitly derived from those recordings. Generic UMI data, hardware, citation, "
+           "the UMI on Legs release, and independently recorded demonstrations do not establish use.",
+    "hy-umi-10k": "The Tencent release is a subset of Hy-UMI-10K. Count explicit use of the released "
+                 "subset or the entire named parent dataset that contains it. Generic UMI collection "
+                 "and inherited Hy-VLA checkpoint data do not establish use.",
+    "umi-on-legs": "Only demonstrations released with UMI on Legs or explicit derivatives of those "
+                   "recordings. Use of the controller, hardware, or data collected independently is insufficient.",
+    "hifi-umi": "Only the HiFi-UMI-2K release or use of the full collection that explicitly includes "
+                "the public release. Generic high-fidelity UMI data and unrelated target-task captures do not qualify.",
 }
 ROLES = {
     "post-training": (
@@ -218,13 +240,16 @@ def build_request(paper: dict, dataset: str, contexts: list[str], model: str) ->
             "type": "choice", "instructions": f"Select the best supporting excerpt. {instructions}",
             "criteria": choices,
         }
+    state = {
+        "guidance": GUIDANCE, "paper_title": paper["title"], "named_dataset": DATASETS[dataset][0],
+        "aliases": DATASETS[dataset][3],
+        "full_text_excerpts": {f"excerpt_{n}": text for n, text in enumerate(contexts, 1)},
+    }
+    if dataset in DATASET_SCOPE:
+        state["dataset_scope"] = DATASET_SCOPE[dataset]
     return {
         "model": model, "questions": questions,
-        "state": {
-            "guidance": GUIDANCE, "paper_title": paper["title"], "named_dataset": DATASETS[dataset][0],
-            "aliases": DATASETS[dataset][3],
-            "full_text_excerpts": {f"excerpt_{n}": text for n, text in enumerate(contexts, 1)},
-        },
+        "state": state,
     }
 
 
