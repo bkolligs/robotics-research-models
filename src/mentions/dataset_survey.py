@@ -62,6 +62,11 @@ DATASETS = {
         "https://huggingface.co/datasets/simple-world-lab/HiFi-UMI-2K",
         ("HiFi-UMI-2K", "HiFi-UMI"),
     ),
+    "fastumi-100k": (
+        "FastUMI-100K", "Handheld gripper demonstrations",
+        "https://huggingface.co/datasets/IPEC-COMMUNITY/FastUMI_100k_lerobot",
+        ("FastUMI-100K", "Fast-UMI-100K", "FastUMI_100K_lerobot", "FastUMI_100K"),
+    ),
     "fastumi-data": (
         "FastUMI-Data", "Handheld gripper demonstrations",
         "https://huggingface.co/datasets/IPEC-COMMUNITY/FastUMI-Data",
@@ -90,6 +95,8 @@ DATASET_SCOPE = {
                    "recordings. Use of the controller, hardware, or data collected independently is insufficient.",
     "hifi-umi": "Only the HiFi-UMI-2K release or use of the full collection that explicitly includes "
                 "the public release. Generic high-fidelity UMI data and unrelated target-task captures do not qualify.",
+    "fastumi-100k": "Only the FastUMI-100K release or explicit derivatives. Using FastUMI hardware, "
+                    "independently collecting data, or using the original FastUMI-Data release does not qualify.",
     "fastumi-data": "Only the original FastUMI-Data demonstrations or explicit derivatives. "
                     "Using FastUMI or FastUMI Pro hardware, collecting independent data, or using "
                     "the separate FastUMI-100K release does not establish use of this dataset.",
@@ -123,22 +130,40 @@ _UMI_SOURCE_REVIEWS = {
             "evidence": "The authors run Chi et al.'s in-the-wild cup rearrangement benchmark with the released policy on a quadruped, reporting 85% and 80% success with two odometry setups.",
         },
     },
-}
-_UMI_ON_LEGS_SOURCE_REVIEWS = {
-    "2604.07457v2": {
-        "post-training": {
-            "section": "Source review · Appendix F.1, In-Distribution (ID) Dataset",
-            "evidence": "The authors augment 1,090 cup and 101 tossing trajectories from the open UMI-on-Legs dataset to train their whole-body controller.",
-        },
-        "evaluation": {
-            "section": "Source review · §5.1 and Appendix F.2, Out-of-Distribution Datasets",
-            "evidence": "The authors report controller performance on out-of-distribution trajectories constructed from the training dataset, which contains augmented UMI-on-Legs recordings.",
+    "2610.37381v3": {
+        "transfer": {
+            "section": "Source review · §2.2.2, UMI Data, and Table 4",
+            "evidence": "The authors list Chi et al.'s original UMI release in the VLA training mixture and report downstream robot manipulation results.",
         },
     },
-    # The evaluated controller is UMI on Legs, but the 50 benchmark trajectories
-    # are independently generated. The paper does not attribute its separate
-    # in-distribution trajectories to the released UMI on Legs recordings.
-    "2610.01612v1": {},
+}
+_OTHER_SOURCE_REVIEWS = {
+    "umi-on-legs": {
+        "2604.07457v2": {
+            "post-training": {
+                "section": "Source review · Appendix F.1, In-Distribution (ID) Dataset",
+                "evidence": "The authors augment 1,090 cup and 101 tossing trajectories from the open UMI-on-Legs dataset to train their whole-body controller.",
+            },
+            "evaluation": {
+                "section": "Source review · §5.1 and Appendix F.2, Out-of-Distribution Datasets",
+                "evidence": "The authors report controller performance on out-of-distribution trajectories constructed from the training dataset, which contains augmented UMI-on-Legs recordings.",
+            },
+        },
+        # ReCo generates its benchmark trajectories independently.
+        "2610.01612v1": {},
+    },
+    "fastumi-data": {
+        # Self-Labeled Preference Transfer collects its own demonstrations using the hardware.
+        "2610.38000v1": {},
+    },
+    "fastumi-100k": {
+        "2610.37381v3": {
+            "transfer": {
+                "section": "Source review · §2.2.2, UMI Data, and Table 4",
+                "evidence": "The authors include 83,648 FastUMI-100K trajectories in their VLA training mixture and report downstream robot manipulation results.",
+            },
+        },
+    },
 }
 _UMI_RELEASE_EVIDENCE = re.compile(
     r"\b(?:(?:original|released|public|published)\s+umi\s+(?:data(?:set)?|demonstrations)"
@@ -404,8 +429,8 @@ def summarize(records, candidates, catalog_hash, cache_path, model, key, concurr
         uses = accepted_uses(payload, decision)
         if dataset == "umi":
             uses = review_original_umi(paper["version"], uses)
-        elif dataset == "umi-on-legs":
-            uses = _UMI_ON_LEGS_SOURCE_REVIEWS.get(paper["version"], uses)
+        else:
+            uses = _OTHER_SOURCE_REVIEWS.get(dataset, {}).get(paper["version"], uses)
         decisions[paper["id"]][dataset] = {
             "model": decision.get("model_returned"),
             "roles": {

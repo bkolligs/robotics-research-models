@@ -65,6 +65,7 @@ class CorpusDatasetSurveyTests(unittest.TestCase):
         self.assertEqual(review_original_umi("2402.10329v2", {}), {})
         self.assertEqual(set(review_original_umi("2407.10353v1", generic)), {"evaluation"})
         self.assertEqual(review_original_umi("2407.10353v2", generic), {})
+        self.assertEqual(set(review_original_umi("2610.37381v3", {})), {"transfer"})
 
     def test_full_text_scan_and_evidence_gated_classification(self):
         from tempfile import TemporaryDirectory
@@ -83,6 +84,7 @@ class CorpusDatasetSurveyTests(unittest.TestCase):
             set(candidate_contexts("We compare Fast-UMI, ManiWAV, and 10Kh-RealOmin-OpenData.")),
             {"fastumi-data", "maniwav", "jianzhi-10k"},
         )
+        self.assertEqual(set(candidate_contexts("FastUMI-100K contains demonstrations.")), {"fastumi-100k"})
         records = [
             {"id": "1", "version": "1v1", "title": "Training with DROID", "month": "2025-01", "full_text_path": "1.txt"},
             {"id": "2", "version": "2v1", "title": "No named dataset", "month": "2025-02", "full_text_path": "2.txt"},

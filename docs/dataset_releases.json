@@ -59,6 +59,9 @@
   "hifi-umi": {
     "released": "2026-07-28", "source": "https://arxiv.org/abs/2607.25895v1", "intro_paper_ids": ["2607.25895"]
   },
+  "fastumi-100k": {
+    "released": "2025-10-09", "source": "https://arxiv.org/abs/2510.08022v1", "intro_paper_ids": ["2510.08022"]
+  },
   "fastumi-data": {
     "released": "2024-09-29", "source": "https://arxiv.org/abs/2409.19499v1", "intro_paper_ids": ["2409.19499"]
   },

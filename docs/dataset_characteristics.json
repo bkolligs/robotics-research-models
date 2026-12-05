@@ -180,6 +180,13 @@
       "note": "The LeRobot release contains camera video, task text, and pose and gripper fields for both arms with frame validity masks.",
       "sources": {"LeRobot schema and release": "https://huggingface.co/datasets/simple-world-lab/HiFi-UMI-2K"}
     },
+    "fastumi-100k": {
+      "collection": ["umi"],
+      "observations": ["rgb", "tool-pose", "language"],
+      "actions": ["end-effector", "gripper"],
+      "note": "The LeRobot release includes image streams, pose trajectories, gripper motion and task labels.",
+      "sources": {"LeRobot release": "https://huggingface.co/datasets/IPEC-COMMUNITY/FastUMI_100k_lerobot", "Collection paper": "https://arxiv.org/html/2510.08022"}
+    },
     "fastumi-data": {
       "collection": ["umi"],
       "observations": ["rgb", "tool-pose"],
