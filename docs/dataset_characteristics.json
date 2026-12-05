@@ -179,6 +179,27 @@
       "actions": ["end-effector", "gripper"],
       "note": "The LeRobot release contains camera video, task text, and pose and gripper fields for both arms with frame validity masks.",
       "sources": {"LeRobot schema and release": "https://huggingface.co/datasets/simple-world-lab/HiFi-UMI-2K"}
+    },
+    "fastumi-data": {
+      "collection": ["umi"],
+      "observations": ["rgb", "tool-pose"],
+      "actions": ["end-effector", "gripper"],
+      "note": "Handheld observations include camera images and independently tracked end-effector poses. The demonstrations pair those poses with gripper opening.",
+      "sources": {"Original demonstration release": "https://huggingface.co/datasets/IPEC-COMMUNITY/FastUMI-Data", "Collection paper": "https://arxiv.org/abs/2409.19499"}
+    },
+    "maniwav": {
+      "collection": ["umi"],
+      "observations": ["rgb", "audio", "tool-pose"],
+      "actions": ["end-effector", "gripper"],
+      "note": "A contact microphone records synchronized audio with wrist video. The UMI-derived interface records gripper pose and width for policy training.",
+      "sources": {"Dataset and project": "https://mani-wav.github.io/", "Data collection and policy interface": "https://arxiv.org/html/2406.19464v2"}
+    },
+    "jianzhi-10k": {
+      "collection": ["umi"],
+      "observations": ["rgb", "tool-pose"],
+      "actions": ["end-effector", "gripper"],
+      "note": "GenDAS gripper recordings include camera images, tracked end-effector poses and gripper opening. The release includes bimanual demonstrations.",
+      "sources": {"Published release and schema": "https://huggingface.co/datasets/genrobot2025/10Kh-RealOmin-OpenData/blob/main/README.md", "Release announcement": "https://agentren.cn/2026/0107/4208.shtml"}
     }
   }
 }

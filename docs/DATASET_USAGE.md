@@ -22,8 +22,11 @@ coverage. Jev receives the paper title and up to eight full-text windows
 around each dataset’s aliases, prioritizing excerpts about training and
 evaluation. Each role requires at least 70% probability and a selected
 supporting excerpt. For the original UMI release, we also check the evidence
-for release-specific wording. Two version-pinned source reviews cover the
-release paper and the Diffusion Meets DAgger replication.
+for release-specific wording. Version-pinned source reviews cover the release
+paper, the Diffusion Meets DAgger replication, and UMI on Legs' evaluation
+of the original cup rearrangement benchmark. For the UMI on Legs recordings,
+the source reviews count CMP's training and evaluation on derived trajectories
+and exclude ReCo's comparison on independently generated trajectories.
 
 - **Post-training and co-training.** The authors use the data to adapt an
   existing model, train a downstream robot policy, or co-train a policy for a
@@ -62,8 +65,9 @@ formats and named subsets with release sources. For example, DROID's depth
 comes from the raw ZED release and RH20T's tactile observations are limited
 to configuration 7. A dataset can combine simulation and teleoperation,
 as LIBERO does. UMI refers to handheld gripper capture. The Jev survey
-requires evidence for a named public UMI release or an explicit derivative
-of its recordings.
+tracks named public releases, including FastUMI-Data, ManiWAV, and Jianzhi
+10K. The training and evaluation views require evidence for a release, an
+explicit derivative of its recordings, or its benchmark in evaluation.
 
 These charts describe the data available from datasets and benchmark
 releases used in the papers. They do not establish which channels each

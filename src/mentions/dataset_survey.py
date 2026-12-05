@@ -62,6 +62,22 @@ DATASETS = {
         "https://huggingface.co/datasets/simple-world-lab/HiFi-UMI-2K",
         ("HiFi-UMI-2K", "HiFi-UMI"),
     ),
+    "fastumi-data": (
+        "FastUMI-Data", "Handheld gripper demonstrations",
+        "https://huggingface.co/datasets/IPEC-COMMUNITY/FastUMI-Data",
+        ("FastUMI-Data", "FastUMI", "Fast-UMI"),
+    ),
+    "maniwav": (
+        "ManiWAV demonstrations", "Handheld gripper demonstrations",
+        "https://mani-wav.github.io/",
+        ("ManiWAV", "Mani-WAV"),
+    ),
+    "jianzhi-10k": (
+        "Jianzhi 10K (RealOmni)", "Handheld gripper demonstrations",
+        "https://huggingface.co/datasets/genrobot2025/10Kh-RealOmin-OpenData",
+        ("Jianzhi 10K", "Jianzhi 10K UMI", "10Kh-RealOmin-OpenData", "10Kh RealOmni",
+         "RealOmni-Open DataSet", "RealOmni", "RealOmin"),
+    ),
 }
 DATASET_SCOPE = {
     "umi": "Only the public demonstrations released by Chi et al. (2024), such as Cup in the Wild, "
@@ -74,6 +90,14 @@ DATASET_SCOPE = {
                    "recordings. Use of the controller, hardware, or data collected independently is insufficient.",
     "hifi-umi": "Only the HiFi-UMI-2K release or use of the full collection that explicitly includes "
                 "the public release. Generic high-fidelity UMI data and unrelated target-task captures do not qualify.",
+    "fastumi-data": "Only the original FastUMI-Data demonstrations or explicit derivatives. "
+                    "Using FastUMI or FastUMI Pro hardware, collecting independent data, or using "
+                    "the separate FastUMI-100K release does not establish use of this dataset.",
+    "maniwav": "Only the audiovisual demonstrations released with ManiWAV or explicit derivatives. "
+               "A citation, using the audio-equipped gripper, or independently recorded demonstrations do not qualify.",
+    "jianzhi-10k": "Only the named GenRobot Jianzhi 10K (10Kh-RealOmin-OpenData) demonstrations "
+                   "or explicit derivatives. Generic GenRobot data, unrelated UMI recordings, "
+                   "and inherited checkpoint provenance do not establish use.",
 }
 # These versions explicitly use the recordings released with the original UMI paper.
 _UMI_SOURCE_REVIEWS = {
@@ -93,6 +117,28 @@ _UMI_SOURCE_REVIEWS = {
             "evidence": "The authors run the UMI in-the-wild cup-arrangement benchmark protocol using five held-out cups.",
         },
     },
+    "2407.10353v1": {
+        "evaluation": {
+            "section": "Source review · §4.3 and §9.5, In-the-wild Cup Rearrangement",
+            "evidence": "The authors run Chi et al.'s in-the-wild cup rearrangement benchmark with the released policy on a quadruped, reporting 85% and 80% success with two odometry setups.",
+        },
+    },
+}
+_UMI_ON_LEGS_SOURCE_REVIEWS = {
+    "2604.07457v2": {
+        "post-training": {
+            "section": "Source review · Appendix F.1, In-Distribution (ID) Dataset",
+            "evidence": "The authors augment 1,090 cup and 101 tossing trajectories from the open UMI-on-Legs dataset to train their whole-body controller.",
+        },
+        "evaluation": {
+            "section": "Source review · §5.1 and Appendix F.2, Out-of-Distribution Datasets",
+            "evidence": "The authors report controller performance on out-of-distribution trajectories constructed from the training dataset, which contains augmented UMI-on-Legs recordings.",
+        },
+    },
+    # The evaluated controller is UMI on Legs, but the 50 benchmark trajectories
+    # are independently generated. The paper does not attribute its separate
+    # in-distribution trajectories to the released UMI on Legs recordings.
+    "2610.01612v1": {},
 }
 _UMI_RELEASE_EVIDENCE = re.compile(
     r"\b(?:(?:original|released|public|published)\s+umi\s+(?:data(?:set)?|demonstrations)"
@@ -358,6 +404,8 @@ def summarize(records, candidates, catalog_hash, cache_path, model, key, concurr
         uses = accepted_uses(payload, decision)
         if dataset == "umi":
             uses = review_original_umi(paper["version"], uses)
+        elif dataset == "umi-on-legs":
+            uses = _UMI_ON_LEGS_SOURCE_REVIEWS.get(paper["version"], uses)
         decisions[paper["id"]][dataset] = {
             "model": decision.get("model_returned"),
             "roles": {

@@ -58,5 +58,15 @@
   },
   "hifi-umi": {
     "released": "2026-07-28", "source": "https://arxiv.org/abs/2607.25895v1", "intro_paper_ids": ["2607.25895"]
+  },
+  "fastumi-data": {
+    "released": "2024-09-29", "source": "https://arxiv.org/abs/2409.19499v1", "intro_paper_ids": ["2409.19499"]
+  },
+  "maniwav": {
+    "released": "2024-06-27", "source": "https://arxiv.org/abs/2406.19464v1", "intro_paper_ids": ["2406.19464"]
+  },
+  "jianzhi-10k": {
+    "released": "2026-01-07", "source": "https://agentren.cn/2026/0107/4208.shtml",
+    "basis": "Publication of the GenRobot release announcement", "intro_paper_ids": []
   }
 }
