@@ -12,6 +12,7 @@
   const evidence = document.getElementById("dataset-evidence");
   const overviewStatus = document.getElementById("dataset-overview-status");
   const trendSelect = document.getElementById("dataset-trend-select");
+  const trendMeasure = document.getElementById("dataset-trend-measure");
   const trendNote = document.getElementById("dataset-trend-note");
   const trendChart = document.getElementById("dataset-trend-chart");
   const trendDetail = document.getElementById("dataset-trend-detail");
@@ -46,39 +47,52 @@
         <span class="num">${count.toLocaleString()}</span></li>`).join("")}</ol>`;
   }
 
-  function renderTrend({monthly, labels, metric, label, graph, detail, hidden, stacked}) {
+  function renderTrend({monthly, labels, metric, measure, label, graph, detail, hidden, stacked}) {
     const months = Object.keys(monthly).sort();
+    const showCounts = measure === "count";
     const population = months.map(month => monthly[month].papers_scanned ?? monthly[month].papers);
     const series = Object.entries(labels).map(([id, name], index) => {
       const color = index < COLORS.length ? COLORS[index] : `hsl(${(index * 137.508) % 360} 60% 43%)`;
       const counts = months.map(month => monthly[month][metric]?.[id] || 0);
-      return {id, label: name, color, counts,
-        rates: counts.map((count, i) => population[i] ? 100 * count / population[i] : null)};
+      const values = showCounts ? counts : counts.map((count, i) => population[i] ? 100 * count / population[i] : null);
+      return {id, label: name, color, counts, values};
     });
     const active = series.filter(item => !hidden.has(item.id));
-    const totals = months.map((_, i) => active.reduce((sum, item) => sum + item.rates[i], 0));
-    const scale = stacked ? totals : active.flatMap(item => item.rates);
-    const max = Math.ceil(Math.max(10, ...scale) / 10) * 10;
+    const scale = stacked
+      ? months.map((_, i) => active.reduce((sum, item) => sum + (item.values[i] ?? 0), 0))
+      : active.flatMap(item => item.values);
+    const peak = Math.max(1, ...scale);
+    const tickUnit = showCounts ? Math.max(1, 10 ** Math.floor(Math.log10(peak / 5))) : 2;
+    const tickSize = Math.ceil(peak / (5 * tickUnit)) * tickUnit;
+    const max = tickSize * 5;
     const width = 1040, height = 380;
-    const left = 60, right = 42, top = 22, bottom = 44;
+    const left = 60, right = 42, top = 32, bottom = 44;
     const span = width - left - right;
     const step = span / months.length;
     const x = (i) => left + (i + 0.5) * step;
     const y = (value) => height - bottom - (height - top - bottom) * value / max;
-    const axis = [];
+    const unit = showCounts ? "Papers per month" : "Percentage share";
+    const axis = [`<text x="${left}" y="16">${unit}</text>`];
     for (let tick = 0; tick <= 5; tick++) {
-      const value = max * tick / 5;
+      const value = tickSize * tick;
       axis.push(`<line x1="${left}" x2="${width - right}" y1="${y(value)}" y2="${y(value)}" stroke="#e4ddd2"/>
-        <text x="${left - 8}" y="${y(value) + 4}" text-anchor="end">${value}%</text>`);
+        <text x="${left - 8}" y="${y(value) + 4}" text-anchor="end">${value.toLocaleString()}${showCounts ? "" : "%"}</text>`);
     }
     for (const i of chartTickIndices(months.length, span, 3)) {
       axis.push(`<text x="${x(i)}" y="${height - 19}" text-anchor="middle">${escapeHtml(months[i])}</text>`);
     }
-    const pointDetail = (item, i) => `${months[i]} · ${item.label} · ${label} · ${item.counts[i].toLocaleString()} of ${population[i].toLocaleString()} papers (${item.rates[i].toFixed(2)}%)`;
+    const pointDetail = (item, i) => {
+      const count = item.counts[i];
+      const total = population[i];
+      const papers = total
+        ? `${count.toLocaleString()} of ${total.toLocaleString()} papers (${(100 * count / total).toFixed(2)}%)`
+        : `${count.toLocaleString()} papers`;
+      return `${months[i]} · ${item.label} · ${label} · ${papers}`;
+    };
     const marks = stacked ? months.flatMap((_, i) => {
       let bottom = 0;
-      return active.filter(item => item.counts[i]).map(item => {
-        const value = item.rates[i];
+      return active.filter(item => item.values[i] > 0).map(item => {
+        const value = item.values[i];
         const topOfBar = y(bottom + value);
         const barHeight = y(bottom) - topOfBar;
         bottom += value;
@@ -88,20 +102,20 @@
           width="${step * 0.84}" height="${barHeight}" fill="${item.color}"><title>${escapeHtml(text)}</title></rect>`;
       });
     }) : active.map(item => {
-      const path = item.rates.map((value, i) => value === null ? "" :
-        `${i && item.rates[i - 1] !== null ? "L" : "M"}${x(i)},${y(value)}`).join(" ");
-      const last = item.counts.findLastIndex(count => count > 0);
-      const points = item.counts.map((count, i) => {
-        if (!count) return "";
+      const path = item.values.map((value, i) => value === null ? "" :
+        `${i && item.values[i - 1] !== null ? "L" : "M"}${x(i)},${y(value)}`).join(" ");
+      const last = item.values.findLastIndex(value => value > 0);
+      const points = item.values.map((value, i) => {
+        if (!(value > 0)) return "";
         const text = pointDetail(item, i);
         return `<circle class="trend-point" data-series-id="${escapeAttr(item.id)}" data-detail="${escapeAttr(text)}"
-          aria-label="${escapeAttr(text)}" tabindex="${i === last ? 0 : -1}" cx="${x(i)}" cy="${y(item.rates[i])}"
+          aria-label="${escapeAttr(text)}" tabindex="${i === last ? 0 : -1}" cx="${x(i)}" cy="${y(value)}"
           r="4" fill="${item.color}"><title>${escapeHtml(text)}</title></circle>`;
       }).join("");
       return `<path d="${path}" fill="none" stroke="${item.color}" stroke-width="2.5"/>${points}`;
     });
     graph.innerHTML = `<div class="stack-scroll" tabindex="0" role="region" aria-label="Monthly trends">
-      <svg viewBox="0 0 ${width} ${height}" aria-label="${escapeAttr(label)} by month"
+      <svg viewBox="0 0 ${width} ${height}" aria-label="${escapeAttr(label)} · ${unit}"
         font-size="12" fill="#5c564c">${axis.join("")}${marks.join("")}</svg>
       </div><div class="legend">${series.map(({id, label, color}) =>
         `<button type="button" data-dataset-series="${escapeAttr(id)}" aria-pressed="${!hidden.has(id)}"
@@ -148,15 +162,21 @@
     ids.sort((a, b) => totals[b] - totals[a] || survey.datasets[a].label.localeCompare(survey.datasets[b].label));
     overviewStatus.textContent = `${survey.papers_scanned.toLocaleString()} full-text cs.RO papers scanned for ${ids.length} named datasets through ${months.at(-1)}.` +
       (complete ? ` Jev classified ${survey.candidate_pairs.toLocaleString()} paper–dataset pairs.` : " Jev classification is pending. Usage charts show the manual training pilot.");
-    trendNote.textContent = "Monthly shares use all successfully scanned cs.RO papers. Papers can count for several datasets, so a stack can exceed 100%. Full-text mentions include citations." +
-      (complete ? "" : " Training and evaluation trends will appear after Jev classification.");
     document.getElementById("dataset-trend-control").hidden = false;
     const labels = Object.fromEntries(ids.map(id => [id, survey.datasets[id].label]));
-    const redraw = bindTrend(trendChart, trendDetail, hidden => renderTrend({
-      monthly: survey.monthly, labels, metric: trendSelect.value, label: trendSelect.selectedOptions[0].textContent,
-      graph: trendChart, detail: trendDetail, hidden, stacked: true,
-    }));
+    const redraw = bindTrend(trendChart, trendDetail, hidden => {
+      trendNote.textContent = (trendMeasure.value === "count"
+        ? "Each dataset counts distinct papers per month. The stack counts a paper again for each additional dataset."
+        : "Monthly shares use all successfully scanned cs.RO papers. Papers can count for several datasets, so a stack can exceed 100%.") +
+        " Full-text mentions include citations." +
+        (complete ? "" : " Training and evaluation trends will appear after Jev classification.");
+      renderTrend({
+        monthly: survey.monthly, labels, metric: trendSelect.value, measure: trendMeasure.value,
+        label: trendSelect.selectedOptions[0].textContent, graph: trendChart, detail: trendDetail, hidden, stacked: true,
+      });
+    });
     trendSelect.addEventListener("change", redraw);
+    trendMeasure.addEventListener("change", redraw);
     redraw();
   }
 
@@ -166,13 +186,22 @@
     const detail = document.getElementById("characteristics-detail");
     const group = document.getElementById("characteristics-group");
     const role = document.getElementById("characteristics-role");
-    const redraw = bindTrend(graph, detail, hidden => renderTrend({
-      monthly: data.monthly[role.value], labels: data.groups[group.value].tags, metric: group.value,
-      label: `${data.groups[group.value].label} · ${role.selectedOptions[0].textContent}`,
-      graph, detail, hidden, stacked: false,
-    }));
+    const measure = document.getElementById("characteristics-measure");
+    const note = document.getElementById("characteristics-note");
+    const redraw = bindTrend(graph, detail, hidden => {
+      note.textContent = (measure.value === "count"
+        ? "Distinct papers with the selected use per characteristic each month."
+        : "Share of papers with the selected use each month.") +
+        " Tags describe documented dataset fields and can overlap. Papers may use a subset of those fields.";
+      renderTrend({
+        monthly: data.monthly[role.value], labels: data.groups[group.value].tags, metric: group.value,
+        measure: measure.value, label: `${data.groups[group.value].label} · ${role.selectedOptions[0].textContent}`,
+        graph, detail, hidden, stacked: false,
+      });
+    });
     group.addEventListener("change", redraw);
     role.addEventListener("change", redraw);
+    measure.addEventListener("change", redraw);
 
     const groups = Object.entries(data.groups);
     const unprofiled = Object.values(data.unprofiled_datasets);
@@ -311,10 +340,14 @@
     role.addEventListener("change", () => render(data, complete, months));
     period.addEventListener("change", () => render(data, complete, months));
     if (complete) {
-      const characteristics = await readJson("analysis/dataset-characteristics.json").catch(() => null);
-      if (characteristics && characteristics.source_database_sha256 === survey.source_database_sha256) {
-        loadCharacteristics(characteristics);
-      }
+      const loadAnalysis = async (name, renderAnalysis) => {
+        const analysis = await readJson(`analysis/dataset-${name}.json`).catch(() => null);
+        if (analysis?.source_database_sha256 === survey.source_database_sha256) renderAnalysis(analysis);
+      };
+      await Promise.all([
+        loadAnalysis("characteristics", loadCharacteristics),
+        loadAnalysis("lifecycle", loadDatasetLifecycle),
+      ]);
     }
   }
 

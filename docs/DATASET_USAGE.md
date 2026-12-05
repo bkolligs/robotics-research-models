@@ -1,7 +1,7 @@
 # Dataset usage survey
 
-The roundup’s **Datasets** tab shows stacked monthly shares for every tracked
-dataset. Choose full-text mentions, training use, or evaluation use.
+The roundup’s **Datasets** tab shows stacked monthly counts or shares for every
+tracked dataset. Choose full-text mentions, training use, or evaluation use.
 Rankings and period counts link to the evidence in individual papers.
 **Policy & Architecture** shows the model, baseline, and architecture analyses.
 
@@ -51,11 +51,11 @@ once when both training roles qualify.
 
 ## Data characteristics
 
-The data characteristics chart breaks qualifying papers down by collection
-modality, observations, and action or motion targets. Each selected role
-uses that month’s distinct papers with accepted dataset use as its
-denominator. A paper counts once for a documented characteristic even if
-several datasets or training stages qualify. The shares can overlap.
+The data characteristics chart shows monthly counts or shares of qualifying
+papers by collection modality, observations, and action or motion targets.
+Shares divide by the distinct papers with accepted dataset use for the
+selected role that month. A paper counts once for a documented characteristic
+even if several datasets or training stages qualify. The shares can overlap.
 
 [Dataset profiles](dataset_characteristics.json) document publicly available
 formats and named subsets with release sources. For example, DROID's depth
@@ -71,6 +71,42 @@ paper fed into a model or used as supervision. The action view includes
 tracked poses and human action annotations where the release provides
 them as potential supervision, alongside logged robot commands. The full
 profile table and monthly counts are available as JSON from the chart.
+
+## Dataset use after release
+
+The release-age chart follows confirmed training and evaluation separately.
+Each paper counts once per dataset and role. Training combines post-training,
+co-training, and pretraining for downstream transfer. The chart uses the same
+classifications as the other dataset charts and rebuilds from the committed
+survey and corpus during the Pages build.
+
+[Dataset release references](dataset_releases.json) use the original paper’s
+first arXiv submission unless a public release announcement is specified. These
+references can precede the date data were downloadable. RoboCasa, RoboTwin,
+ManiSkill, and EPIC-KITCHENS are tracked as families and use the original
+generation as the reference for the family. The public subset of Hy-UMI-10K
+uses the dated release announcement.
+
+A qualifying paper’s first-submission date must fall on or after the reference
+date. The registered papers introducing a dataset or tracked generation are
+excluded from that dataset’s curve. Age zero is the release calendar month,
+even if the released dataset was available for only part of that month. The
+latest scanned text may be from a later revision, and first-submission dates
+measure publication timing.
+
+The share denominator is the distinct papers with any qualifying dataset use
+in the selected role that calendar month. This population includes papers
+whose dataset lacks a release reference and papers excluded from a particular
+curve. Shares may overlap. A trailing three-month share pools the numerators
+and denominators, and a trailing count is the monthly average over available
+release-age months in that window. A window that crosses an unscanned month
+has no value. A month with no qualifying papers has an undefined share.
+
+Curves cover only scanned months on or after the release month and stop at the
+latest scanned month. A curve for a pre-corpus release starts at its first
+observed age. The table shows the last observed use and the newest trailing
+window of paper counts. Downloadable JSON includes each release source, the
+eligible counts, monthly denominators, and the number of excluded pairs.
 
 ## Historical backfill and monthly refresh
 
