@@ -75,6 +75,30 @@ DATASET_SCOPE = {
     "hifi-umi": "Only the HiFi-UMI-2K release or use of the full collection that explicitly includes "
                 "the public release. Generic high-fidelity UMI data and unrelated target-task captures do not qualify.",
 }
+# These versions explicitly use the recordings released with the original UMI paper.
+_UMI_SOURCE_REVIEWS = {
+    "2402.10329v3": {
+        "post-training": {
+            "section": "Source review · § VI, In-the-wild Generalization Experiments",
+            "evidence": "The authors train their cup-arrangement diffusion policy on the released in-the-wild UMI demonstrations and deploy it on physical robots.",
+        },
+    },
+    "2402.17768v2": {
+        "post-training": {
+            "section": "Source review · § IV-E.1, Experiment Setup",
+            "evidence": "The authors use the original UMI release's 1,447 cup demonstrations to retrain the diffusion policy with rectified images.",
+        },
+        "evaluation": {
+            "section": "Source review · § IV-E.2, Online Validation",
+            "evidence": "The authors run the UMI in-the-wild cup-arrangement benchmark protocol using five held-out cups.",
+        },
+    },
+}
+_UMI_RELEASE_EVIDENCE = re.compile(
+    r"\b(?:(?:original|released|public|published)\s+umi\s+(?:data(?:set)?|demonstrations)"
+    r"|dataset\s+from\s+the\s+(?:recent\s+)?universal\s+manipulation\s+interface)\b",
+    re.I,
+)
 ROLES = {
     "post-training": (
         "The authors used this dataset or documented derivatives to fine-tune, adapt, train a "
@@ -292,6 +316,16 @@ def accepted_uses(payload: dict, decision: dict) -> dict:
     return result
 
 
+def review_original_umi(version, uses):
+    if version in _UMI_SOURCE_REVIEWS:
+        return _UMI_SOURCE_REVIEWS[version]
+    return {
+        role: use for role, use in uses.items()
+        if _UMI_RELEASE_EVIDENCE.search(use["evidence"])
+        and not re.search(r"\bumi[\s-]+on[\s-]+legs\b", use["evidence"], re.I)
+    }
+
+
 def coverage_summary(records, candidates, catalog_hash):
     monthly = {
         month: {"papers_scanned": count, "mentions": {}}
@@ -322,6 +356,8 @@ def summarize(records, candidates, catalog_hash, cache_path, model, key, concurr
 
     def record_uses(paper, dataset, payload, decision):
         uses = accepted_uses(payload, decision)
+        if dataset == "umi":
+            uses = review_original_umi(paper["version"], uses)
         decisions[paper["id"]][dataset] = {
             "model": decision.get("model_returned"),
             "roles": {
