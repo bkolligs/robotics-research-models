@@ -64,6 +64,10 @@ uv run mentions-serve
 Open http://127.0.0.1:8765 . Restart the server to pick up papers the scan
 has added since it started.
 
+The **Datasets** tab tracks named public datasets across the full-text corpus,
+with training-use trends, rankings, and paper-level evidence. See the
+[dataset survey methodology](docs/DATASET_USAGE.md) for the Jev run and local preview.
+
 ## Modal workspace
 
 For the monthly GitHub Actions refresh and its one-time AWS OIDC setup, see

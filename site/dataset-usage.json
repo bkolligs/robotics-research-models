@@ -1,0 +1,209 @@
+{
+  "datasets": {
+    "open-x-embodiment": {
+      "label": "Open X-Embodiment",
+      "modality": "Robot demonstrations",
+      "url": "https://robotics-transformer-x.github.io/"
+    },
+    "droid": {
+      "label": "DROID",
+      "modality": "Robot demonstrations",
+      "url": "https://droid-dataset.github.io/droid/the-droid-dataset"
+    },
+    "libero": {
+      "label": "LIBERO",
+      "modality": "Simulation demonstrations",
+      "url": "https://github.com/Lifelong-Robot-Learning/LIBERO"
+    },
+    "egodex": {
+      "label": "EgoDex",
+      "modality": "Human video",
+      "url": "https://github.com/apple-aiml-research/ml-egodex#license"
+    },
+    "epic-kitchens": {
+      "label": "EPIC-KITCHENS",
+      "modality": "Human video",
+      "url": "https://epic-kitchens.github.io/"
+    }
+  },
+  "papers": [
+    {
+      "version": "2306.00958v1",
+      "month": "2023-06",
+      "title": "LIV: Language-Image Representations and Rewards for Robotic Control",
+      "datasets": {
+        "epic-kitchens": {
+          "transfer": {
+            "section": "Appendix D, Language-Conditioned Imitation Learning with Pre-Trained Representations",
+            "evidence": "The authors use a representation learned on EPIC-KITCHENS human video to train language-conditioned policies in FrankaKitchen and MetaWorld."
+          }
+        }
+      }
+    },
+    {
+      "version": "2310.08864v9",
+      "month": "2023-10",
+      "title": "Open X-Embodiment: Robotic Learning Datasets and RT-X Models",
+      "datasets": {
+        "open-x-embodiment": {
+          "post-training": {
+            "section": "§ IV-C, Training and inference details",
+            "evidence": "The authors co-fine-tune RT-2-X on a subset of the Open X-Embodiment robotics mixture alongside the original vision-language data."
+          }
+        }
+      }
+    },
+    {
+      "version": "2403.12945v2",
+      "month": "2024-03",
+      "title": "DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset",
+      "datasets": {
+        "open-x-embodiment": {
+          "post-training": {
+            "section": "§ V-B, Does DROID Improve Policy Performance and Robustness?",
+            "evidence": "The Open X-Embodiment comparison trains target-task diffusion policies by mixing target demonstrations with a curated Open X-Embodiment subset."
+          }
+        },
+        "droid": {
+          "post-training": {
+            "section": "§ V-B, Does DROID Improve Policy Performance and Robustness?",
+            "evidence": "The DROID condition trains target-task diffusion policies with equal proportions of in-domain and DROID demonstrations."
+          }
+        }
+      }
+    },
+    {
+      "version": "2405.12213v2",
+      "month": "2024-05",
+      "title": "Octo: An Open-Source Generalist Robot Policy",
+      "datasets": {
+        "open-x-embodiment": {
+          "transfer": {
+            "section": "§ III-B and § IV-B",
+            "evidence": "The authors pretrain Octo on a 25-dataset Open X-Embodiment mixture and adapt it to downstream robot tasks and embodiments."
+          }
+        }
+      }
+    },
+    {
+      "version": "2406.09246v3",
+      "month": "2024-06",
+      "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+      "datasets": {
+        "open-x-embodiment": {
+          "post-training": {
+            "section": "§ 3.2–3.3, Training Procedure and Training Dataset",
+            "evidence": "The authors curate an Open X-Embodiment mixture to fine-tune a pretrained Prismatic vision-language model for robot action prediction."
+          }
+        },
+        "droid": {
+          "post-training": {
+            "section": "§ 3.3, OpenVLA Training Dataset",
+            "evidence": "DROID is used in the initial OpenVLA training mixture at 10% weight and removed for the final third of training."
+          }
+        },
+        "libero": {
+          "post-training": {
+            "section": "Appendix E, LIBERO Simulation Experiments",
+            "evidence": "The authors fine-tune OpenVLA and Octo on demonstrations from the target LIBERO suites before evaluating their simulated policies."
+          }
+        }
+      }
+    },
+    {
+      "version": "2410.07864v2",
+      "month": "2024-10",
+      "title": "RDT-1B: a Diffusion Foundation Model for Bimanual Manipulation",
+      "datasets": {
+        "open-x-embodiment": {
+          "transfer": {
+            "section": "Appendices D and E, Pre-Training Datasets and Fine-Tuning Dataset",
+            "evidence": "The authors include Open X-Embodiment in RDT-1B pretraining and then fine-tune the policy on their target bimanual robot data."
+          }
+        }
+      }
+    },
+    {
+      "version": "2502.19645v2",
+      "month": "2025-02",
+      "title": "Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success",
+      "datasets": {
+        "libero": {
+          "post-training": {
+            "section": "§ V and Appendix A-G.1",
+            "evidence": "The authors fine-tune OpenVLA-OFT on LIBERO demonstrations, both for individual suites and with all four suites combined."
+          }
+        }
+      }
+    },
+    {
+      "version": "2507.15597v1",
+      "month": "2025-07",
+      "title": "Being-H0: Vision-Language-Action Pretraining from Large-Scale Human Videos",
+      "datasets": {
+        "egodex": {
+          "transfer": {
+            "section": "UniHand, Dataset Setups, and Robot Manipulation",
+            "evidence": "EgoDex supplies most samples in the UniHand mixture for Being-H0; the authors adapt the pretrained model for downstream robotic manipulation."
+          }
+        }
+      }
+    },
+    {
+      "version": "2507.23523v2",
+      "month": "2025-07",
+      "title": "H-RDT: Human Manipulation Enhanced Bimanual Robotic Manipulation",
+      "datasets": {
+        "egodex": {
+          "transfer": {
+            "section": "Two-Stage Training Paradigm",
+            "evidence": "The authors pretrain H-RDT on EgoDex human hand trajectories, then transfer backbone weights and fine-tune on robot-specific actions."
+          }
+        }
+      }
+    },
+    {
+      "version": "2606.26183v1",
+      "month": "2026-06",
+      "title": "LiMoDE: Rethinking Lifelong Robot Manipulation from a Mixture-of-Dynamic-Experts Perspective",
+      "datasets": {
+        "libero": {
+          "transfer": {
+            "section": "§ V, Implementation Details",
+            "evidence": "The first stage pretrains LiMoDE on LIBERO-90 before training it on downstream task sequences."
+          },
+          "post-training": {
+            "section": "§ V, Implementation Details",
+            "evidence": "The second stage freezes pretrained weights and trains on downstream LIBERO task sequences."
+          }
+        }
+      }
+    },
+    {
+      "version": "2609.31394v1",
+      "month": "2026-09",
+      "title": "InternW0-$Δ$: A World Action Model Bridging Predictive Dynamics and Actions with 20K+ Hours of Open Data",
+      "datasets": {
+        "egodex": {
+          "transfer": {
+            "section": "§ 4.5 and § 5, Training",
+            "evidence": "EgoDex supplies human video and converted robot trajectories for the training mixture that initializes downstream robot task adaptation."
+          }
+        }
+      }
+    },
+    {
+      "version": "2610.02840v1",
+      "month": "2026-10",
+      "title": "PointWAM: 3D World Action Modeling for Dexterous Robotic Manipulation",
+      "datasets": {
+        "egodex": {
+          "transfer": {
+            "section": "§ 4.3, Human-Demonstration Pre-Training and Scaling",
+            "evidence": "The authors compare robot policies fine-tuned with and without EgoDex human-demonstration pretraining."
+          }
+        }
+      }
+    }
+  ]
+}

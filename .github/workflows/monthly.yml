@@ -112,6 +112,7 @@ jobs:
           TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
         run: |
           uv run --no-sync modal run scripts/modal_surveys.py --month "$TARGET_MONTH"
+          uv run --no-sync modal run scripts/modal_dataset_survey.py --database data/analysis-papers.sqlite --concurrency 16 --persist-cache
           uv run --no-sync python scripts/build_analysis_site.py
       - name: Persist validated production catalog
         if: inputs.test_month == ''

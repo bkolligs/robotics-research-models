@@ -1,0 +1,184 @@
+{
+  "groups": {
+    "collection": {
+      "label": "Collection modality",
+      "tags": {
+        "teleop": "Robot teleoperation",
+        "ego": "Egocentric human video",
+        "umi": "UMI handheld capture",
+        "simulation": "Simulation",
+        "scripted": "Scripted or autonomous",
+        "kinesthetic": "Kinesthetic teaching",
+        "mixture": "Mixed dataset collection"
+      }
+    },
+    "observations": {
+      "label": "Observations",
+      "tags": {
+        "rgb": "RGB camera",
+        "proprioception": "Robot proprioception",
+        "depth": "Depth",
+        "force-torque": "Force / torque",
+        "tactile": "Tactile sensing",
+        "audio": "Audio",
+        "imu": "IMU",
+        "language": "Language annotations",
+        "tool-pose": "Tracked handheld tool pose",
+        "point-cloud": "Point clouds"
+      }
+    },
+    "actions": {
+      "label": "Actions and motion targets",
+      "tags": {
+        "end-effector": "End-effector motion",
+        "joint": "Joint-space commands",
+        "gripper": "Gripper motion",
+        "base": "Mobile base motion",
+        "hand-pose": "Human hand pose",
+        "action-labels": "Human action labels"
+      }
+    }
+  },
+  "datasets": {
+    "open-x-embodiment": {
+      "collection": ["mixture"],
+      "observations": ["rgb", "language"],
+      "actions": ["end-effector", "gripper"],
+      "note": "A pooled robot corpus with component-specific schemas. The documented RT-X action format standardizes Cartesian gripper motion. Additional sensor fields depend on the component.",
+      "sources": {"Dataset and RT-X format": "https://robotics-transformer-x.github.io/", "Paper": "https://arxiv.org/abs/2310.08864"}
+    },
+    "droid": {
+      "collection": ["teleop"],
+      "observations": ["rgb", "proprioception", "depth", "language"],
+      "actions": ["end-effector", "joint", "gripper"],
+      "note": "Depth is available via the raw stereo/ZED release. The RLDS schema includes RGB frames, observed robot state, and Cartesian, joint, and gripper commands.",
+      "sources": {"Release schema": "https://droid-dataset.github.io/droid/the-droid-dataset", "Collection paper": "https://arxiv.org/abs/2403.12945"}
+    },
+    "bridge-data-v2": {
+      "collection": ["teleop", "scripted"],
+      "observations": ["rgb", "proprioception", "language"],
+      "actions": ["end-effector", "gripper"],
+      "note": "Robot demonstrations and scripted pick-and-place data are distributed separately. The release’s training format provides images, state, Cartesian actions, and task language.",
+      "sources": {"Release and collection": "https://rail-berkeley.github.io/bridgedata/", "Paper": "https://arxiv.org/abs/2308.12952"}
+    },
+    "language-table": {
+      "collection": ["teleop", "simulation", "scripted"],
+      "observations": ["rgb", "proprioception", "language"],
+      "actions": ["end-effector"],
+      "note": "The suite contains human-controlled real and simulated trajectories plus oracle simulation subsets. The end-effector command is a planar translation.",
+      "sources": {"Dataset suite": "https://github.com/google-research/language-table#datasets", "Paper": "https://arxiv.org/abs/2210.06407"}
+    },
+    "rh20t": {
+      "collection": ["teleop"],
+      "observations": ["rgb", "proprioception", "depth", "force-torque", "tactile", "audio", "language"],
+      "actions": ["end-effector", "gripper"],
+      "note": "Depth is distributed separately. Fingertip tactile data are available in robot configuration 7. Recorded Cartesian pose provides motion targets alongside gripper commands.",
+      "sources": {"Collection and data format": "https://rh20t.github.io/#data-details"}
+    },
+    "roboset": {
+      "collection": ["teleop", "kinesthetic", "scripted"],
+      "observations": ["rgb", "proprioception"],
+      "actions": ["end-effector", "gripper"],
+      "note": "The release contains kinesthetic, teleoperated, and autonomous subsets. RoboAgent specifies Cartesian manipulation and gripper actions.",
+      "sources": {"Dataset subsets": "https://robopen.github.io/roboset/", "Paper": "https://arxiv.org/abs/2309.01918"}
+    },
+    "libero": {
+      "collection": ["simulation", "teleop"],
+      "observations": ["rgb", "proprioception", "language"],
+      "actions": ["end-effector", "gripper"],
+      "note": "Human teleoperators collected demonstrations in simulated tasks. The published demonstrations and policy interface include pose commands and a gripper action.",
+      "sources": {"Demonstration release": "https://github.com/Lifelong-Robot-Learning/LIBERO", "Observation and action interface": "https://huggingface.co/docs/lerobot/libero"}
+    },
+    "calvin": {
+      "collection": ["simulation", "teleop"],
+      "observations": ["rgb", "proprioception", "depth", "language"],
+      "actions": ["end-effector", "gripper"],
+      "note": "The release includes simulated teleoperated play, RGB and depth views, robot state, absolute and relative Cartesian actions, and gripper commands.",
+      "sources": {"Release schema": "https://github.com/mees/calvin/blob/main/dataset/README.md", "Paper": "https://arxiv.org/abs/2112.03227"}
+    },
+    "robocasa": {
+      "collection": ["simulation", "teleop", "scripted"],
+      "observations": ["rgb", "proprioception", "language"],
+      "actions": ["end-effector", "gripper", "base"],
+      "note": "The public releases include teleoperated and generated demonstrations. The documented RoboCasa365 format includes base motion alongside end-effector and gripper commands.",
+      "sources": {"Dataset overview": "https://robocasa.ai/", "Release fields": "https://robocasa.ai/docs/build/html/datasets/using_datasets.html"}
+    },
+    "robotwin": {
+      "collection": ["simulation", "scripted"],
+      "observations": ["rgb", "proprioception", "language"],
+      "actions": ["end-effector", "joint", "gripper"],
+      "note": "The RoboTwin 2.0 generator produces expert robot trajectories. RGB, joint positions, and end-effector poses are documented. Depth and point clouds are optional generation settings.",
+      "sources": {"Expert data generation": "https://robotwin-platform.github.io/", "Configuration and schema": "https://robotwin-platform.github.io/doc/usage/configurations.html"}
+    },
+    "maniskill": {
+      "collection": ["simulation", "scripted"],
+      "observations": ["rgb", "proprioception", "depth", "point-cloud"],
+      "actions": ["end-effector", "joint", "gripper"],
+      "note": "The demonstration suite provides task-dependent controllers and observation formats. RGB, depth, and point clouds are supported in official observation and replay formats.",
+      "sources": {"Demonstration and replay formats": "https://maniskill.readthedocs.io/en/latest/user_guide/datasets/demos.html", "Observation types": "https://maniskill.readthedocs.io/en/latest/user_guide/concepts/observation.html", "Controllers": "https://maniskill.readthedocs.io/en/latest/user_guide/concepts/controllers.html"}
+    },
+    "egodex": {
+      "collection": ["ego"],
+      "observations": ["rgb", "language"],
+      "actions": ["hand-pose"],
+      "note": "The public data pairs first-person video with tracked 3D hand and finger poses and language instructions.",
+      "sources": {"Collection and tracking": "https://machinelearning.apple.com/research/egodex-learning-dexterous-manipulation", "Release files": "https://github.com/apple-aiml-research/ml-egodex"}
+    },
+    "ego4d": {
+      "collection": ["ego"],
+      "observations": ["rgb", "audio", "language"],
+      "actions": ["action-labels"],
+      "note": "Head-mounted human activity video with audio and narrations in portions of the release, plus action and object labels for selected benchmark clips.",
+      "sources": {"Released modalities": "https://ego4d-data.org/", "Hand and object annotations": "https://ego4d-data.org/docs/benchmarks/hands-and-objects/"}
+    },
+    "ego-exo4d": {
+      "collection": ["ego"],
+      "observations": ["rgb", "audio", "imu", "language"],
+      "actions": ["hand-pose", "action-labels"],
+      "note": "The release pairs egocentric and external camera views. Aria recordings include IMU and audio. Hand keypoints and procedural action annotations have task-specific coverage.",
+      "sources": {"Release overview and annotations": "https://docs.ego-exo4d-data.org/overview/"}
+    },
+    "epic-kitchens": {
+      "collection": ["ego"],
+      "observations": ["rgb", "audio", "language"],
+      "actions": ["action-labels"],
+      "note": "Head-mounted audiovisual recordings with narrations and human action segments annotated with verbs and nouns.",
+      "sources": {"EPIC-KITCHENS-100 release": "https://epic-kitchens.github.io/2021"}
+    },
+    "hoi4d": {
+      "collection": ["ego"],
+      "observations": ["rgb", "depth", "point-cloud"],
+      "actions": ["hand-pose", "action-labels"],
+      "note": "RGB-D video includes 3D hand poses, hand-action annotations, and reconstructed scene point clouds.",
+      "sources": {"Dataset and annotation description": "https://hoi4d.github.io/"}
+    },
+    "umi": {
+      "collection": ["umi"],
+      "observations": ["rgb", "imu", "tool-pose"],
+      "actions": ["end-effector", "gripper"],
+      "note": "The original handheld gripper data include wrist-camera RGB, tracked poses and gripper width. IMU records are available in raw sessions for selected tasks.",
+      "sources": {"Original collection method": "https://real.stanford.edu/umi/", "Published replay buffer and raw files": "https://huggingface.co/datasets/real-stanford/universal_manipulation_interface"}
+    },
+    "hy-umi-10k": {
+      "collection": ["umi"],
+      "observations": ["rgb", "tool-pose", "language"],
+      "actions": ["end-effector", "gripper"],
+      "note": "The public subset includes three RGB views, tracked bimanual pose, gripper openness, and task text. End-effector trajectories are derived from the recorded state. This profile covers the public subset.",
+      "sources": {"Public dataset schema": "https://huggingface.co/datasets/tencent/Hy-Embodied-0.5-VLA-Data/blob/main/README.md#data-schema", "Training representation": "https://github.com/Tencent-Hunyuan/Hy-Embodied-0.5-VLA"}
+    },
+    "umi-on-legs": {
+      "collection": ["umi"],
+      "observations": ["rgb", "tool-pose"],
+      "actions": ["end-effector", "gripper"],
+      "note": "The handheld manipulation demonstrations pair wrist video with pose and gripper trajectories. The separately trained robot whole-body controller has its own inputs.",
+      "sources": {"Code and data release": "https://github.com/real-stanford/umi-on-legs", "Manipulation policy": "https://arxiv.org/abs/2407.10353"}
+    },
+    "hifi-umi": {
+      "collection": ["umi"],
+      "observations": ["rgb", "tool-pose", "language"],
+      "actions": ["end-effector", "gripper"],
+      "note": "The LeRobot release contains camera video, task text, and pose and gripper fields for both arms with frame validity masks.",
+      "sources": {"LeRobot schema and release": "https://huggingface.co/datasets/simple-world-lab/HiFi-UMI-2K"}
+    }
+  }
+}

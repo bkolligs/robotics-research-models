@@ -1,0 +1,1015 @@
+{
+  "schema": 1,
+  "source_database_sha256": "14b1bb188f9e791f1c452640571c1c6ce23667d7c3fce9a992825fffdb2af5de",
+  "scanner_sha256": "98018e2b8d721d0048268afef9e2b88d1271dfe2b7281763fd826b699136a51b",
+  "papers_scanned": 39512,
+  "candidate_pairs": 13398,
+  "monthly": {
+    "2023-01": {
+      "papers_scanned": 332,
+      "mentions": {
+        "droid": 3,
+        "calvin": 4,
+        "maniskill": 1
+      }
+    },
+    "2023-02": {
+      "papers_scanned": 419,
+      "mentions": {
+        "droid": 2,
+        "epic-kitchens": 2,
+        "ego4d": 3,
+        "maniskill": 2,
+        "libero": 1
+      }
+    },
+    "2023-03": {
+      "papers_scanned": 781,
+      "mentions": {
+        "hoi4d": 3,
+        "calvin": 7,
+        "language-table": 1,
+        "maniskill": 4,
+        "droid": 6,
+        "open-x-embodiment": 1,
+        "ego4d": 6,
+        "epic-kitchens": 3
+      }
+    },
+    "2023-04": {
+      "papers_scanned": 480,
+      "mentions": {
+        "maniskill": 4,
+        "hoi4d": 2,
+        "calvin": 2,
+        "epic-kitchens": 4,
+        "ego4d": 4,
+        "droid": 2,
+        "language-table": 1,
+        "open-x-embodiment": 1
+      }
+    },
+    "2023-05": {
+      "papers_scanned": 499,
+      "mentions": {
+        "hoi4d": 1,
+        "ego4d": 8,
+        "calvin": 6,
+        "maniskill": 2,
+        "epic-kitchens": 5,
+        "open-x-embodiment": 1,
+        "droid": 1
+      }
+    },
+    "2023-06": {
+      "papers_scanned": 533,
+      "mentions": {
+        "ego4d": 5,
+        "epic-kitchens": 3,
+        "calvin": 7,
+        "droid": 10,
+        "maniskill": 4,
+        "open-x-embodiment": 2,
+        "language-table": 1
+      }
+    },
+    "2023-07": {
+      "papers_scanned": 508,
+      "mentions": {
+        "rh20t": 1,
+        "roboset": 1,
+        "bridge-data-v2": 2,
+        "maniskill": 1,
+        "droid": 3,
+        "epic-kitchens": 4,
+        "ego4d": 7,
+        "calvin": 3,
+        "language-table": 1
+      }
+    },
+    "2023-08": {
+      "papers_scanned": 499,
+      "mentions": {
+        "calvin": 3,
+        "ego4d": 2,
+        "epic-kitchens": 2,
+        "bridge-data-v2": 1,
+        "rh20t": 1,
+        "roboset": 1,
+        "maniskill": 3,
+        "open-x-embodiment": 1
+      }
+    },
+    "2023-09": {
+      "papers_scanned": 875,
+      "mentions": {
+        "roboset": 1,
+        "ego4d": 3,
+        "droid": 8,
+        "hoi4d": 1,
+        "epic-kitchens": 2,
+        "maniskill": 3,
+        "calvin": 5,
+        "bridge-data-v2": 3,
+        "rh20t": 2,
+        "libero": 1
+      }
+    },
+    "2023-10": {
+      "papers_scanned": 714,
+      "mentions": {
+        "hoi4d": 3,
+        "ego4d": 15,
+        "open-x-embodiment": 6,
+        "epic-kitchens": 7,
+        "calvin": 9,
+        "maniskill": 5,
+        "droid": 4,
+        "libero": 3,
+        "roboset": 1,
+        "language-table": 3,
+        "rh20t": 1,
+        "bridge-data-v2": 3,
+        "umi": 1
+      }
+    },
+    "2023-11": {
+      "papers_scanned": 553,
+      "mentions": {
+        "calvin": 5,
+        "ego4d": 8,
+        "epic-kitchens": 6,
+        "open-x-embodiment": 7,
+        "maniskill": 6,
+        "libero": 2,
+        "bridge-data-v2": 3,
+        "rh20t": 3,
+        "droid": 2,
+        "hoi4d": 4,
+        "language-table": 1,
+        "roboset": 1
+      }
+    },
+    "2023-12": {
+      "papers_scanned": 533,
+      "mentions": {
+        "ego4d": 10,
+        "epic-kitchens": 5,
+        "calvin": 10,
+        "maniskill": 7,
+        "droid": 12,
+        "open-x-embodiment": 9,
+        "rh20t": 5,
+        "umi": 2,
+        "hoi4d": 3,
+        "ego-exo4d": 1,
+        "roboset": 1,
+        "bridge-data-v2": 7,
+        "language-table": 1,
+        "libero": 2
+      }
+    },
+    "2024-01": {
+      "papers_scanned": 460,
+      "mentions": {
+        "open-x-embodiment": 7,
+        "hoi4d": 2,
+        "ego4d": 5,
+        "droid": 7,
+        "rh20t": 3,
+        "bridge-data-v2": 4,
+        "epic-kitchens": 2,
+        "language-table": 2,
+        "maniskill": 3,
+        "calvin": 3,
+        "ego-exo4d": 1,
+        "umi": 1
+      }
+    },
+    "2024-02": {
+      "papers_scanned": 580,
+      "mentions": {
+        "maniskill": 10,
+        "ego-exo4d": 3,
+        "ego4d": 12,
+        "open-x-embodiment": 23,
+        "rh20t": 5,
+        "epic-kitchens": 5,
+        "calvin": 10,
+        "droid": 8,
+        "bridge-data-v2": 7,
+        "language-table": 1,
+        "libero": 4,
+        "umi": 2,
+        "roboset": 1,
+        "robocasa": 1
+      }
+    },
+    "2024-03": {
+      "papers_scanned": 991,
+      "mentions": {
+        "droid": 18,
+        "calvin": 9,
+        "open-x-embodiment": 18,
+        "umi": 5,
+        "maniskill": 7,
+        "robotwin": 1,
+        "epic-kitchens": 3,
+        "ego4d": 9,
+        "bridge-data-v2": 6,
+        "rh20t": 5,
+        "libero": 5,
+        "hoi4d": 1,
+        "ego-exo4d": 1,
+        "roboset": 1,
+        "language-table": 3,
+        "umi-on-legs": 1
+      }
+    },
+    "2024-04": {
+      "papers_scanned": 681,
+      "mentions": {
+        "open-x-embodiment": 12,
+        "calvin": 6,
+        "ego4d": 9,
+        "language-table": 1,
+        "droid": 12,
+        "umi": 5,
+        "rh20t": 5,
+        "maniskill": 9,
+        "epic-kitchens": 5,
+        "bridge-data-v2": 3,
+        "hoi4d": 1,
+        "robocasa": 2,
+        "libero": 2,
+        "ego-exo4d": 1,
+        "egodex": 1
+      }
+    },
+    "2024-05": {
+      "papers_scanned": 683,
+      "mentions": {
+        "rh20t": 6,
+        "epic-kitchens": 9,
+        "ego4d": 11,
+        "open-x-embodiment": 16,
+        "bridge-data-v2": 9,
+        "droid": 16,
+        "calvin": 10,
+        "maniskill": 4,
+        "language-table": 6,
+        "hoi4d": 1,
+        "robocasa": 1,
+        "roboset": 1,
+        "libero": 1,
+        "umi": 2,
+        "ego-exo4d": 1
+      }
+    },
+    "2024-06": {
+      "papers_scanned": 601,
+      "mentions": {
+        "ego4d": 8,
+        "epic-kitchens": 3,
+        "droid": 14,
+        "maniskill": 9,
+        "robocasa": 3,
+        "open-x-embodiment": 26,
+        "libero": 7,
+        "language-table": 6,
+        "umi": 6,
+        "calvin": 7,
+        "bridge-data-v2": 7,
+        "rh20t": 3
+      }
+    },
+    "2024-07": {
+      "papers_scanned": 693,
+      "mentions": {
+        "droid": 17,
+        "umi": 5,
+        "open-x-embodiment": 28,
+        "ego4d": 8,
+        "ego-exo4d": 2,
+        "calvin": 9,
+        "hoi4d": 2,
+        "epic-kitchens": 5,
+        "robocasa": 2,
+        "libero": 5,
+        "maniskill": 11,
+        "language-table": 3,
+        "bridge-data-v2": 6,
+        "rh20t": 2,
+        "umi-on-legs": 1
+      }
+    },
+    "2024-08": {
+      "papers_scanned": 518,
+      "mentions": {
+        "droid": 12,
+        "maniskill": 5,
+        "calvin": 8,
+        "language-table": 2,
+        "open-x-embodiment": 19,
+        "libero": 5,
+        "robocasa": 2,
+        "umi": 4,
+        "epic-kitchens": 2,
+        "ego4d": 4,
+        "hoi4d": 2,
+        "rh20t": 5,
+        "bridge-data-v2": 6,
+        "umi-on-legs": 1
+      }
+    },
+    "2024-09": {
+      "papers_scanned": 1072,
+      "mentions": {
+        "ego4d": 9,
+        "droid": 31,
+        "maniskill": 8,
+        "robocasa": 3,
+        "umi": 14,
+        "robotwin": 1,
+        "libero": 6,
+        "open-x-embodiment": 32,
+        "bridge-data-v2": 9,
+        "rh20t": 4,
+        "calvin": 5,
+        "epic-kitchens": 2,
+        "umi-on-legs": 2,
+        "roboset": 1,
+        "language-table": 2
+      }
+    },
+    "2024-10": {
+      "papers_scanned": 941,
+      "mentions": {
+        "droid": 46,
+        "open-x-embodiment": 61,
+        "maniskill": 20,
+        "robocasa": 9,
+        "calvin": 21,
+        "libero": 8,
+        "epic-kitchens": 8,
+        "ego4d": 14,
+        "bridge-data-v2": 20,
+        "rh20t": 10,
+        "umi": 22,
+        "umi-on-legs": 1,
+        "roboset": 1,
+        "language-table": 5,
+        "ego-exo4d": 2,
+        "hoi4d": 1
+      }
+    },
+    "2024-11": {
+      "papers_scanned": 756,
+      "mentions": {
+        "open-x-embodiment": 25,
+        "libero": 9,
+        "calvin": 15,
+        "umi": 11,
+        "umi-on-legs": 5,
+        "maniskill": 9,
+        "droid": 28,
+        "rh20t": 6,
+        "ego4d": 7,
+        "epic-kitchens": 7,
+        "bridge-data-v2": 12,
+        "language-table": 2,
+        "roboset": 1,
+        "hoi4d": 2,
+        "robotwin": 1,
+        "robocasa": 1
+      }
+    },
+    "2024-12": {
+      "papers_scanned": 647,
+      "mentions": {
+        "open-x-embodiment": 39,
+        "libero": 9,
+        "droid": 32,
+        "ego4d": 9,
+        "robocasa": 7,
+        "calvin": 15,
+        "umi": 11,
+        "bridge-data-v2": 14,
+        "rh20t": 4,
+        "hoi4d": 2,
+        "maniskill": 9,
+        "umi-on-legs": 5,
+        "language-table": 3,
+        "epic-kitchens": 3,
+        "roboset": 1,
+        "ego-exo4d": 1
+      }
+    },
+    "2025-01": {
+      "papers_scanned": 497,
+      "mentions": {
+        "maniskill": 3,
+        "language-table": 3,
+        "libero": 6,
+        "calvin": 5,
+        "bridge-data-v2": 7,
+        "open-x-embodiment": 14,
+        "ego-exo4d": 5,
+        "umi": 7,
+        "robocasa": 2,
+        "droid": 20,
+        "ego4d": 7,
+        "epic-kitchens": 5,
+        "hoi4d": 1,
+        "umi-on-legs": 4,
+        "rh20t": 4,
+        "robotwin": 1
+      }
+    },
+    "2025-02": {
+      "papers_scanned": 720,
+      "mentions": {
+        "open-x-embodiment": 50,
+        "maniskill": 17,
+        "umi-on-legs": 7,
+        "droid": 28,
+        "umi": 15,
+        "calvin": 22,
+        "ego4d": 12,
+        "epic-kitchens": 9,
+        "rh20t": 8,
+        "libero": 15,
+        "bridge-data-v2": 15,
+        "robocasa": 11,
+        "language-table": 3,
+        "ego-exo4d": 2,
+        "roboset": 2,
+        "robotwin": 1,
+        "hoi4d": 4
+      }
+    },
+    "2025-03": {
+      "papers_scanned": 1168,
+      "mentions": {
+        "maniskill": 26,
+        "droid": 47,
+        "robotwin": 9,
+        "open-x-embodiment": 65,
+        "bridge-data-v2": 21,
+        "rh20t": 17,
+        "umi": 35,
+        "robocasa": 13,
+        "calvin": 26,
+        "libero": 12,
+        "ego4d": 16,
+        "epic-kitchens": 12,
+        "hoi4d": 10,
+        "umi-on-legs": 5,
+        "ego-exo4d": 9,
+        "language-table": 3,
+        "roboset": 4
+      }
+    },
+    "2025-04": {
+      "papers_scanned": 810,
+      "mentions": {
+        "libero": 7,
+        "ego4d": 4,
+        "epic-kitchens": 4,
+        "rh20t": 6,
+        "calvin": 14,
+        "umi": 14,
+        "umi-on-legs": 4,
+        "droid": 21,
+        "open-x-embodiment": 22,
+        "bridge-data-v2": 9,
+        "maniskill": 7,
+        "language-table": 3,
+        "ego-exo4d": 1,
+        "robocasa": 6,
+        "robotwin": 2,
+        "hoi4d": 3
+      }
+    },
+    "2025-05": {
+      "papers_scanned": 1005,
+      "mentions": {
+        "open-x-embodiment": 100,
+        "calvin": 35,
+        "umi": 31,
+        "rh20t": 18,
+        "droid": 62,
+        "maniskill": 24,
+        "robotwin": 9,
+        "language-table": 6,
+        "bridge-data-v2": 35,
+        "robocasa": 10,
+        "libero": 34,
+        "roboset": 3,
+        "umi-on-legs": 11,
+        "epic-kitchens": 9,
+        "ego4d": 15,
+        "hoi4d": 3,
+        "egodex": 1,
+        "ego-exo4d": 1
+      }
+    },
+    "2025-06": {
+      "papers_scanned": 870,
+      "mentions": {
+        "droid": 45,
+        "robotwin": 9,
+        "umi-on-legs": 8,
+        "robocasa": 14,
+        "open-x-embodiment": 70,
+        "libero": 37,
+        "maniskill": 20,
+        "umi": 31,
+        "rh20t": 16,
+        "bridge-data-v2": 20,
+        "language-table": 3,
+        "roboset": 1,
+        "calvin": 27,
+        "ego4d": 8,
+        "hoi4d": 2,
+        "ego-exo4d": 5,
+        "epic-kitchens": 3
+      }
+    },
+    "2025-07": {
+      "papers_scanned": 800,
+      "mentions": {
+        "open-x-embodiment": 41,
+        "robotwin": 17,
+        "maniskill": 21,
+        "robocasa": 6,
+        "droid": 30,
+        "rh20t": 13,
+        "bridge-data-v2": 17,
+        "umi": 13,
+        "ego-exo4d": 5,
+        "libero": 17,
+        "calvin": 14,
+        "epic-kitchens": 9,
+        "ego4d": 14,
+        "language-table": 3,
+        "hoi4d": 5,
+        "umi-on-legs": 3,
+        "roboset": 1,
+        "egodex": 4
+      }
+    },
+    "2025-08": {
+      "papers_scanned": 783,
+      "mentions": {
+        "umi": 9,
+        "open-x-embodiment": 54,
+        "calvin": 17,
+        "libero": 32,
+        "robocasa": 11,
+        "maniskill": 13,
+        "droid": 37,
+        "bridge-data-v2": 19,
+        "robotwin": 9,
+        "hoi4d": 3,
+        "epic-kitchens": 8,
+        "rh20t": 10,
+        "language-table": 1,
+        "ego4d": 10,
+        "umi-on-legs": 5,
+        "ego-exo4d": 3,
+        "egodex": 2,
+        "roboset": 1
+      }
+    },
+    "2025-09": {
+      "papers_scanned": 1171,
+      "mentions": {
+        "bridge-data-v2": 29,
+        "droid": 60,
+        "egodex": 7,
+        "ego4d": 16,
+        "umi": 34,
+        "libero": 38,
+        "open-x-embodiment": 75,
+        "robotwin": 16,
+        "calvin": 22,
+        "maniskill": 30,
+        "robocasa": 10,
+        "epic-kitchens": 12,
+        "hoi4d": 4,
+        "rh20t": 8,
+        "umi-on-legs": 4,
+        "language-table": 5,
+        "roboset": 3,
+        "ego-exo4d": 2
+      }
+    },
+    "2025-10": {
+      "papers_scanned": 1028,
+      "mentions": {
+        "ego4d": 17,
+        "libero": 61,
+        "calvin": 37,
+        "open-x-embodiment": 93,
+        "umi": 20,
+        "droid": 67,
+        "maniskill": 41,
+        "robocasa": 28,
+        "bridge-data-v2": 39,
+        "robotwin": 26,
+        "roboset": 3,
+        "rh20t": 15,
+        "umi-on-legs": 6,
+        "hoi4d": 6,
+        "epic-kitchens": 9,
+        "egodex": 10,
+        "ego-exo4d": 5,
+        "language-table": 4
+      }
+    },
+    "2025-11": {
+      "papers_scanned": 850,
+      "mentions": {
+        "robotwin": 21,
+        "maniskill": 23,
+        "robocasa": 12,
+        "rh20t": 7,
+        "open-x-embodiment": 68,
+        "droid": 50,
+        "bridge-data-v2": 33,
+        "libero": 57,
+        "calvin": 26,
+        "ego4d": 14,
+        "egodex": 5,
+        "hoi4d": 2,
+        "umi": 13,
+        "epic-kitchens": 9,
+        "language-table": 4,
+        "roboset": 3,
+        "umi-on-legs": 4,
+        "ego-exo4d": 8
+      }
+    },
+    "2025-12": {
+      "papers_scanned": 822,
+      "mentions": {
+        "droid": 60,
+        "robocasa": 19,
+        "open-x-embodiment": 72,
+        "calvin": 20,
+        "libero": 51,
+        "rh20t": 12,
+        "umi": 17,
+        "bridge-data-v2": 38,
+        "maniskill": 18,
+        "language-table": 6,
+        "roboset": 2,
+        "robotwin": 18,
+        "ego4d": 23,
+        "ego-exo4d": 7,
+        "umi-on-legs": 2,
+        "epic-kitchens": 7,
+        "hoi4d": 8,
+        "egodex": 14
+      }
+    },
+    "2026-01": {
+      "papers_scanned": 698,
+      "mentions": {
+        "open-x-embodiment": 53,
+        "droid": 40,
+        "bridge-data-v2": 24,
+        "rh20t": 9,
+        "libero": 43,
+        "maniskill": 24,
+        "robotwin": 26,
+        "robocasa": 18,
+        "calvin": 17,
+        "ego4d": 10,
+        "egodex": 5,
+        "epic-kitchens": 5,
+        "umi-on-legs": 3,
+        "language-table": 2,
+        "umi": 18,
+        "roboset": 1,
+        "hoi4d": 4,
+        "ego-exo4d": 2
+      }
+    },
+    "2026-02": {
+      "papers_scanned": 1055,
+      "mentions": {
+        "open-x-embodiment": 83,
+        "ego4d": 18,
+        "egodex": 12,
+        "umi": 41,
+        "epic-kitchens": 12,
+        "libero": 78,
+        "robotwin": 31,
+        "calvin": 37,
+        "maniskill": 28,
+        "droid": 65,
+        "bridge-data-v2": 33,
+        "rh20t": 9,
+        "robocasa": 20,
+        "ego-exo4d": 5,
+        "hoi4d": 6,
+        "language-table": 5,
+        "umi-on-legs": 6
+      }
+    },
+    "2026-03": {
+      "papers_scanned": 1505,
+      "mentions": {
+        "open-x-embodiment": 115,
+        "bridge-data-v2": 41,
+        "calvin": 44,
+        "robotwin": 43,
+        "libero": 108,
+        "robocasa": 30,
+        "maniskill": 57,
+        "droid": 82,
+        "umi": 36,
+        "epic-kitchens": 11,
+        "rh20t": 8,
+        "egodex": 11,
+        "language-table": 4,
+        "roboset": 1,
+        "umi-on-legs": 6,
+        "ego-exo4d": 7,
+        "hoi4d": 10,
+        "ego4d": 19
+      }
+    },
+    "2026-04": {
+      "papers_scanned": 966,
+      "mentions": {
+        "umi": 29,
+        "droid": 62,
+        "rh20t": 17,
+        "calvin": 34,
+        "maniskill": 38,
+        "open-x-embodiment": 78,
+        "libero": 69,
+        "ego4d": 22,
+        "epic-kitchens": 17,
+        "robocasa": 37,
+        "umi-on-legs": 8,
+        "bridge-data-v2": 31,
+        "robotwin": 36,
+        "hoi4d": 8,
+        "egodex": 14,
+        "language-table": 5,
+        "ego-exo4d": 8,
+        "roboset": 1
+      }
+    },
+    "2026-05": {
+      "papers_scanned": 1238,
+      "mentions": {
+        "libero": 142,
+        "open-x-embodiment": 120,
+        "maniskill": 45,
+        "robotwin": 73,
+        "ego4d": 22,
+        "droid": 80,
+        "epic-kitchens": 14,
+        "hoi4d": 9,
+        "egodex": 12,
+        "umi": 28,
+        "robocasa": 42,
+        "bridge-data-v2": 47,
+        "rh20t": 16,
+        "ego-exo4d": 8,
+        "language-table": 5,
+        "umi-on-legs": 4,
+        "calvin": 47,
+        "roboset": 2
+      }
+    },
+    "2026-06": {
+      "papers_scanned": 1517,
+      "mentions": {
+        "droid": 162,
+        "calvin": 56,
+        "libero": 196,
+        "umi": 61,
+        "maniskill": 69,
+        "bridge-data-v2": 66,
+        "ego4d": 43,
+        "epic-kitchens": 22,
+        "robotwin": 86,
+        "robocasa": 67,
+        "open-x-embodiment": 201,
+        "rh20t": 27,
+        "hoi4d": 15,
+        "ego-exo4d": 21,
+        "umi-on-legs": 8,
+        "egodex": 35,
+        "roboset": 4,
+        "language-table": 6,
+        "hy-umi-10k": 1
+      }
+    },
+    "2026-07": {
+      "papers_scanned": 1178,
+      "mentions": {
+        "libero": 133,
+        "open-x-embodiment": 98,
+        "droid": 95,
+        "bridge-data-v2": 33,
+        "robotwin": 47,
+        "robocasa": 37,
+        "hoi4d": 7,
+        "umi": 32,
+        "ego4d": 16,
+        "egodex": 22,
+        "maniskill": 27,
+        "calvin": 39,
+        "ego-exo4d": 10,
+        "epic-kitchens": 13,
+        "umi-on-legs": 7,
+        "language-table": 3,
+        "roboset": 2,
+        "rh20t": 7,
+        "hifi-umi": 1
+      }
+    },
+    "2026-08": {
+      "papers_scanned": 1165,
+      "mentions": {
+        "libero": 157,
+        "robotwin": 76,
+        "droid": 78,
+        "open-x-embodiment": 100,
+        "maniskill": 30,
+        "bridge-data-v2": 36,
+        "robocasa": 40,
+        "rh20t": 13,
+        "umi": 27,
+        "calvin": 37,
+        "ego4d": 22,
+        "egodex": 27,
+        "epic-kitchens": 12,
+        "ego-exo4d": 11,
+        "hoi4d": 8,
+        "umi-on-legs": 2,
+        "language-table": 6,
+        "roboset": 1
+      }
+    },
+    "2026-09": {
+      "papers_scanned": 2129,
+      "mentions": {
+        "umi": 80,
+        "maniskill": 89,
+        "libero": 295,
+        "calvin": 78,
+        "open-x-embodiment": 152,
+        "robotwin": 144,
+        "robocasa": 101,
+        "droid": 142,
+        "rh20t": 22,
+        "bridge-data-v2": 46,
+        "ego4d": 36,
+        "egodex": 39,
+        "epic-kitchens": 19,
+        "ego-exo4d": 23,
+        "hoi4d": 10,
+        "umi-on-legs": 8,
+        "language-table": 5,
+        "hy-umi-10k": 3,
+        "hifi-umi": 6,
+        "roboset": 3
+      }
+    },
+    "2026-10": {
+      "papers_scanned": 2188,
+      "mentions": {
+        "calvin": 87,
+        "libero": 372,
+        "maniskill": 94,
+        "robocasa": 141,
+        "robotwin": 195,
+        "bridge-data-v2": 68,
+        "droid": 209,
+        "umi": 83,
+        "open-x-embodiment": 204,
+        "rh20t": 22,
+        "umi-on-legs": 14,
+        "language-table": 11,
+        "epic-kitchens": 25,
+        "hoi4d": 11,
+        "egodex": 56,
+        "ego4d": 43,
+        "ego-exo4d": 14,
+        "roboset": 4,
+        "hifi-umi": 6,
+        "hy-umi-10k": 1
+      }
+    }
+  },
+  "datasets": {
+    "open-x-embodiment": {
+      "label": "Open X-Embodiment",
+      "modality": "Robot demonstrations",
+      "url": "https://robotics-transformer-x.github.io/"
+    },
+    "droid": {
+      "label": "DROID",
+      "modality": "Robot demonstrations",
+      "url": "https://droid-dataset.github.io/droid/the-droid-dataset"
+    },
+    "bridge-data-v2": {
+      "label": "BridgeData V2",
+      "modality": "Robot demonstrations",
+      "url": "https://rail-berkeley.github.io/bridgedata/"
+    },
+    "language-table": {
+      "label": "Language Table",
+      "modality": "Robot demonstrations",
+      "url": "https://github.com/google-research/language-table"
+    },
+    "rh20t": {
+      "label": "RH20T",
+      "modality": "Robot demonstrations",
+      "url": "https://rh20t.github.io/"
+    },
+    "roboset": {
+      "label": "RoboSet",
+      "modality": "Robot demonstrations",
+      "url": "https://robopen.github.io/roboset/"
+    },
+    "libero": {
+      "label": "LIBERO",
+      "modality": "Simulation demonstrations",
+      "url": "https://github.com/Lifelong-Robot-Learning/LIBERO"
+    },
+    "calvin": {
+      "label": "CALVIN",
+      "modality": "Simulation demonstrations",
+      "url": "https://github.com/mees/calvin"
+    },
+    "robocasa": {
+      "label": "RoboCasa",
+      "modality": "Simulation demonstrations",
+      "url": "https://robocasa.ai/"
+    },
+    "robotwin": {
+      "label": "RoboTwin",
+      "modality": "Simulation demonstrations",
+      "url": "https://robotwin-platform.github.io/"
+    },
+    "maniskill": {
+      "label": "ManiSkill",
+      "modality": "Simulation demonstrations",
+      "url": "https://github.com/haosulab/ManiSkill"
+    },
+    "egodex": {
+      "label": "EgoDex",
+      "modality": "Human video",
+      "url": "https://github.com/apple-aiml-research/ml-egodex#license"
+    },
+    "ego4d": {
+      "label": "Ego4D",
+      "modality": "Human video",
+      "url": "https://ego4d-data.org/"
+    },
+    "ego-exo4d": {
+      "label": "Ego-Exo4D",
+      "modality": "Human video",
+      "url": "https://ego-exo4d-data.org/"
+    },
+    "epic-kitchens": {
+      "label": "EPIC-KITCHENS",
+      "modality": "Human video",
+      "url": "https://epic-kitchens.github.io/"
+    },
+    "hoi4d": {
+      "label": "HOI4D",
+      "modality": "Human video",
+      "url": "https://hoi4d.github.io/"
+    },
+    "umi": {
+      "label": "UMI demonstrations (Chi et al.)",
+      "modality": "Handheld gripper demonstrations",
+      "url": "https://huggingface.co/datasets/real-stanford/universal_manipulation_interface"
+    },
+    "hy-umi-10k": {
+      "label": "Hy-UMI-10K (public subset)",
+      "modality": "Handheld gripper demonstrations",
+      "url": "https://huggingface.co/datasets/tencent/Hy-Embodied-0.5-VLA-Data"
+    },
+    "umi-on-legs": {
+      "label": "UMI on Legs demonstrations",
+      "modality": "Handheld gripper demonstrations",
+      "url": "https://github.com/real-stanford/umi-on-legs"
+    },
+    "hifi-umi": {
+      "label": "HiFi-UMI-2K",
+      "modality": "Handheld gripper demonstrations",
+      "url": "https://huggingface.co/datasets/simple-world-lab/HiFi-UMI-2K"
+    }
+  }
+}
