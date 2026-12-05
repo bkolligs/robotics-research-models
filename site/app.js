@@ -186,7 +186,7 @@ function renderChart() {
     `<div class="legend">${selectedFirst(allKeys, (key) => !state.hidden.has(key), (key) => state.summary[state.view].find((row) => row.id === key)?.papers || 0).map((key) => `<button type="button" data-series="${escapeAttr(key)}" aria-pressed="${!state.hidden.has(key)}" class="${state.hidden.has(key) ? "off" : ""}"><span class="swatch" style="background:${color(key)}"></span><span><strong>${escapeHtml(nameOf(key))}</strong>${origin(key) ? `<small>${escapeHtml(origin(key))}</small>` : ""}</span></button>`).join("")}</div>`;
   document.getElementById("chart-note").textContent =
     "We track mentions: one paper can mention several models, so stacked percentages can exceed 100%.";
-  document.querySelectorAll(".stack-segment").forEach((segment) => {
+  document.querySelectorAll("#chart .stack-segment").forEach((segment) => {
     for (const event of ["mouseenter", "focus", "click"]) segment.addEventListener(event, () => {
       document.getElementById("stack-detail").textContent = segment.dataset.detail;
     });

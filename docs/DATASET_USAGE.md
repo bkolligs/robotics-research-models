@@ -1,7 +1,7 @@
 # Dataset usage survey
 
-The roundup’s **Datasets** tab shows monthly shares for every tracked dataset
-in one chart. Choose full-text mentions, training use, or evaluation use.
+The roundup’s **Datasets** tab shows stacked monthly shares for every tracked
+dataset. Choose full-text mentions, training use, or evaluation use.
 Rankings and period counts link to the evidence in individual papers.
 **Policy & Architecture** shows the model, baseline, and architecture analyses.
 

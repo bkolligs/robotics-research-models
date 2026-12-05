@@ -1,4 +1,4 @@
-{
+(() => {
   const tabs = [...document.querySelectorAll("[data-panel]")];
 
   function selectTab(panel, updateUrl) {
@@ -36,4 +36,4 @@
 
   openFromHash();
   window.addEventListener("hashchange", openFromHash);
-}
+})();

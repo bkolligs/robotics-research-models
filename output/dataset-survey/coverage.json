@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "source_database_sha256": "14b1bb188f9e791f1c452640571c1c6ce23667d7c3fce9a992825fffdb2af5de",
-  "scanner_sha256": "3778fbef91b54c81b4777828e81e8ca816c628f546c0a421bb27dcc41bb0dd3b",
+  "scanner_sha256": "379b07b3c6fe663330ba1fee9d446869c5935a84ff9b34afc675af7fda3fae5d",
   "papers_scanned": 39512,
   "candidate_pairs": 12470,
   "monthly": {

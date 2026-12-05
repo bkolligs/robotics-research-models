@@ -305,26 +305,34 @@ def summarize(records, candidates, catalog_hash, cache_path, model, key, concurr
     cache_path.parent.mkdir(parents=True, exist_ok=True)
     with closing(sqlite3.connect(cache_path, timeout=60)) as cache:
         cache.execute("CREATE TABLE IF NOT EXISTS decisions (fingerprint TEXT PRIMARY KEY, result TEXT NOT NULL)")
-        pending = []
+        pending = defaultdict(list)
         for paper, dataset, payload, fingerprint in jobs:
             cached = cache.execute("SELECT result FROM decisions WHERE fingerprint=?", (fingerprint,)).fetchone()
             if cached:
                 record_uses(paper, dataset, payload, json.loads(cached[0]))
             else:
-                pending.append((paper, dataset, payload, fingerprint))
+                pending[fingerprint].append((paper, dataset, payload))
         if pending and not key:
             raise ValueError(f"TYPESAFE_API_KEY is required for {len(pending):,} uncached Jev decisions")
         print(f"{len(jobs):,} candidate pairs; {len(pending):,} require Jev", flush=True)
+        requests = list(pending.items())
         with ThreadPoolExecutor(max_workers=concurrency) as pool:
-            for start in range(0, len(pending), concurrency):
-                batch = pending[start:start + concurrency]
-                futures = {pool.submit(classifier, job[2], key): job for job in batch}
+            for start in range(0, len(requests), concurrency):
+                batch = requests[start:start + concurrency]
+                futures = {
+                    pool.submit(classifier, pairs[0][2], key): (fingerprint, pairs)
+                    for fingerprint, pairs in batch
+                }
                 for future in as_completed(futures):
-                    paper, dataset, payload, fingerprint = futures[future]
+                    fingerprint, pairs = futures[future]
                     decision = future.result()
                     with cache:
                         cache.execute("INSERT OR IGNORE INTO decisions VALUES (?, ?)", (fingerprint, json.dumps(decision)))
-                    record_uses(paper, dataset, payload, decision)
+                        stored = cache.execute("SELECT result FROM decisions WHERE fingerprint=?",
+                                               (fingerprint,)).fetchone()
+                    decision = json.loads(stored[0])
+                    for paper, dataset, payload in pairs:
+                        record_uses(paper, dataset, payload, decision)
                 if start == 0 or (start // concurrency) % 10 == 0:
                     print(f"Classified {start + len(batch):,}/{len(pending):,} uncached pairs", flush=True)
                 if checkpoint is not None and (start // concurrency + 1) % 50 == 0:

@@ -250,6 +250,5 @@ select { padding: 6px; border: 1px solid var(--line); background: var(--card); c
 .dataset-rank-list .num { text-align: right; }
 .dataset-rank-track { background: var(--bg); position: relative; height: 9px; }
 .dataset-rank-track i { position: absolute; inset: 0 auto 0 0; background: var(--accent); }
-.dataset-trend-point { stroke: var(--card); }
 .dataset-papers .note { overflow-wrap: anywhere; }
 .dataset-papers .dataset-excerpt { display: block; white-space: pre-wrap; max-height: 11rem; overflow: auto; }

@@ -1,4 +1,4 @@
-{
+(() => {
   const roleNames = {
     "post-training": "Post-training or co-training",
     transfer: "Pretraining for downstream transfer",
@@ -57,44 +57,48 @@
         rates: counts.map((count, i) => 100 * count / survey.monthly[months[i]].papers_scanned)};
     });
     const active = series.filter(item => !hidden.has(item.id));
-    const max = Math.ceil(Math.max(0.25, ...active.flatMap(item => item.rates)) * 4) / 4;
-    const width = 1040, height = 330;
+    const totals = months.map((_, i) => active.reduce((sum, item) => sum + item.rates[i], 0));
+    const max = Math.ceil(Math.max(10, ...totals) / 10) * 10;
+    const width = 1040, height = 380;
     const left = 60, right = 42, top = 22, bottom = 44;
     const span = width - left - right;
-    const x = (i) => left + span * i / Math.max(months.length - 1, 1);
+    const step = span / months.length;
+    const x = (i) => left + (i + 0.5) * step;
     const y = (value) => height - bottom - (height - top - bottom) * value / max;
     const axis = [];
-    for (let tick = 0; tick <= 4; tick++) {
-      const value = max * tick / 4;
+    for (let tick = 0; tick <= 5; tick++) {
+      const value = max * tick / 5;
       axis.push(`<line x1="${left}" x2="${width - right}" y1="${y(value)}" y2="${y(value)}" stroke="#e4ddd2"/>
-        <text x="${left - 8}" y="${y(value) + 4}" text-anchor="end">${+value.toFixed(2)}%</text>`);
+        <text x="${left - 8}" y="${y(value) + 4}" text-anchor="end">${value}%</text>`);
     }
     for (const i of chartTickIndices(months.length, span, 3)) {
       axis.push(`<text x="${x(i)}" y="${height - 19}" text-anchor="middle">${escapeHtml(months[i])}</text>`);
     }
-    const lines = active.slice().reverse().map(item => {
-      const points = item.rates.map((value, i) => `${x(i)},${y(value)}`).join(" ");
-      const last = item.counts.findLastIndex(count => count > 0);
-      const markers = item.counts.map((count, i) => {
-        if (!count) return "";
-        const total = survey.monthly[months[i]].papers_scanned;
-        const detail = `${months[i]} · ${item.label} · ${label} · ${count.toLocaleString()} of ${total.toLocaleString()} papers (${item.rates[i].toFixed(2)}%)`;
-        return `<circle class="trend-point dataset-trend-point" data-detail="${escapeAttr(detail)}"
-          aria-label="${escapeAttr(detail)}" tabindex="${i === last ? 0 : -1}" cx="${x(i)}" cy="${y(item.rates[i])}"
-          r="3.5" fill="${item.color}"><title>${escapeHtml(detail)}</title></circle>`;
+    const bars = months.flatMap((month, i) => {
+      let bottom = 0;
+      const total = survey.monthly[month].papers_scanned;
+      return active.filter(item => item.counts[i]).map(item => {
+        const count = item.counts[i];
+        const value = item.rates[i];
+        const topOfBar = y(bottom + value);
+        const barHeight = y(bottom) - topOfBar;
+        bottom += value;
+        const detail = `${month} · ${item.label} · ${label} · ${count.toLocaleString()} of ${total.toLocaleString()} papers (${value.toFixed(2)}%)`;
+        return `<rect class="stack-segment" data-series-id="${escapeAttr(item.id)}" data-detail="${escapeAttr(detail)}"
+          aria-label="${escapeAttr(detail)}" tabindex="0" x="${x(i) - step * 0.42}" y="${topOfBar}"
+          width="${step * 0.84}" height="${barHeight}" fill="${item.color}"><title>${escapeHtml(detail)}</title></rect>`;
       });
-      return `<polyline points="${points}" fill="none" stroke="${item.color}" stroke-width="2"/>${markers.join("")}`;
     });
     trendChart.innerHTML = `<div class="stack-scroll" tabindex="0" role="region" aria-label="Monthly dataset trends">
       <svg viewBox="0 0 ${width} ${height}" aria-label="${escapeAttr(label)} by dataset and month"
-        font-size="12" fill="#5c564c">${axis.join("")}${lines.join("")}</svg>
+        font-size="12" fill="#5c564c">${axis.join("")}${bars.join("")}</svg>
       </div><div class="legend">${series.map(({id, label, color}) =>
         `<button type="button" data-dataset-series="${escapeAttr(id)}" aria-pressed="${!hidden.has(id)}"
           class="${hidden.has(id) ? "off" : ""}"><i class="swatch" style="background:${color}"></i>
           <strong>${escapeHtml(label)}</strong></button>`).join("")}</div>`;
     trendDetail.hidden = false;
     trendDetail.textContent = active.length
-      ? "Select a dataset in the legend to hide or show it. Hover or tap a point for the paper count."
+      ? "Select a dataset in the legend to hide or show it. Hover, tap, or focus a bar segment for the paper count."
       : "Select a dataset in the legend to show its trend.";
   }
 
@@ -112,7 +116,7 @@
     ids.sort((a, b) => totals[b] - totals[a] || survey.datasets[a].label.localeCompare(survey.datasets[b].label));
     overviewStatus.textContent = `${survey.papers_scanned.toLocaleString()} full-text cs.RO papers scanned for ${ids.length} named datasets through ${months.at(-1)}.` +
       (complete ? ` Jev classified ${survey.candidate_pairs.toLocaleString()} paper–dataset pairs.` : " Jev classification is pending. Usage charts show the manual training pilot.");
-    trendNote.textContent = "Monthly shares use all successfully scanned cs.RO papers. Full-text mentions include citations." +
+    trendNote.textContent = "Monthly shares use all successfully scanned cs.RO papers. Papers can count for several datasets, so a stack can exceed 100%. Full-text mentions include citations." +
       (complete ? "" : " Training and evaluation trends will appear after Jev classification.");
     document.getElementById("dataset-trend-control").hidden = false;
     const hidden = new Set();
@@ -267,4 +271,4 @@
   const observer = new MutationObserver(loadWhenVisible);
   observer.observe(panel, {attributes: true, attributeFilter: ["hidden"]});
   loadWhenVisible();
-}
+})();

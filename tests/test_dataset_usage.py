@@ -120,3 +120,11 @@ class CorpusDatasetSurveyTests(unittest.TestCase):
             self.assertEqual(again, result)
             self.assertEqual(classifier.call_count, 2)
             self.assertIn("none", build_request(records[0], "droid", candidates["1"]["droid"], "test")["questions"]["transfer_source"]["criteria"])
+
+            duplicate = dict(records[0], id="3", version="3v1")
+            classifier.reset_mock()
+            duplicated = summarize([*records, duplicate], {**candidates, "3": candidates["1"]},
+                                    "hash", root / "dedup.sqlite", "test-model", "test", 2, classifier)
+            self.assertEqual(classifier.call_count, 2)
+            self.assertEqual(duplicated["candidate_pairs"], 4)
+            self.assertEqual(duplicated["papers"][0]["datasets"], duplicated["papers"][1]["datasets"])
