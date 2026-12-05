@@ -130,6 +130,12 @@ _UMI_SOURCE_REVIEWS = {
             "evidence": "The authors run Chi et al.'s in-the-wild cup rearrangement benchmark with the released policy on a quadruped, reporting 85% and 80% success with two odometry setups.",
         },
     },
+    "2610.07922v1": {
+        "transfer": {
+            "section": "Source review · §4.1 and Appendix B.1",
+            "evidence": "OpenWAM includes Chi et al.'s UMI recordings in its robot-video pretraining corpus. Downstream policies use the resulting visual backbone for robotic control.",
+        },
+    },
     "2610.37381v3": {
         "transfer": {
             "section": "Source review · §2.2.2, UMI Data, and §5, Evaluation",
@@ -151,6 +157,12 @@ _OTHER_SOURCE_REVIEWS = {
         },
         # ReCo generates its benchmark trajectories independently.
         "2610.01612v1": {},
+        "2610.07922v1": {
+            "transfer": {
+                "section": "Source review · §4.1 and Appendix B.1",
+                "evidence": "OpenWAM identifies UMI on Legs as a component of its robot-video pretraining corpus. Downstream policies use the resulting visual backbone for robotic control.",
+            },
+        },
     },
     "fastumi-data": {
         # Self-Labeled Preference Transfer collects its own demonstrations using the hardware.

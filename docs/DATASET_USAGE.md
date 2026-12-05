@@ -24,10 +24,11 @@ evaluation. Each role requires at least 70% probability and a selected
 supporting excerpt. For the original UMI release, we also check the evidence
 for release-specific wording. Version-pinned source reviews cover the release
 paper, the Diffusion Meets DAgger replication, UMI on Legs' evaluation
-of the original cup rearrangement benchmark, and PDRVLA's use of the
-original UMI and FastUMI-100K recordings. For the UMI on Legs recordings,
-the source reviews count CMP's training and evaluation on derived trajectories
-and exclude ReCo's comparison on independently generated trajectories.
+of the original cup rearrangement benchmark. Source reviews also cover
+PDRVLA's use of the original UMI and FastUMI-100K recordings and OpenWAM's
+pretraining on the original UMI and UMI on Legs recordings. For UMI on Legs,
+they count CMP's training and evaluation on derived trajectories and exclude
+ReCo's comparison on independently generated trajectories.
 
 - **Post-training and co-training.** The authors use the data to adapt an
   existing model, train a downstream robot policy, or co-train a policy for a
