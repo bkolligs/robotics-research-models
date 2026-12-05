@@ -67,8 +67,9 @@ comes from the raw ZED release and RH20T's tactile observations are limited
 to configuration 7. A dataset can combine simulation and teleoperation,
 as LIBERO does. UMI refers to handheld gripper capture. The Jev survey
 tracks named public releases, including FastUMI-Data, FastUMI-100K,
-ManiWAV, and Jianzhi 10K. The training and evaluation views require evidence for a release, an
-explicit derivative of its recordings, or its benchmark in evaluation.
+ManiWAV, and Jianzhi 10K. The training and evaluation views require evidence
+for a release, an explicit derivative of its recordings, or its benchmark
+in evaluation.
 
 These charts describe the data available from datasets and benchmark
 releases used in the papers. They do not establish which channels each

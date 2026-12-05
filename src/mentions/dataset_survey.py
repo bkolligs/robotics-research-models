@@ -132,7 +132,7 @@ _UMI_SOURCE_REVIEWS = {
     },
     "2610.37381v3": {
         "transfer": {
-            "section": "Source review · §2.2.2, UMI Data, and Table 4",
+            "section": "Source review · §2.2.2, UMI Data, and §5, Evaluation",
             "evidence": "The authors list Chi et al.'s original UMI release in the VLA training mixture and report downstream robot manipulation results.",
         },
     },
@@ -160,7 +160,7 @@ _OTHER_SOURCE_REVIEWS = {
         "2610.37381v3": {
             "transfer": {
                 "section": "Source review · §2.2.2, UMI Data, and Table 4",
-                "evidence": "The authors include 83,648 FastUMI-100K trajectories in their VLA training mixture and report downstream robot manipulation results.",
+                "evidence": "The authors include FastUMI-100K in their VLA training mixture and report 83,648 annotated keyframes from that dataset.",
             },
         },
     },
