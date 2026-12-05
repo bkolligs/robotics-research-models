@@ -78,6 +78,8 @@ class CorpusDatasetSurveyTests(unittest.TestCase):
                 "post-training_source": {"choice": "excerpt_1" if is_droid else "none"},
                 "transfer": {"noul": 0.69},
                 "transfer_source": {"choice": "excerpt_1"},
+                "evaluation": {"noul": 0.98 if not is_droid else 0.3},
+                "evaluation_source": {"choice": "excerpt_1" if not is_droid else "none"},
             }}
 
         classifier = Mock(side_effect=lambda request, key: classify(request, key, request_json=api_response))
@@ -95,16 +97,23 @@ class CorpusDatasetSurveyTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Stale"):
                 load_candidates([shard], records, "different hash")
             candidates = load_candidates([shard], records, "hash")
+            corpus = root / "corpus.jsonl"
             result = summarize(records, candidates, "hash", root / "cache.sqlite", "test-model",
-                               "test", 2, classifier)
+                               "test", 2, classifier, corpus_path=corpus)
             self.assertEqual(result["monthly"]["2025-01"]["mentions"], {"droid": 1, "open-x-embodiment": 1})
             self.assertEqual(result["monthly"]["2025-02"], {"papers_scanned": 1, "mentions": {}})
             self.assertEqual(result["candidate_pairs"], 2)
             self.assertEqual(len(result["papers"]), 1)
             use = result["papers"][0]["datasets"]
-            self.assertEqual(list(use), ["droid"])
             self.assertEqual(list(use["droid"]), ["post-training"])
+            self.assertEqual(list(use["open-x-embodiment"]), ["evaluation"])
+            self.assertEqual(result["monthly"]["2025-01"]["training"], {"droid": 1})
+            self.assertEqual(result["monthly"]["2025-01"]["evaluation"], {"open-x-embodiment": 1})
             self.assertIn("fine-tuned the robotic policy", use["droid"]["post-training"]["evidence"])
+            corpus_rows = [json.loads(line) for line in corpus.read_text().splitlines()]
+            self.assertEqual(len(corpus_rows), 2)
+            self.assertIsNone(corpus_rows[0]["datasets"]["droid"]["roles"]["transfer"]["use"])
+            self.assertEqual(corpus_rows[1]["datasets"], {})
             self.assertEqual(classifier.call_count, 2)
             again = summarize(records, candidates, "hash", root / "cache.sqlite", "test-model",
                               None, 2, classifier)

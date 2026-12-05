@@ -1,0 +1,45 @@
+name: Dataset survey backfill
+
+on:
+  push:
+    branches: [feat/dataset-survey]
+    paths: [.github/workflows/dataset-backfill.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: monthly-corpus
+  cancel-in-progress: false
+
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - run: uv sync --locked --group modal
+      - name: Scan and classify the historical dataset corpus
+        timeout-minutes: 310
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+          TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
+        run: |
+          test -n "$TYPESAFE_API_KEY" || { echo "Missing TYPESAFE_API_KEY secret"; exit 1; }
+          uv run --no-sync modal run scripts/modal_dataset_survey.py --concurrency 16 --persist-cache
+      - name: Publish survey artifacts for preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: dataset-survey
+          path: |
+            output/dataset-survey/coverage.json
+            output/dataset-survey/summary.json
+            output/dataset-survey/corpus.jsonl
+          if-no-files-found: error

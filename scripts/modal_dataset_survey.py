@@ -3,6 +3,7 @@
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+import sqlite3
 
 import modal
 
@@ -12,6 +13,29 @@ from mentions.paths import data_dir, output_dir
 
 app = modal.App("robotics-research-dataset-survey")
 image = modal.Image.debian_slim(python_version="3.12").add_local_python_source("mentions")
+CACHE_VOLUME = "robotics-research-dataset-survey"
+
+
+def restore_cache(volume, cache):
+    if cache.is_file():
+        return
+    if not any(entry.path == cache.name for entry in volume.iterdir("/")):
+        return
+    temporary = cache.with_suffix(".part")
+    with temporary.open("wb") as handle:
+        for chunk in volume.read_file(cache.name):
+            handle.write(chunk)
+    temporary.replace(cache)
+
+
+def save_cache(volume, cache):
+    if not cache.is_file():
+        return
+    with sqlite3.connect(cache) as db:
+        if db.execute("PRAGMA quick_check").fetchone() != ("ok",):
+            raise ValueError("Dataset decision cache failed its integrity check")
+    with volume.batch_upload(force=True) as upload:
+        upload.put_file(cache, "/" + cache.name)
 
 
 @app.function(image=image, cpu=1, memory=2048, timeout=3600, region="us-east")
@@ -22,7 +46,8 @@ def scan(records: list[dict], catalog_hash: str) -> bytes:
 
 
 @app.local_entrypoint()
-def main(database: str = "", scan_only: bool = False, model: str = DEFAULT_MODEL, concurrency: int = 8):
+def main(database: str = "", scan_only: bool = False, model: str = DEFAULT_MODEL,
+         concurrency: int = 8, persist_cache: bool = False):
     if not 1 <= concurrency <= 16:
         raise ValueError("concurrency must be between 1 and 16")
     data = data_dir()
@@ -65,5 +90,13 @@ def main(database: str = "", scan_only: bool = False, model: str = DEFAULT_MODEL
         for shard in pool.map(batch_scan, batches):
             shards.append(shard)
             print(f"Full-text scan shards ready: {len(shards)}/{len(batches)}", flush=True)
-    write_result(catalog, shards, data / "dataset-jev.sqlite", output_dir() / "dataset-survey/summary.json",
-                 model, concurrency, scan_only)
+    cache = data / "dataset-jev.sqlite"
+    cache_volume = modal.Volume.from_name(CACHE_VOLUME, create_if_missing=True) if persist_cache else None
+    if cache_volume is not None:
+        restore_cache(cache_volume, cache)
+    try:
+        write_result(catalog, shards, cache, output_dir() / "dataset-survey/summary.json",
+                     model, concurrency, scan_only)
+    finally:
+        if cache_volume is not None:
+            save_cache(cache_volume, cache)
