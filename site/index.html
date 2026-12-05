@@ -228,6 +228,64 @@
       <p class="stack-detail" id="dataset-trend-detail" aria-live="polite" hidden></p>
     </section>
 
+    <section id="dataset-lifecycle" class="chart-card lifecycle-card" hidden aria-labelledby="dataset-lifecycle-title">
+      <div class="chart-heading">
+        <h2 id="dataset-lifecycle-title">Dataset use after release</h2>
+        <div class="dataset-controls">
+          <div class="lifecycle-control">
+          <label for="dataset-lifecycle-role">Use</label>
+          <select id="dataset-lifecycle-role">
+            <option value="training">Training</option>
+            <option value="evaluation">Evaluation</option>
+          </select>
+          </div>
+          <div class="lifecycle-control">
+          <label for="dataset-lifecycle-axis">Timeline</label>
+          <select id="dataset-lifecycle-axis">
+            <option value="age">Months after release</option>
+            <option value="calendar">Calendar time</option>
+          </select>
+          </div>
+          <div class="lifecycle-control">
+          <label for="dataset-lifecycle-metric">Measure</label>
+          <select id="dataset-lifecycle-metric">
+            <option value="count">Paper count</option>
+            <option value="share">Share of papers</option>
+          </select>
+          </div>
+          <div class="lifecycle-control">
+          <label for="dataset-lifecycle-window">Window</label>
+          <select id="dataset-lifecycle-window">
+            <option value="3">Trailing 3 months</option>
+            <option value="1">Individual months</option>
+          </select>
+          </div>
+        </div>
+      </div>
+      <p id="dataset-lifecycle-coverage" class="note"></p>
+      <div id="dataset-lifecycle-key" class="lifecycle-key" aria-label="Selected dataset colors"></div>
+      <div id="dataset-lifecycle-chart"></div>
+      <p id="dataset-lifecycle-detail" class="stack-detail" aria-live="polite"></p>
+      <details class="lifecycle-models">
+        <summary>Choose datasets to compare</summary>
+        <div id="dataset-lifecycle-picker" class="legend" aria-label="Datasets to compare"></div>
+      </details>
+      <details class="method-details">
+        <summary>Last observed use and release sources</summary>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Selected dataset</th><th>Release reference</th><th>Last observed use</th><th>Papers in latest 3 months</th></tr></thead>
+          <tbody id="dataset-lifecycle-table"></tbody>
+        </table></div>
+      </details>
+      <details class="method-details">
+        <summary>How use after release is measured</summary>
+        <p class="note">Dates use the introducing preprint or a documented public release announcement. Dataset families use the original release as their starting point. Introducing papers are excluded from their own curves.</p>
+        <p class="note">Shares use distinct papers with the selected use of any tracked dataset. A paper can count for several datasets. Earlier use may fall outside corpus coverage.</p>
+        <p id="dataset-lifecycle-exclusions" class="note"></p>
+        <p class="note"><a href="analysis/dataset-lifecycle.json" download>Download monthly data and sources (JSON)</a> · <a href="https://github.com/bkolligs/robotics-research-models/blob/main/docs/DATASET_USAGE.md#dataset-use-after-release">Methodology</a></p>
+      </details>
+    </section>
+
     <section class="chart-card dataset-card" id="dataset-characteristics" hidden aria-labelledby="characteristics-title">
       <div class="chart-heading">
         <h2 id="characteristics-title">Data characteristics over time</h2>
@@ -326,7 +384,8 @@
   <script src="architecture.js?v=date-spacing"></script>
   <script src="llm.js?v=date-spacing"></script>
   <script src="roundup-tabs.js"></script>
-  <script src="dataset-usage.js"></script>
+  <script src="dataset-lifecycle.js"></script>
+  <script src="dataset-usage.js?v=lifecycle"></script>
   <script src="evaluations.js"></script>
   <script src="lifecycle.js?v=date-spacing"></script>
 </body>

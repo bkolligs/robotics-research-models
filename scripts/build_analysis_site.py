@@ -8,6 +8,11 @@ from pathlib import Path
 
 from urllib.parse import urlsplit
 
+if __package__:
+    from .dataset_lifecycle import DATASET_USE_ROLES, submission_dates, summarize_lifecycle
+else:
+    from dataset_lifecycle import DATASET_USE_ROLES, submission_dates, summarize_lifecycle
+
 ROOT = Path(__file__).resolve().parents[1]
 
 def check_plot_coverage(output, summary):
@@ -34,9 +39,6 @@ def check_plot_coverage(output, summary):
         raise ValueError('Lifecycle plot does not cover the current scanned corpus')
 
 
-TRAINING_ROLES = {"post-training", "transfer"}
-
-
 def summarize_characteristics(survey, metadata):
     groups = metadata["groups"]
     profiles = {}
@@ -60,10 +62,10 @@ def summarize_characteristics(survey, metadata):
             month: {"papers": 0, **{group: Counter() for group in groups}}
             for month in sorted(survey["monthly"])
         }
-        for role in ("training", "evaluation")
+        for role in DATASET_USE_ROLES
     }
     for paper in survey["papers"]:
-        for role, accepted in (("training", TRAINING_ROLES), ("evaluation", {"evaluation"})):
+        for role, accepted in DATASET_USE_ROLES.items():
             used = [dataset for dataset, decisions in paper["datasets"].items() if accepted.intersection(decisions)]
             if not used:
                 continue
@@ -91,6 +93,7 @@ def copy_dataset_survey(output, target, summary):
     destination = target/'dataset-survey.json'
     corpus_destination = target/'dataset-corpus.jsonl'
     characteristics_destination = target/'dataset-characteristics.json'
+    lifecycle_destination = target/'dataset-lifecycle.json'
     for name in ('summary.json', 'coverage.json'):
         source = output/'dataset-survey'/name
         if not source.is_file():
@@ -116,15 +119,21 @@ def copy_dataset_survey(output, target, summary):
                 characteristics = summarize_characteristics(dataset, metadata)
                 characteristics_destination.write_text(json.dumps(characteristics, ensure_ascii=False) + '\n',
                                                        encoding='utf-8')
+                releases = json.loads((ROOT/'docs/dataset_releases.json').read_text())
+                published = submission_dates(ROOT/'data/corpus', dataset['papers'])
+                lifecycle = summarize_lifecycle(dataset, releases, published)
+                lifecycle_destination.write_text(json.dumps(lifecycle, ensure_ascii=False) + '\n', encoding='utf-8')
             else:
                 corpus_destination.unlink(missing_ok=True)
                 characteristics_destination.unlink(missing_ok=True)
+                lifecycle_destination.unlink(missing_ok=True)
             shutil.copyfile(source, destination)
             return
         print(f'Skipping dataset {name} from a different corpus snapshot')
     destination.write_text('null\n')
     corpus_destination.unlink(missing_ok=True)
     characteristics_destination.unlink(missing_ok=True)
+    lifecycle_destination.unlink(missing_ok=True)
 
 
 def main():

@@ -311,10 +311,14 @@
     role.addEventListener("change", () => render(data, complete, months));
     period.addEventListener("change", () => render(data, complete, months));
     if (complete) {
-      const characteristics = await readJson("analysis/dataset-characteristics.json").catch(() => null);
-      if (characteristics && characteristics.source_database_sha256 === survey.source_database_sha256) {
-        loadCharacteristics(characteristics);
-      }
+      const loadAnalysis = async (name, renderAnalysis) => {
+        const analysis = await readJson(`analysis/dataset-${name}.json`).catch(() => null);
+        if (analysis?.source_database_sha256 === survey.source_database_sha256) renderAnalysis(analysis);
+      };
+      await Promise.all([
+        loadAnalysis("characteristics", loadCharacteristics),
+        loadAnalysis("lifecycle", loadDatasetLifecycle),
+      ]);
     }
   }
 
