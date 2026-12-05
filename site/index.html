@@ -228,6 +228,34 @@
       <p class="stack-detail" id="dataset-trend-detail" aria-live="polite" hidden></p>
     </section>
 
+    <section class="chart-card dataset-card" id="dataset-characteristics" hidden aria-labelledby="characteristics-title">
+      <div class="chart-heading">
+        <h2 id="characteristics-title">Data characteristics over time</h2>
+        <div class="dataset-controls">
+          <label for="characteristics-group">Show</label>
+          <select id="characteristics-group">
+            <option value="collection">Collection modality</option>
+            <option value="observations">Observations</option>
+            <option value="actions">Actions and motion targets</option>
+          </select>
+          <label for="characteristics-role">Papers with</label>
+          <select id="characteristics-role">
+            <option value="training">Training use</option>
+            <option value="evaluation">Evaluation use</option>
+          </select>
+        </div>
+      </div>
+      <p class="note">Share of papers with the selected use each month. Tags describe documented dataset fields and can overlap. Papers may use a subset of those fields.</p>
+      <div id="characteristics-chart"></div>
+      <p class="stack-detail" id="characteristics-detail" aria-live="polite"></p>
+      <details class="method-details">
+        <summary>Dataset profiles and sources</summary>
+        <p class="note" id="characteristics-coverage"></p>
+        <div class="table-wrap" id="characteristics-profiles"></div>
+        <p class="note"><a href="analysis/dataset-characteristics.json" download>Download dataset profiles and monthly counts (JSON)</a></p>
+      </details>
+    </section>
+
     <section class="chart-card dataset-card" aria-labelledby="dataset-rank-title">
       <div class="chart-heading">
         <h2 id="dataset-rank-title">Most-used datasets</h2>
@@ -268,7 +296,7 @@
     <div id="dataset-evidence" aria-live="polite"></div>
     <details class="method-details">
       <summary>Dataset usage methodology</summary>
-      <p class="note">Counts use the paper’s first submission date. Jev needs at least 70% probability and a supporting excerpt for each role. Each paper counts once per dataset in a view. A paper can count in both training and evaluation when the evidence supports each role. In the pilot, a dash means no documented example. In a complete Jev run, zero means the survey found no qualifying uses.</p>
+      <p class="note">Counts use the paper’s first submission date. Jev needs at least 70% probability and a supporting excerpt for each role. Source reviews are labeled in the evidence. Each paper counts once per dataset in a view. A paper can count in both training and evaluation when the evidence supports each role. In the pilot, a dash means no documented example. In a complete survey, zero means no qualifying uses were found.</p>
       <p class="note">Training includes adaptation, co-training, and pretraining for demonstrated transfer. Evaluation requires the authors’ own results on the dataset or its benchmark. Publicly released robot data, simulation data, and human video can qualify.</p>
       <p class="note"><a id="dataset-download" href="dataset-usage.json">Download the evidence records</a> · <a href="https://github.com/bkolligs/robotics-research-models/blob/main/docs/DATASET_USAGE.md">Full methodology</a></p>
     </details>

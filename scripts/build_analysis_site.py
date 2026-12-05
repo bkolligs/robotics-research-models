@@ -6,6 +6,8 @@ import shutil
 from collections import Counter
 from pathlib import Path
 
+from urllib.parse import urlsplit
+
 ROOT = Path(__file__).resolve().parents[1]
 
 def check_plot_coverage(output, summary):
@@ -32,12 +34,63 @@ def check_plot_coverage(output, summary):
         raise ValueError('Lifecycle plot does not cover the current scanned corpus')
 
 
+TRAINING_ROLES = {"post-training", "transfer"}
+
+
+def summarize_characteristics(survey, metadata):
+    groups = metadata["groups"]
+    profiles = {}
+    for dataset, entry in survey["datasets"].items():
+        profile = metadata["datasets"].get(dataset)
+        if profile is None:
+            continue
+        for group, definition in groups.items():
+            tags = profile[group]
+            if len(tags) != len(set(tags)) or not set(tags) <= definition["tags"].keys():
+                raise ValueError(f"Invalid {group} tags for {dataset}")
+        if not profile["sources"] or any(
+            urlsplit(url).scheme != "https" or not urlsplit(url).hostname
+            for url in profile["sources"].values()
+        ):
+            raise ValueError(f"Missing or invalid release sources for {dataset}")
+        profiles[dataset] = dict(profile, label=entry["label"])
+
+    monthly = {
+        role: {
+            month: {"papers": 0, **{group: Counter() for group in groups}}
+            for month in sorted(survey["monthly"])
+        }
+        for role in ("training", "evaluation")
+    }
+    for paper in survey["papers"]:
+        for role, accepted in (("training", TRAINING_ROLES), ("evaluation", {"evaluation"})):
+            used = [dataset for dataset, decisions in paper["datasets"].items() if accepted.intersection(decisions)]
+            if not used:
+                continue
+            month = monthly[role][paper["month"]]
+            month["papers"] += 1
+            for group in groups:
+                tags = {tag for dataset in used if dataset in profiles for tag in profiles[dataset][group]}
+                month[group].update(sorted(tags))
+
+    return {
+        "source_database_sha256": survey["source_database_sha256"],
+        "groups": groups,
+        "datasets": profiles,
+        "unprofiled_datasets": {
+            dataset: entry["label"] for dataset, entry in survey["datasets"].items() if dataset not in profiles
+        },
+        "monthly": monthly,
+    }
+
+
 def copy_dataset_survey(output, target, summary):
     expected = {month: row['papers_scanned'] for month, row in summary['monthly'].items()
                 if row['papers_scanned']}
     catalog_hash = json.loads((output/'analysis_provenance.json').read_text())['database_sha256']
     destination = target/'dataset-survey.json'
     corpus_destination = target/'dataset-corpus.jsonl'
+    characteristics_destination = target/'dataset-characteristics.json'
     for name in ('summary.json', 'coverage.json'):
         source = output/'dataset-survey'/name
         if not source.is_file():
@@ -59,13 +112,19 @@ def copy_dataset_survey(output, target, summary):
                 if counts != expected:
                     raise ValueError('Dataset corpus does not cover the current scanned corpus')
                 shutil.copyfile(corpus_source, corpus_destination)
+                metadata = json.loads((ROOT/'docs/dataset_characteristics.json').read_text())
+                characteristics = summarize_characteristics(dataset, metadata)
+                characteristics_destination.write_text(json.dumps(characteristics, ensure_ascii=False) + '\n',
+                                                       encoding='utf-8')
             else:
                 corpus_destination.unlink(missing_ok=True)
+                characteristics_destination.unlink(missing_ok=True)
             shutil.copyfile(source, destination)
             return
         print(f'Skipping dataset {name} from a different corpus snapshot')
     destination.write_text('null\n')
     corpus_destination.unlink(missing_ok=True)
+    characteristics_destination.unlink(missing_ok=True)
 
 
 def main():

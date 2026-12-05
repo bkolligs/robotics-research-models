@@ -52,6 +52,18 @@ class DatasetUsageTests(unittest.TestCase):
 
 
 class CorpusDatasetSurveyTests(unittest.TestCase):
+    def test_original_umi_requires_release_specific_evidence(self):
+        from mentions.dataset_survey import review_original_umi
+
+        generic = {"post-training": {"evidence": "We train using UMI demonstrations."}}
+        other_release = {"post-training": {"evidence": "We use the published UMI dataset from UMI-on-Legs."}}
+        confirmed = {"post-training": {"evidence": "We use the original UMI dataset to fine-tune."}}
+        self.assertEqual(review_original_umi("unreviewed", generic), {})
+        self.assertEqual(review_original_umi("unreviewed", other_release), {})
+        self.assertEqual(review_original_umi("unreviewed", confirmed), confirmed)
+        self.assertIn("post-training", review_original_umi("2402.10329v3", {}))
+        self.assertEqual(review_original_umi("2402.10329v2", {}), {})
+
     def test_full_text_scan_and_evidence_gated_classification(self):
         from tempfile import TemporaryDirectory
         from unittest.mock import Mock

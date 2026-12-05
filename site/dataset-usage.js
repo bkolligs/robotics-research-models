@@ -46,19 +46,19 @@
         <span class="num">${count.toLocaleString()}</span></li>`).join("")}</ol>`;
   }
 
-  function renderTrend(survey, ids, hidden) {
-    const metric = trendSelect.value;
-    const label = trendSelect.selectedOptions[0].textContent;
-    const months = Object.keys(survey.monthly).sort();
-    const series = ids.map((id, index) => {
+  function renderTrend({monthly, labels, metric, label, graph, detail, hidden, stacked}) {
+    const months = Object.keys(monthly).sort();
+    const population = months.map(month => monthly[month].papers_scanned ?? monthly[month].papers);
+    const series = Object.entries(labels).map(([id, name], index) => {
       const color = index < COLORS.length ? COLORS[index] : `hsl(${(index * 137.508) % 360} 60% 43%)`;
-      const counts = months.map(month => survey.monthly[month][metric]?.[id] || 0);
-      return {id, label: survey.datasets[id].label, color, counts,
-        rates: counts.map((count, i) => 100 * count / survey.monthly[months[i]].papers_scanned)};
+      const counts = months.map(month => monthly[month][metric]?.[id] || 0);
+      return {id, label: name, color, counts,
+        rates: counts.map((count, i) => population[i] ? 100 * count / population[i] : null)};
     });
     const active = series.filter(item => !hidden.has(item.id));
     const totals = months.map((_, i) => active.reduce((sum, item) => sum + item.rates[i], 0));
-    const max = Math.ceil(Math.max(10, ...totals) / 10) * 10;
+    const scale = stacked ? totals : active.flatMap(item => item.rates);
+    const max = Math.ceil(Math.max(10, ...scale) / 10) * 10;
     const width = 1040, height = 380;
     const left = 60, right = 42, top = 22, bottom = 44;
     const span = width - left - right;
@@ -74,32 +74,64 @@
     for (const i of chartTickIndices(months.length, span, 3)) {
       axis.push(`<text x="${x(i)}" y="${height - 19}" text-anchor="middle">${escapeHtml(months[i])}</text>`);
     }
-    const bars = months.flatMap((month, i) => {
+    const pointDetail = (item, i) => `${months[i]} · ${item.label} · ${label} · ${item.counts[i].toLocaleString()} of ${population[i].toLocaleString()} papers (${item.rates[i].toFixed(2)}%)`;
+    const marks = stacked ? months.flatMap((_, i) => {
       let bottom = 0;
-      const total = survey.monthly[month].papers_scanned;
       return active.filter(item => item.counts[i]).map(item => {
-        const count = item.counts[i];
         const value = item.rates[i];
         const topOfBar = y(bottom + value);
         const barHeight = y(bottom) - topOfBar;
         bottom += value;
-        const detail = `${month} · ${item.label} · ${label} · ${count.toLocaleString()} of ${total.toLocaleString()} papers (${value.toFixed(2)}%)`;
-        return `<rect class="stack-segment" data-series-id="${escapeAttr(item.id)}" data-detail="${escapeAttr(detail)}"
-          aria-label="${escapeAttr(detail)}" tabindex="0" x="${x(i) - step * 0.42}" y="${topOfBar}"
-          width="${step * 0.84}" height="${barHeight}" fill="${item.color}"><title>${escapeHtml(detail)}</title></rect>`;
+        const text = pointDetail(item, i);
+        return `<rect class="stack-segment" data-series-id="${escapeAttr(item.id)}" data-detail="${escapeAttr(text)}"
+          aria-label="${escapeAttr(text)}" tabindex="0" x="${x(i) - step * 0.42}" y="${topOfBar}"
+          width="${step * 0.84}" height="${barHeight}" fill="${item.color}"><title>${escapeHtml(text)}</title></rect>`;
       });
+    }) : active.map(item => {
+      const path = item.rates.map((value, i) => value === null ? "" :
+        `${i && item.rates[i - 1] !== null ? "L" : "M"}${x(i)},${y(value)}`).join(" ");
+      const last = item.counts.findLastIndex(count => count > 0);
+      const points = item.counts.map((count, i) => {
+        if (!count) return "";
+        const text = pointDetail(item, i);
+        return `<circle class="trend-point" data-series-id="${escapeAttr(item.id)}" data-detail="${escapeAttr(text)}"
+          aria-label="${escapeAttr(text)}" tabindex="${i === last ? 0 : -1}" cx="${x(i)}" cy="${y(item.rates[i])}"
+          r="4" fill="${item.color}"><title>${escapeHtml(text)}</title></circle>`;
+      }).join("");
+      return `<path d="${path}" fill="none" stroke="${item.color}" stroke-width="2.5"/>${points}`;
     });
-    trendChart.innerHTML = `<div class="stack-scroll" tabindex="0" role="region" aria-label="Monthly dataset trends">
-      <svg viewBox="0 0 ${width} ${height}" aria-label="${escapeAttr(label)} by dataset and month"
-        font-size="12" fill="#5c564c">${axis.join("")}${bars.join("")}</svg>
+    graph.innerHTML = `<div class="stack-scroll" tabindex="0" role="region" aria-label="Monthly trends">
+      <svg viewBox="0 0 ${width} ${height}" aria-label="${escapeAttr(label)} by month"
+        font-size="12" fill="#5c564c">${axis.join("")}${marks.join("")}</svg>
       </div><div class="legend">${series.map(({id, label, color}) =>
         `<button type="button" data-dataset-series="${escapeAttr(id)}" aria-pressed="${!hidden.has(id)}"
           class="${hidden.has(id) ? "off" : ""}"><i class="swatch" style="background:${color}"></i>
           <strong>${escapeHtml(label)}</strong></button>`).join("")}</div>`;
-    trendDetail.hidden = false;
-    trendDetail.textContent = active.length
-      ? "Select a dataset in the legend to hide or show it. Hover, tap, or focus a bar segment for the paper count."
-      : "Select a dataset in the legend to show its trend.";
+    detail.hidden = false;
+    detail.textContent = active.length
+      ? `Select a series in the legend to hide or show it. Hover, tap, or focus a ${stacked ? "bar segment" : "point"} for the paper count.`
+      : "Select a series in the legend to show its trend.";
+  }
+
+  function bindTrend(graph, detail, redraw) {
+    const hidden = new Set();
+    function showPoint(event) {
+      const point = event.target.closest("[data-detail]");
+      if (point) detail.textContent = point.dataset.detail;
+    }
+    graph.addEventListener("pointerover", showPoint);
+    graph.addEventListener("focusin", showPoint);
+    graph.addEventListener("click", (event) => {
+      showPoint(event);
+      const toggle = event.target.closest("[data-dataset-series]");
+      if (!toggle) return;
+      const id = toggle.dataset.datasetSeries;
+      if (hidden.has(id)) hidden.delete(id);
+      else hidden.add(id);
+      redraw(hidden);
+      graph.querySelector(`[data-dataset-series="${CSS.escape(id)}"]`).focus({preventScroll: true});
+    });
+    return () => redraw(hidden);
   }
 
   function loadOverview(survey, complete) {
@@ -119,25 +151,46 @@
     trendNote.textContent = "Monthly shares use all successfully scanned cs.RO papers. Papers can count for several datasets, so a stack can exceed 100%. Full-text mentions include citations." +
       (complete ? "" : " Training and evaluation trends will appear after Jev classification.");
     document.getElementById("dataset-trend-control").hidden = false;
-    const hidden = new Set();
-    trendSelect.addEventListener("change", () => renderTrend(survey, ids, hidden));
-    function showPoint(event) {
-      const point = event.target.closest("[data-detail]");
-      if (point) trendDetail.textContent = point.dataset.detail;
-    }
-    trendChart.addEventListener("pointerover", showPoint);
-    trendChart.addEventListener("focusin", showPoint);
-    trendChart.addEventListener("click", (event) => {
-      showPoint(event);
-      const toggle = event.target.closest("[data-dataset-series]");
-      if (!toggle) return;
-      const id = toggle.dataset.datasetSeries;
-      if (hidden.has(id)) hidden.delete(id);
-      else hidden.add(id);
-      renderTrend(survey, ids, hidden);
-      trendChart.querySelector(`[data-dataset-series="${CSS.escape(id)}"]`).focus({preventScroll: true});
-    });
-    renderTrend(survey, ids, hidden);
+    const labels = Object.fromEntries(ids.map(id => [id, survey.datasets[id].label]));
+    const redraw = bindTrend(trendChart, trendDetail, hidden => renderTrend({
+      monthly: survey.monthly, labels, metric: trendSelect.value, label: trendSelect.selectedOptions[0].textContent,
+      graph: trendChart, detail: trendDetail, hidden, stacked: true,
+    }));
+    trendSelect.addEventListener("change", redraw);
+    redraw();
+  }
+
+  function loadCharacteristics(data) {
+    const section = document.getElementById("dataset-characteristics");
+    const graph = document.getElementById("characteristics-chart");
+    const detail = document.getElementById("characteristics-detail");
+    const group = document.getElementById("characteristics-group");
+    const role = document.getElementById("characteristics-role");
+    const redraw = bindTrend(graph, detail, hidden => renderTrend({
+      monthly: data.monthly[role.value], labels: data.groups[group.value].tags, metric: group.value,
+      label: `${data.groups[group.value].label} · ${role.selectedOptions[0].textContent}`,
+      graph, detail, hidden, stacked: false,
+    }));
+    group.addEventListener("change", redraw);
+    role.addEventListener("change", redraw);
+
+    const groups = Object.entries(data.groups);
+    const unprofiled = Object.values(data.unprofiled_datasets);
+    const profileCount = Object.keys(data.datasets).length;
+    document.getElementById("characteristics-coverage").textContent = unprofiled.length
+      ? `${profileCount} datasets profiled. Pending profiles for ${unprofiled.join(", ")}.`
+      : `Release sources for all ${profileCount} tracked datasets. Fields may vary by subset or configuration.`;
+    document.getElementById("characteristics-profiles").innerHTML = `<table class="characteristics-profiles">
+      <thead><tr><th scope="col">Dataset</th>${groups.map(([, info]) => `<th scope="col">${escapeHtml(info.label)}</th>`).join("")}
+        <th scope="col">Release evidence</th></tr></thead>
+      <tbody>${Object.values(data.datasets).map(profile => `<tr>
+        <th scope="row">${escapeHtml(profile.label)}</th>
+        ${groups.map(([key, info]) => `<td>${profile[key].map(tag => escapeHtml(info.tags[tag])).join(", ") || "—"}</td>`).join("")}
+        <td>${escapeHtml(profile.note)}<small>${Object.entries(profile.sources).map(([name, url]) =>
+          `<a href="${escapeAttr(url)}">${escapeHtml(name)}</a>`).join(" · ")}</small></td>
+      </tr>`).join("")}</tbody></table>`;
+    section.hidden = false;
+    redraw();
   }
 
   function periodIndex(month) {
@@ -257,6 +310,12 @@
     }
     role.addEventListener("change", () => render(data, complete, months));
     period.addEventListener("change", () => render(data, complete, months));
+    if (complete) {
+      const characteristics = await readJson("analysis/dataset-characteristics.json").catch(() => null);
+      if (characteristics && characteristics.source_database_sha256 === survey.source_database_sha256) {
+        loadCharacteristics(characteristics);
+      }
+    }
   }
 
   const panel = document.getElementById("datasets-panel");

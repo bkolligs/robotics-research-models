@@ -21,7 +21,9 @@ benchmarks, and the complete set of named datasets depends on registry
 coverage. Jev receives the paper title and up to eight full-text windows
 around each dataset’s aliases, prioritizing excerpts about training and
 evaluation. Each role requires at least 70% probability and a selected
-supporting excerpt.
+supporting excerpt. For the original UMI release, we also check the evidence
+for release-specific wording. Two version-pinned source reviews cover the
+release paper and the Diffusion Meets DAgger replication.
 
 - **Post-training and co-training.** The authors use the data to adapt an
   existing model, train a downstream robot policy, or co-train a policy for a
@@ -46,6 +48,29 @@ evidence links lead to the available scanned revision. Each paper counts once
 per dataset, including when both training roles apply. The evidence chart
 can filter to one role. The combined training view counts a paper only
 once when both training roles qualify.
+
+## Data characteristics
+
+The data characteristics chart breaks qualifying papers down by collection
+modality, observations, and action or motion targets. Each selected role
+uses that month’s distinct papers with accepted dataset use as its
+denominator. A paper counts once for a documented characteristic even if
+several datasets or training stages qualify. The shares can overlap.
+
+[Dataset profiles](dataset_characteristics.json) document publicly available
+formats and named subsets with release sources. For example, DROID's depth
+comes from the raw ZED release and RH20T's tactile observations are limited
+to configuration 7. A dataset can combine simulation and teleoperation,
+as LIBERO does. UMI refers to handheld gripper capture. The Jev survey
+requires evidence for a named public UMI release or an explicit derivative
+of its recordings.
+
+These charts describe the data available from datasets and benchmark
+releases used in the papers. They do not establish which channels each
+paper fed into a model or used as supervision. The action view includes
+tracked poses and human action annotations where the release provides
+them as potential supervision, alongside logged robot commands. The full
+profile table and monthly counts are available as JSON from the chart.
 
 ## Historical backfill and monthly refresh
 
