@@ -3,7 +3,9 @@ name: Dataset survey backfill
 on:
   push:
     branches: [feat/dataset-survey]
-    paths: [.github/workflows/dataset-backfill.yml]
+    paths:
+      - .github/workflows/dataset-backfill.yml
+      - src/mentions/dataset_survey.py
   workflow_dispatch:
 
 permissions:

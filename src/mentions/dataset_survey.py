@@ -41,6 +41,17 @@ DATASETS = {
     "ego-exo4d": ("Ego-Exo4D", "Human video", "https://ego-exo4d-data.org/", ("Ego-Exo4D", "Ego Exo4D")),
     "epic-kitchens": ("EPIC-KITCHENS", "Human video", "https://epic-kitchens.github.io/", ("EPIC-KITCHENS", "EPIC KITCHENS", "EpicKitchen")),
     "hoi4d": ("HOI4D", "Human video", "https://hoi4d.github.io/", ("HOI4D",)),
+    "umi": (
+        "UMI demonstrations (Chi et al.)", "Handheld gripper demonstrations",
+        "https://huggingface.co/datasets/real-stanford/universal_manipulation_interface",
+        ("Universal Manipulation Interface", "original UMI dataset", "UMI dataset",
+         "UMI demonstrations", "cup-in-the-wild", "cup_in_the_wild"),
+    ),
+    "hy-umi-10k": (
+        "Hy-UMI-10K (public subset)", "Handheld gripper demonstrations",
+        "https://huggingface.co/datasets/tencent/Hy-Embodied-0.5-VLA-Data",
+        ("Hy-UMI-10K", "Hy-Embodied-0.5-VLA-Data"),
+    ),
 }
 ROLES = {
     "post-training": (
