@@ -214,13 +214,22 @@
     <section class="chart-card dataset-card" id="dataset-trends-section" aria-labelledby="dataset-trends-title">
       <div class="chart-heading">
         <h2 id="dataset-trends-title">Dataset trends</h2>
-        <div id="dataset-trend-control" hidden>
-          <label for="dataset-trend-select">Plot</label>
-          <select id="dataset-trend-select">
-            <option value="mentions">Full-text mentions</option>
-            <option value="training" disabled>Training use</option>
-            <option value="evaluation" disabled>Evaluation use</option>
-          </select>
+        <div id="dataset-trend-control" class="dataset-controls" hidden>
+          <div class="lifecycle-control">
+            <label for="dataset-trend-select">Plot</label>
+            <select id="dataset-trend-select">
+              <option value="mentions">Full-text mentions</option>
+              <option value="training" disabled>Training use</option>
+              <option value="evaluation" disabled>Evaluation use</option>
+            </select>
+          </div>
+          <div class="lifecycle-control">
+            <label for="dataset-trend-measure">Measure</label>
+            <select id="dataset-trend-measure">
+              <option value="share">Percentage share</option>
+              <option value="count">Paper count</option>
+            </select>
+          </div>
         </div>
       </div>
       <p class="note" id="dataset-trend-note">Monthly shares use all successfully scanned cs.RO papers.</p>
@@ -301,9 +310,16 @@
             <option value="training">Training use</option>
             <option value="evaluation">Evaluation use</option>
           </select>
+          <div class="lifecycle-control">
+            <label for="characteristics-measure">Measure</label>
+            <select id="characteristics-measure">
+              <option value="share">Percentage share</option>
+              <option value="count">Paper count</option>
+            </select>
+          </div>
         </div>
       </div>
-      <p class="note">Share of papers with the selected use each month. Tags describe documented dataset fields and can overlap. Papers may use a subset of those fields.</p>
+      <p class="note" id="characteristics-note"></p>
       <div id="characteristics-chart"></div>
       <p class="stack-detail" id="characteristics-detail" aria-live="polite"></p>
       <details class="method-details">
@@ -385,7 +401,7 @@
   <script src="llm.js?v=date-spacing"></script>
   <script src="roundup-tabs.js"></script>
   <script src="dataset-lifecycle.js"></script>
-  <script src="dataset-usage.js?v=lifecycle"></script>
+  <script src="dataset-usage.js?v=paper-counts"></script>
   <script src="evaluations.js"></script>
   <script src="lifecycle.js?v=date-spacing"></script>
 </body>

@@ -1,7 +1,7 @@
 # Dataset usage survey
 
-The roundup’s **Datasets** tab shows stacked monthly shares for every tracked
-dataset. Choose full-text mentions, training use, or evaluation use.
+The roundup’s **Datasets** tab shows stacked monthly counts or shares for every
+tracked dataset. Choose full-text mentions, training use, or evaluation use.
 Rankings and period counts link to the evidence in individual papers.
 **Policy & Architecture** shows the model, baseline, and architecture analyses.
 
@@ -51,11 +51,11 @@ once when both training roles qualify.
 
 ## Data characteristics
 
-The data characteristics chart breaks qualifying papers down by collection
-modality, observations, and action or motion targets. Each selected role
-uses that month’s distinct papers with accepted dataset use as its
-denominator. A paper counts once for a documented characteristic even if
-several datasets or training stages qualify. The shares can overlap.
+The data characteristics chart shows monthly counts or shares of qualifying
+papers by collection modality, observations, and action or motion targets.
+Shares divide by the distinct papers with accepted dataset use for the
+selected role that month. A paper counts once for a documented characteristic
+even if several datasets or training stages qualify. The shares can overlap.
 
 [Dataset profiles](dataset_characteristics.json) document publicly available
 formats and named subsets with release sources. For example, DROID's depth
