@@ -1,9 +1,9 @@
 {
   "schema": 2,
   "source_database_sha256": "14b1bb188f9e791f1c452640571c1c6ce23667d7c3fce9a992825fffdb2af5de",
-  "scanner_sha256": "98018e2b8d721d0048268afef9e2b88d1271dfe2b7281763fd826b699136a51b",
+  "scanner_sha256": "f74f625dfd7b65481d2ea6a2ee62797cdc5ea792db3ac30ab410eb9c2506a761",
   "papers_scanned": 39512,
-  "candidate_pairs": 13398,
+  "candidate_pairs": 13626,
   "monthly": {
     "2023-01": {
       "papers_scanned": 332,
@@ -552,6 +552,7 @@
       "papers_scanned": 683,
       "mentions": {
         "rh20t": 6,
+        "maniwav": 1,
         "epic-kitchens": 9,
         "ego4d": 11,
         "open-x-embodiment": 16,
@@ -614,7 +615,8 @@
         "umi": 6,
         "calvin": 7,
         "bridge-data-v2": 7,
-        "rh20t": 3
+        "rh20t": 3,
+        "maniwav": 1
       },
       "transfer": {
         "ego4d": 1,
@@ -623,7 +625,8 @@
         "bridge-data-v2": 1,
         "rh20t": 1,
         "libero": 1,
-        "calvin": 1
+        "calvin": 1,
+        "maniwav": 1
       },
       "training": {
         "ego4d": 1,
@@ -635,7 +638,8 @@
         "droid": 1,
         "bridge-data-v2": 2,
         "language-table": 2,
-        "rh20t": 1
+        "rh20t": 1,
+        "maniwav": 1
       },
       "post-training": {
         "maniskill": 2,
@@ -646,7 +650,8 @@
         "droid": 1,
         "bridge-data-v2": 2,
         "language-table": 2,
-        "rh20t": 1
+        "rh20t": 1,
+        "maniwav": 1
       },
       "evaluation": {
         "maniskill": 2,
@@ -689,7 +694,8 @@
         "libero": 3,
         "maniskill": 4,
         "bridge-data-v2": 1,
-        "language-table": 2
+        "language-table": 2,
+        "umi": 1
       },
       "training": {
         "calvin": 3,
@@ -721,6 +727,7 @@
         "epic-kitchens": 2,
         "ego4d": 4,
         "hoi4d": 2,
+        "maniwav": 1,
         "rh20t": 5,
         "bridge-data-v2": 6,
         "umi-on-legs": 1
@@ -768,16 +775,19 @@
         "bridge-data-v2": 9,
         "rh20t": 4,
         "calvin": 5,
+        "maniwav": 1,
         "epic-kitchens": 2,
         "umi-on-legs": 2,
         "roboset": 1,
-        "language-table": 2
+        "language-table": 2,
+        "fastumi-data": 1
       },
       "post-training": {
         "robotwin": 1,
         "libero": 2,
         "open-x-embodiment": 2,
         "calvin": 2,
+        "fastumi-data": 1,
         "droid": 1
       },
       "evaluation": {
@@ -786,7 +796,8 @@
         "open-x-embodiment": 1,
         "calvin": 2,
         "droid": 1,
-        "maniskill": 2
+        "maniskill": 2,
+        "fastumi-data": 1
       },
       "training": {
         "robotwin": 1,
@@ -794,6 +805,7 @@
         "open-x-embodiment": 2,
         "droid": 2,
         "calvin": 2,
+        "fastumi-data": 1,
         "ego4d": 1
       },
       "transfer": {
@@ -819,6 +831,7 @@
         "umi-on-legs": 1,
         "roboset": 1,
         "language-table": 5,
+        "maniwav": 4,
         "ego-exo4d": 2,
         "hoi4d": 1
       },
@@ -882,6 +895,7 @@
         "language-table": 2,
         "roboset": 1,
         "hoi4d": 2,
+        "maniwav": 1,
         "robotwin": 1,
         "robocasa": 1
       },
@@ -934,6 +948,7 @@
         "maniskill": 9,
         "umi-on-legs": 5,
         "language-table": 3,
+        "maniwav": 1,
         "epic-kitchens": 3,
         "roboset": 1,
         "ego-exo4d": 1
@@ -987,11 +1002,13 @@
         "open-x-embodiment": 14,
         "ego-exo4d": 5,
         "umi": 7,
+        "fastumi-data": 2,
         "robocasa": 2,
         "droid": 20,
         "ego4d": 7,
         "epic-kitchens": 5,
         "hoi4d": 1,
+        "maniwav": 1,
         "umi-on-legs": 4,
         "rh20t": 4,
         "robotwin": 1
@@ -1045,7 +1062,8 @@
         "ego-exo4d": 2,
         "roboset": 2,
         "robotwin": 1,
-        "hoi4d": 4
+        "hoi4d": 4,
+        "maniwav": 2
       },
       "evaluation": {
         "maniskill": 4,
@@ -1099,6 +1117,8 @@
         "robocasa": 13,
         "calvin": 26,
         "libero": 12,
+        "fastumi-data": 5,
+        "maniwav": 5,
         "ego4d": 16,
         "epic-kitchens": 12,
         "hoi4d": 10,
@@ -1175,6 +1195,8 @@
         "maniskill": 7,
         "language-table": 3,
         "ego-exo4d": 1,
+        "fastumi-data": 1,
+        "maniwav": 5,
         "robocasa": 6,
         "robotwin": 2,
         "hoi4d": 3
@@ -1244,8 +1266,10 @@
         "umi-on-legs": 11,
         "epic-kitchens": 9,
         "ego4d": 15,
+        "maniwav": 5,
         "hoi4d": 3,
         "egodex": 1,
+        "fastumi-data": 4,
         "ego-exo4d": 1
       },
       "post-training": {
@@ -1311,6 +1335,7 @@
         "open-x-embodiment": 70,
         "libero": 37,
         "maniskill": 20,
+        "fastumi-data": 1,
         "umi": 31,
         "rh20t": 16,
         "bridge-data-v2": 20,
@@ -1319,6 +1344,7 @@
         "calvin": 27,
         "ego4d": 8,
         "hoi4d": 2,
+        "maniwav": 4,
         "ego-exo4d": 5,
         "epic-kitchens": 3
       },
@@ -1378,8 +1404,10 @@
         "ego4d": 14,
         "language-table": 3,
         "hoi4d": 5,
+        "maniwav": 2,
         "umi-on-legs": 3,
         "roboset": 1,
+        "fastumi-data": 2,
         "egodex": 4
       },
       "post-training": {
@@ -1448,8 +1476,10 @@
         "epic-kitchens": 8,
         "rh20t": 10,
         "language-table": 1,
+        "maniwav": 1,
         "ego4d": 10,
         "umi-on-legs": 5,
+        "fastumi-data": 1,
         "ego-exo4d": 3,
         "egodex": 2,
         "roboset": 1
@@ -1515,10 +1545,12 @@
         "robocasa": 10,
         "epic-kitchens": 12,
         "hoi4d": 4,
+        "fastumi-data": 5,
         "rh20t": 8,
         "umi-on-legs": 4,
         "language-table": 5,
         "roboset": 3,
+        "maniwav": 2,
         "ego-exo4d": 2
       },
       "post-training": {
@@ -1594,6 +1626,7 @@
         "robocasa": 28,
         "bridge-data-v2": 39,
         "robotwin": 26,
+        "fastumi-data": 4,
         "roboset": 3,
         "rh20t": 15,
         "umi-on-legs": 6,
@@ -1601,7 +1634,9 @@
         "epic-kitchens": 9,
         "egodex": 10,
         "ego-exo4d": 5,
-        "language-table": 4
+        "language-table": 4,
+        "fastumi-100k": 1,
+        "maniwav": 1
       },
       "post-training": {
         "libero": 32,
@@ -1615,6 +1650,7 @@
         "bridge-data-v2": 2,
         "droid": 4,
         "calvin": 6,
+        "fastumi-100k": 1,
         "egodex": 1
       },
       "transfer": {
@@ -1624,6 +1660,7 @@
         "bridge-data-v2": 2,
         "open-x-embodiment": 5,
         "droid": 3,
+        "fastumi-100k": 1,
         "maniskill": 1,
         "egodex": 2,
         "calvin": 2,
@@ -1637,6 +1674,7 @@
         "robotwin": 11,
         "open-x-embodiment": 3,
         "calvin": 8,
+        "fastumi-100k": 1,
         "droid": 4,
         "bridge-data-v2": 1,
         "language-table": 1,
@@ -1654,6 +1692,7 @@
         "bridge-data-v2": 2,
         "droid": 5,
         "calvin": 7,
+        "fastumi-100k": 1,
         "egodex": 2
       }
     },
@@ -1676,8 +1715,10 @@
         "epic-kitchens": 9,
         "language-table": 4,
         "roboset": 3,
+        "maniwav": 4,
         "umi-on-legs": 4,
-        "ego-exo4d": 8
+        "ego-exo4d": 8,
+        "fastumi-data": 1
       },
       "evaluation": {
         "robotwin": 12,
@@ -1699,7 +1740,8 @@
         "droid": 3,
         "robocasa": 2,
         "robotwin": 4,
-        "maniskill": 3
+        "maniskill": 3,
+        "maniwav": 1
       },
       "training": {
         "bridge-data-v2": 3,
@@ -1713,6 +1755,7 @@
         "robocasa": 2,
         "robotwin": 4,
         "maniskill": 3,
+        "maniwav": 1,
         "rh20t": 1
       },
       "transfer": {
@@ -1748,7 +1791,9 @@
         "umi-on-legs": 2,
         "epic-kitchens": 7,
         "hoi4d": 8,
-        "egodex": 14
+        "egodex": 14,
+        "maniwav": 2,
+        "fastumi-data": 1
       },
       "evaluation": {
         "robocasa": 9,
@@ -1820,7 +1865,11 @@
         "umi": 18,
         "roboset": 1,
         "hoi4d": 4,
-        "ego-exo4d": 2
+        "maniwav": 2,
+        "ego-exo4d": 2,
+        "jianzhi-10k": 1,
+        "fastumi-data": 5,
+        "fastumi-100k": 1
       },
       "post-training": {
         "bridge-data-v2": 5,
@@ -1889,10 +1938,13 @@
         "bridge-data-v2": 33,
         "rh20t": 9,
         "robocasa": 20,
+        "fastumi-100k": 2,
+        "fastumi-data": 6,
         "ego-exo4d": 5,
         "hoi4d": 6,
         "language-table": 5,
-        "umi-on-legs": 6
+        "umi-on-legs": 6,
+        "maniwav": 3
       },
       "post-training": {
         "open-x-embodiment": 12,
@@ -1959,6 +2011,7 @@
         "robocasa": 30,
         "maniskill": 57,
         "droid": 82,
+        "fastumi-data": 9,
         "umi": 36,
         "epic-kitchens": 11,
         "rh20t": 8,
@@ -1968,7 +2021,9 @@
         "umi-on-legs": 6,
         "ego-exo4d": 7,
         "hoi4d": 10,
-        "ego4d": 19
+        "ego4d": 19,
+        "maniwav": 1,
+        "fastumi-100k": 1
       },
       "post-training": {
         "open-x-embodiment": 12,
@@ -2020,6 +2075,7 @@
         "droid": 11,
         "robocasa": 10,
         "calvin": 16,
+        "fastumi-data": 1,
         "robotwin": 22,
         "bridge-data-v2": 4,
         "egodex": 1,
@@ -2046,8 +2102,12 @@
         "hoi4d": 8,
         "egodex": 14,
         "language-table": 5,
+        "maniwav": 3,
+        "fastumi-data": 9,
+        "fastumi-100k": 3,
         "ego-exo4d": 8,
-        "roboset": 1
+        "roboset": 1,
+        "jianzhi-10k": 1
       },
       "evaluation": {
         "maniskill": 11,
@@ -2056,6 +2116,7 @@
         "robocasa": 10,
         "calvin": 7,
         "language-table": 1,
+        "umi-on-legs": 1,
         "bridge-data-v2": 3,
         "droid": 3
       },
@@ -2121,7 +2182,11 @@
         "language-table": 5,
         "umi-on-legs": 4,
         "calvin": 47,
-        "roboset": 2
+        "fastumi-data": 4,
+        "fastumi-100k": 2,
+        "jianzhi-10k": 3,
+        "roboset": 2,
+        "maniwav": 1
       },
       "post-training": {
         "libero": 57,
@@ -2187,6 +2252,7 @@
         "bridge-data-v2": 66,
         "ego4d": 43,
         "epic-kitchens": 22,
+        "jianzhi-10k": 2,
         "robotwin": 86,
         "robocasa": 67,
         "open-x-embodiment": 201,
@@ -2194,7 +2260,10 @@
         "hoi4d": 15,
         "ego-exo4d": 21,
         "umi-on-legs": 8,
+        "maniwav": 8,
+        "fastumi-data": 11,
         "egodex": 35,
+        "fastumi-100k": 4,
         "roboset": 4,
         "language-table": 6,
         "hy-umi-10k": 1
@@ -2216,7 +2285,8 @@
         "ego4d": 4,
         "ego-exo4d": 1,
         "egodex": 4,
-        "hy-umi-10k": 1
+        "hy-umi-10k": 1,
+        "fastumi-data": 1
       },
       "evaluation": {
         "calvin": 15,
@@ -2247,7 +2317,8 @@
         "hoi4d": 4,
         "egodex": 7,
         "ego-exo4d": 1,
-        "hy-umi-10k": 1
+        "hy-umi-10k": 1,
+        "fastumi-data": 1
       },
       "transfer": {
         "epic-kitchens": 5,
@@ -2265,6 +2336,7 @@
         "hoi4d": 3,
         "robocasa": 3,
         "language-table": 1,
+        "fastumi-data": 1,
         "maniskill": 1
       }
     },
@@ -2288,7 +2360,11 @@
         "umi-on-legs": 7,
         "language-table": 3,
         "roboset": 2,
+        "maniwav": 6,
+        "fastumi-data": 7,
         "rh20t": 7,
+        "jianzhi-10k": 2,
+        "fastumi-100k": 2,
         "hifi-umi": 1
       },
       "post-training": {
@@ -2361,11 +2437,15 @@
         "umi": 27,
         "calvin": 37,
         "ego4d": 22,
+        "fastumi-data": 7,
         "egodex": 27,
         "epic-kitchens": 12,
         "ego-exo4d": 11,
         "hoi4d": 8,
+        "maniwav": 1,
+        "fastumi-100k": 2,
         "umi-on-legs": 2,
+        "jianzhi-10k": 2,
         "language-table": 6,
         "roboset": 1
       },
@@ -2391,6 +2471,7 @@
         "calvin": 2,
         "bridge-data-v2": 2,
         "open-x-embodiment": 6,
+        "jianzhi-10k": 2,
         "language-table": 2
       },
       "training": {
@@ -2404,6 +2485,7 @@
         "calvin": 2,
         "bridge-data-v2": 2,
         "open-x-embodiment": 7,
+        "jianzhi-10k": 2,
         "language-table": 2,
         "ego4d": 1
       },
@@ -2417,7 +2499,8 @@
         "bridge-data-v2": 2,
         "open-x-embodiment": 6,
         "language-table": 2,
-        "ego4d": 1
+        "ego4d": 1,
+        "jianzhi-10k": 1
       }
     },
     "2026-09": {
@@ -2438,11 +2521,14 @@
         "epic-kitchens": 19,
         "ego-exo4d": 23,
         "hoi4d": 10,
+        "fastumi-data": 13,
         "umi-on-legs": 8,
         "language-table": 5,
         "hy-umi-10k": 3,
         "hifi-umi": 6,
-        "roboset": 3
+        "maniwav": 5,
+        "roboset": 3,
+        "fastumi-100k": 1
       },
       "evaluation": {
         "robotwin": 99,
@@ -2528,7 +2614,11 @@
         "egodex": 56,
         "ego4d": 43,
         "ego-exo4d": 14,
+        "fastumi-data": 15,
+        "maniwav": 3,
+        "fastumi-100k": 5,
         "roboset": 4,
+        "jianzhi-10k": 2,
         "hifi-umi": 6,
         "hy-umi-10k": 1
       },
@@ -2540,7 +2630,6 @@
         "libero": 269,
         "bridge-data-v2": 2,
         "droid": 27,
-        "umi-on-legs": 1,
         "language-table": 4,
         "epic-kitchens": 2,
         "rh20t": 2,
@@ -2565,8 +2654,11 @@
         "ego-exo4d": 1,
         "hoi4d": 1,
         "rh20t": 2,
+        "fastumi-100k": 1,
         "hy-umi-10k": 1,
-        "hifi-umi": 1
+        "hifi-umi": 1,
+        "jianzhi-10k": 1,
+        "fastumi-data": 1
       },
       "transfer": {
         "libero": 42,
@@ -2579,9 +2671,13 @@
         "rh20t": 2,
         "calvin": 2,
         "ego-exo4d": 1,
+        "fastumi-data": 1,
+        "umi-on-legs": 1,
+        "umi": 2,
         "robocasa": 10,
         "ego4d": 2,
         "hoi4d": 2,
+        "fastumi-100k": 2,
         "epic-kitchens": 2
       },
       "training": {
@@ -2597,12 +2693,17 @@
         "rh20t": 3,
         "calvin": 14,
         "ego-exo4d": 2,
+        "fastumi-data": 2,
+        "umi-on-legs": 1,
+        "umi": 2,
         "epic-kitchens": 5,
         "ego4d": 3,
         "hoi4d": 2,
         "roboset": 2,
+        "fastumi-100k": 2,
         "hy-umi-10k": 1,
-        "hifi-umi": 1
+        "hifi-umi": 1,
+        "jianzhi-10k": 1
       }
     }
   },
@@ -2706,6 +2807,26 @@
       "label": "HiFi-UMI-2K",
       "modality": "Handheld gripper demonstrations",
       "url": "https://huggingface.co/datasets/simple-world-lab/HiFi-UMI-2K"
+    },
+    "fastumi-100k": {
+      "label": "FastUMI-100K",
+      "modality": "Handheld gripper demonstrations",
+      "url": "https://huggingface.co/datasets/IPEC-COMMUNITY/FastUMI_100k_lerobot"
+    },
+    "fastumi-data": {
+      "label": "FastUMI-Data",
+      "modality": "Handheld gripper demonstrations",
+      "url": "https://huggingface.co/datasets/IPEC-COMMUNITY/FastUMI-Data"
+    },
+    "maniwav": {
+      "label": "ManiWAV demonstrations",
+      "modality": "Handheld gripper demonstrations",
+      "url": "https://mani-wav.github.io/"
+    },
+    "jianzhi-10k": {
+      "label": "Jianzhi 10K (RealOmni)",
+      "modality": "Handheld gripper demonstrations",
+      "url": "https://huggingface.co/datasets/genrobot2025/10Kh-RealOmin-OpenData"
     }
   },
   "model": "jev-1.14.0",
@@ -4705,6 +4826,23 @@
       }
     },
     {
+      "version": "2406.19464v2",
+      "title": "ManiWAV: Learning Robot Manipulation from In-the-Wild Audio-Visual Data",
+      "month": "2024-06",
+      "datasets": {
+        "maniwav": {
+          "post-training": {
+            "section": "Jev-selected PDF excerpt · 78%",
+            "evidence": "kground by design, it may not be useful in scenarios where the\ninteraction does not generate salient signals (e.g., for deformable objects such as cloth or quasi-static tasks),\nand can easily become imperceptible due to robot motor noises during deployment. On the policy front, the\ncurrent method does not leverage the fact that audio signals are received at a higher frequency than images and\ncan be used to learn more reactive behaviors. Future work can consider a hierarchical network architecture\n[47] that infers higher frequency actions from audio inputs.\n\n5 Conclusion\nAudio signals reveal rich information about the robot interaction and object properties, which can ease the\nlearning of contact-rich robot manipulation policies. We present ManiWAV, an in-the-wild audio-visual data\ncollection and policy learning framework. We design an ‘ear-in-hand’ gripper to collect human demonstrations\nthat can be directly used to train robot policies through behavior cloning. By learning an effective audio-visual\nrepresentation as condition to the diffusion policy, our method outperforms several alternative approaches on\nfour contact-rich manipulation tasks and generalizes to unseen in-the-wild environments.\n\n\n                                                       8\n\fAcknowledgments\nThe authors would like to thank Yifan Hou and Zhenjia Xu for their help with discussions and setup of\nreal-world experiments, Karan Singh for assistance with audio visualization and data collection. In addition,\nwe would like to thank all REALab members: Huy Ha, Mandi Zhao, Mengda Xu, Xiaomeng Xu, Chuer Pan,\nAustin Patel, Yihuai Gao, Haochen Shi, Dominik Bauer, Sam"
+          },
+          "transfer": {
+            "section": "Jev-selected PDF excerpt · 78%",
+            "evidence": "kground by design, it may not be useful in scenarios where the\ninteraction does not generate salient signals (e.g., for deformable objects such as cloth or quasi-static tasks),\nand can easily become imperceptible due to robot motor noises during deployment. On the policy front, the\ncurrent method does not leverage the fact that audio signals are received at a higher frequency than images and\ncan be used to learn more reactive behaviors. Future work can consider a hierarchical network architecture\n[47] that infers higher frequency actions from audio inputs.\n\n5 Conclusion\nAudio signals reveal rich information about the robot interaction and object properties, which can ease the\nlearning of contact-rich robot manipulation policies. We present ManiWAV, an in-the-wild audio-visual data\ncollection and policy learning framework. We design an ‘ear-in-hand’ gripper to collect human demonstrations\nthat can be directly used to train robot policies through behavior cloning. By learning an effective audio-visual\nrepresentation as condition to the diffusion policy, our method outperforms several alternative approaches on\nfour contact-rich manipulation tasks and generalizes to unseen in-the-wild environments.\n\n\n                                                       8\n\fAcknowledgments\nThe authors would like to thank Yifan Hou and Zhenjia Xu for their help with discussions and setup of\nreal-world experiments, Karan Singh for assistance with audio visualization and data collection. In addition,\nwe would like to thank all REALab members: Huy Ha, Mandi Zhao, Mengda Xu, Xiaomeng Xu, Chuer Pan,\nAustin Patel, Yihuai Gao, Haochen Shi, Dominik Bauer, Sam"
+          }
+        }
+      }
+    },
+    {
       "version": "2407.04292v5",
       "title": "DaDu-Corki: Algorithm-Architecture Co-Design for Embodied AI-powered Robotic Manipulation",
       "month": "2024-07",
@@ -4807,6 +4945,19 @@
           "transfer": {
             "section": "Jev-selected PDF excerpt · 73%",
             "evidence": "localizes them through Qwen-VL. The VLM switcher uses\n      VT(Vt |et , st , It ) = {enτ , snτ , Iτn |n ∈ {1, 2, ..., N },           GPT-4V to dynamically select one or both sub-costs in each\n                                                                       (11)    time step.\n                                τ ∈ {t + 1, t + 2, ..., t + T }}\n                                                                                  The training policy of the DMVFN-Act video prediction\nwhere we employ an efficient real-time tracking network                        model contains 2 stages. In the first stage, we select 3 sub-\nSiamRPN [39] as the visual tracker in this work.                               datasets from the Open X-Embodiment Dataset [55], a large-\n  To encourage the robot to move towards the next sub-                         scale dataset containing more than 1 million robot trajectories\ngoal and avoid colliding with all the interference objects, we                 collected from 22 robot embodiments. The 3 sub-datasets\n                                   n\ncalculate the VLM-assisted cost CVLM    as:                                    used for pre-training DMVFN-Act are Berkeley Autolab UR5,\n                  t+T\n                  X                                                            Columbia PushT Dataset, and ASU TableTop Manipulation. In\n     n\n    CVLM (t) =          (||c(en        n             n        n\n                              τ ) − c(sτ )||2 − ||c(eτ ) − c(Iτ )||2 ), (12)   the second stage, we collect 20 episodes of robot execution\n                 τ =t+1"
+          }
+        }
+      }
+    },
+    {
+      "version": "2407.10353v1",
+      "title": "UMI on Legs: Making Manipulation Policies Mobile with Manipulation-Centric Whole-body Controllers",
+      "month": "2024-07",
+      "datasets": {
+        "umi": {
+          "evaluation": {
+            "section": "Source review · §4.3 and §9.5, In-the-wild Cup Rearrangement",
+            "evidence": "The authors run Chi et al.'s in-the-wild cup rearrangement benchmark with the released policy on a quadruped, reporting 85% and 80% success with two odometry setups."
           }
         }
       }
@@ -5327,6 +5478,23 @@
           "evaluation": {
             "section": "Jev-selected PDF excerpt · 72%",
             "evidence": "ing training of OpenVLA on the OpenX           catastrophic forgetting present in the OpenVLA backbones,\ndataset [17] tuning of the whole model, including the two          based on this, two strategies for model reversal are proposed.\nvision foundation models is required to achieve sufficiently       Finally, baselines for a finetuned version of OpenVLA are\nstable robot trajectories [5].                                     established to allow us for a fair comparison between our\n                                                                   ReVLA and the base OpenVLA models.\nB. Simpler-Benchmark\n   Our benchmark extends the SIMPLER [6] environment,              A. Catastrophic Forgetting in OpenVLA\nwhich itself is an adaptation of the Maniskill benchmark [35],        The OpenX dataset [17] is an important basis for the\nbased on the SAPIEN Simulator [22]. We chose SIMPLER               training of robotic foundation models, containing more than\nas it addresses the two main challenges in simulated robotics      1 million episodes of robotic demonstrations. This diversity\nevaluations, the control and visual gap. Therefore, results        spans a wide range of robot embodiments, tasks, and tra-\nachieved in SIMPLER closely match real-world comparisons           jectories, sufficient for training generalist models that have\nbetween algorithms and allow us to avoid hardly reproducible       the ability to operate across various modalities. However, the\nrobot experiments.                                                 variation present in OpenX dataset is primarily focused on\n   Control Gap: The goal of reducing the control gap"
+          }
+        }
+      }
+    },
+    {
+      "version": "2409.19499v2",
+      "title": "FastUMI: A Scalable and Hardware-Independent Universal Manipulation Interface with Dataset",
+      "month": "2024-09",
+      "datasets": {
+        "fastumi-data": {
+          "post-training": {
+            "section": "Jev-selected PDF excerpt · 81%",
+            "evidence": "is trained on the same training data. During testing, we use\n                                                                                        object poses that appear in the training set but place them\n                                                                                        in new scene contexts. Each task is attempted 15 times, and\n                                                   Pick Cup                             success rates are recorded.\n                                                                                           The results are shown in TABLE II. Both ACT and DP\nFig. 10. Left: Four reflective markers attached to the FastUMI handheld                 achieve relatively high success rates on most tasks, indicating\ndevice, tracked by an optical motion-capture system for ground-truth trajectory\ncollection. Right: Example scenarios from the “Pick Cup” task.                          that the collected dataset is sufficiently diverse and general\n                                                                                        to support different policy representations. Notably, tasks\n                                                                                        involving substantial occlusion (e.g., “Rearrange Coke” and\n                                                                                        “Open Container”) can still be effectively handled, suggesting\n                                                                                        that our data collection strategy is robust"
+          },
+          "evaluation": {
+            "section": "Jev-selected PDF excerpt · 92%",
+            "evidence": "is trained on the same training data. During testing, we use\n                                                                                        object poses that appear in the training set but place them\n                                                                                        in new scene contexts. Each task is attempted 15 times, and\n                                                   Pick Cup                             success rates are recorded.\n                                                                                           The results are shown in TABLE II. Both ACT and DP\nFig. 10. Left: Four reflective markers attached to the FastUMI handheld                 achieve relatively high success rates on most tasks, indicating\ndevice, tracked by an optical motion-capture system for ground-truth trajectory\ncollection. Right: Example scenarios from the “Pick Cup” task.                          that the collected dataset is sufficiently diverse and general\n                                                                                        to support different policy representations. Notably, tasks\n                                                                                        involving substantial occlusion (e.g., “Rearrange Coke” and\n                                                                                        “Open Container”) can still be effectively handled, suggesting\n                                                                                        that our data collection strategy is robust"
           }
         }
       }
@@ -14105,6 +14273,27 @@
       }
     },
     {
+      "version": "2510.08022v1",
+      "title": "FastUMI-100K: Advancing Data-driven Robotic Manipulation with a Large-scale UMI-style Dataset",
+      "month": "2025-10",
+      "datasets": {
+        "fastumi-100k": {
+          "post-training": {
+            "section": "Jev-selected PDF excerpt · 97%",
+            "evidence": "r, while also verify-                strating that even with the most basic baseline model, our\ning the impact on Vision-Language-Action (VLA) models.                       data remains reliable. Compared with previous datasets that\nSpecifically, we evaluated the performance of single-task                    focus on simple pick-and-place tasks under constrained sce-\nimitation learning models like Diffusion Policy (DP) [32]                    narios, our dataset prioritizes realistic object manipulations,\nand Action Chunking with Transformers (ACT) [33] in                          scene arrangements and sufficient diversity. The human-like\nour dataset, explored the cross-platform applicability of the                nature of the motions in FastUMI-100K imposes greater\nsame UMI-style training data without fine-tuning using any                   demands on the inverse dynamics capabilities of robotic\nspecific robotic arm data, and validated the compatibility                   arms, as well as on their manipulation space. These char-\nof FastUMI-100K with π0 model [1] through fine-tuning                        acteristics collectively raise the complexity of the learning\nexperiments. Each task is repeated 15 times on different                     problem, requiring more advanced and robust algorithms.\nmodels, and the performance is quantitatively evaluated by                   At the same time, this human-like nature aligns better with\ncalculating the success rate.                                                the future needs of robots in real-world scenarios and the"
+          },
+          "transfer": {
+            "section": "Jev-selected PDF excerpt · 70%",
+            "evidence": "r, while also verify-                strating that even with the most basic baseline model, our\ning the impact on Vision-Language-Action (VLA) models.                       data remains reliable. Compared with previous datasets that\nSpecifically, we evaluated the performance of single-task                    focus on simple pick-and-place tasks under constrained sce-\nimitation learning models like Diffusion Policy (DP) [32]                    narios, our dataset prioritizes realistic object manipulations,\nand Action Chunking with Transformers (ACT) [33] in                          scene arrangements and sufficient diversity. The human-like\nour dataset, explored the cross-platform applicability of the                nature of the motions in FastUMI-100K imposes greater\nsame UMI-style training data without fine-tuning using any                   demands on the inverse dynamics capabilities of robotic\nspecific robotic arm data, and validated the compatibility                   arms, as well as on their manipulation space. These char-\nof FastUMI-100K with π0 model [1] through fine-tuning                        acteristics collectively raise the complexity of the learning\nexperiments. Each task is repeated 15 times on different                     problem, requiring more advanced and robust algorithms.\nmodels, and the performance is quantitatively evaluated by                   At the same time, this human-like nature aligns better with\ncalculating the success rate.                                                the future needs of robots in real-world scenarios and the"
+          },
+          "evaluation": {
+            "section": "Jev-selected PDF excerpt · 94%",
+            "evidence": "r, while also verify-                strating that even with the most basic baseline model, our\ning the impact on Vision-Language-Action (VLA) models.                       data remains reliable. Compared with previous datasets that\nSpecifically, we evaluated the performance of single-task                    focus on simple pick-and-place tasks under constrained sce-\nimitation learning models like Diffusion Policy (DP) [32]                    narios, our dataset prioritizes realistic object manipulations,\nand Action Chunking with Transformers (ACT) [33] in                          scene arrangements and sufficient diversity. The human-like\nour dataset, explored the cross-platform applicability of the                nature of the motions in FastUMI-100K imposes greater\nsame UMI-style training data without fine-tuning using any                   demands on the inverse dynamics capabilities of robotic\nspecific robotic arm data, and validated the compatibility                   arms, as well as on their manipulation space. These char-\nof FastUMI-100K with π0 model [1] through fine-tuning                        acteristics collectively raise the complexity of the learning\nexperiments. Each task is repeated 15 times on different                     problem, requiring more advanced and robust algorithms.\nmodels, and the performance is quantitatively evaluated by                   At the same time, this human-like nature aligns better with\ncalculating the success rate.                                                the future needs of robots in real-world scenarios and the"
+          }
+        }
+      }
+    },
+    {
       "version": "2510.08442v2",
       "title": "Gaze on the Prize: Shaping Visual Attention with Return-Guided Contrastive Learning",
       "month": "2025-10",
@@ -15673,6 +15862,12 @@
           "evaluation": {
             "section": "Jev-selected PDF excerpt · 98%",
             "evidence": "binary success rate and\n      a) Simulation Experiments Results: Simulation experi-      the proposed TCR metric.\nments are conducted under both standard environment condi-       Performance in Seen Environment. As shown in Tab. II,\ntions and domain shift scenarios to comprehensively evaluate     in seen environmental conditions, our Audio-VLA achieves\nour proposed Audio-VLA and comparative methods.                  threefold improvements in success rates compared to\nPerformance in Standard Environment. In the standard             OpenVLA-OFT [39] and π0 -FAST [5] on both EAWM and\nenvironment experiment results shown in Tab. I, Audio-           S5GO tasks. The TCR measurements further demonstrate\nVLA achieves 97.6% average success rate on LIBERO and            Audio-VLA’s superiority with over 70% completion rates,\n55.1% on RLBench, outperforming all comparative meth-            significantly exceeding the vision-only methods.\nods. In contact-intensive tasks RLBench Task2 and Task3,            The performance gap between Audio-VLA and base-\nAudio-VLA outperforms the second-best method OpenVLA-            lines shows that vision-only approaches initiate manipulation\nOFT [39] by 2.7% and 10.2% respectively.                         sequences but fail at contact-dependent transitions where\n   Our proposed Audio-VLA demonstrates that acoustic per-        occlusion prevents state assessment. In EAWM, vision guides\nception addresses fundamental limitations of vision-only         the eraser to the whiteboard but cannot determine surface\napproaches in manipulation tasks, providing irreplaceable        contact; in S5GO, it cannot model s"
+          }
+        },
+        "maniwav": {
+          "post-training": {
+            "section": "Jev-selected PDF excerpt · 73%",
+            "evidence": "model\ncomprises vision, audio, and proprio encoders.                                                                                         pre-trained on large-scale audio-visual data [32]-[34] to\n   The vision encoder processes raw images using a set                                                                                 learn rich audio representations. To enhance AudioCLIP’s\nof perceptual tokens. It consists of two powerful vision                                                                               capability in perceiving robotic contact events, additional\ntransformers, DINOv2 [23] and SigLIP [24], pre-trained                                                                                 training is conducted on the ManiWAV [13] robotic manipu-\non Internet-scale image data to capture rich visual features                                                                           lation dataset based on the original pretrained weights, with\nand comprehensive spatial understanding of the observations.                                                                           LoRA [26] fine-tuning further applied within Audio-VLA to\nTo adapt these pre-trained encoders to the specific task                                                                               optimize contact event detection performance.\nwhile maintaining computational efficiency, LoRA [26] is                                                                                  Contact events generate high-frequency acoustic signals\nemployed to fine-tune the vision encoder. At each timestep"
           }
         }
       }
@@ -21224,6 +21419,19 @@
       }
     },
     {
+      "version": "2603.01953v2",
+      "title": "Closed-Loop Action Chunks with Dynamic Corrections for Training-Free Diffusion Policy",
+      "month": "2026-03",
+      "datasets": {
+        "fastumi-data": {
+          "evaluation": {
+            "section": "Jev-selected PDF excerpt · 85%",
+            "evidence": "ing cup, corresponding to the\n   Specifically, we conducted ablation studies on the self-\n                                                                                      random-direction perturbation scenario, which evaluates\nsupervised dynamic feature extraction module. Key compo-\n                                                                                      the algorithm’s adaptability to uncertain perturbations.\nnents were sequentially removed, and Stage 1 was retrained\nafter each removal. Training parameters and evaluation met-                           We employed the UMI [22] gripper to perform the tasks\nrics were kept the same as in the original experiment.                             and utilized the publicly available FastUMI dataset, repro-\n                                                                                   ducing its scenarios to construct a real-world evaluation\n                          TABLE III                                                platform.\n    TASK SUCCESS RATES AFTER ABLATING INDIVIDUAL MODULES ,                            In the real-world task tests, we adopted the PushT dy-\n    DEMONSTRATING THAT EACH MODULE IN DCDP IS EFFECTIVE .                          namic task evaluation design and implemented constant- and\n                                                                                   random perturbations. Constant-direction perturbations were\n TA                      SSD           DCA             SRstatic        SRdynamic   applied in the ”picking and placing a moving cup” task,\n                                                       88.40           58.20       i"
+          }
+        }
+      }
+    },
+    {
       "version": "2603.02083v2",
       "title": "$π$-StepNFT: Wider Space Needs Finer Steps in Online RL for Flow-based VLAs",
       "month": "2026-03",
@@ -24166,8 +24374,12 @@
       "datasets": {
         "umi-on-legs": {
           "post-training": {
-            "section": "Jev-selected PDF excerpt · 93%",
-            "evidence": ",t ≤             such that the robot base initially faces the +x direction, with\nmaxz′ W π (st+1 , z ′ ), reinforcing the theoretical lower-bound         gravity acting along the −z axis.\nsequence proved above.                                                      1) In-Distribution (ID) Dataset: The training dataset con-\n   Practically, this bound is tight (Fig. 8b showing the safety          sists of 7,000 trajectories, constructed from two primary\nat origin is very close to peak). Initially, the KL divergence           sources:\ninherently tends to encode frequently executed actions near the               a) Augmented UMI Data: We utilize the open-source\norigin. As the RL policy improves, these frequently chosen ac-           dataset from UMI-on-Legs [18], specifically incorporating\ntions naturally correspond to relatively safe and competent be-          1,090 “cup in the wild” trajectories and 101 “tossing” tra-\nhaviors. This serves as an initial training signal for the Safety        jectories collected via the UMI [10] data collection pipeline.\nEstimator. Then a virtuous training circle emerges: the initially        To balance the distribution, the tossing subset is oversampled\ntrained estimator guides the Isomorphic Latent Space (ILS) to            by a factor of three. We sample 2,000 trajectories from\nfurther concentrate safer intentions to the center. This in turn         this collected pool and apply rigid body transformations to\ntightens the assumption maxz′ W π (st+1 , z ′ ) ≈ W    cω (st+1 , 0),\n                                                                         augment the workspace coverage:\nwhich subsequently provi"
+            "section": "Source review · Appendix F.1, In-Distribution (ID) Dataset",
+            "evidence": "The authors augment 1,090 cup and 101 tossing trajectories from the open UMI-on-Legs dataset to train their whole-body controller."
+          },
+          "evaluation": {
+            "section": "Source review · §5.1 and Appendix F.2, Out-of-Distribution Datasets",
+            "evidence": "The authors report controller performance on out-of-distribution trajectories constructed from the training dataset, which contains augmented UMI-on-Legs recordings."
           }
         }
       }
@@ -32359,6 +32571,16 @@
             "section": "Jev-selected PDF excerpt · 71%",
             "evidence": "or the policy. To reduce training cost,\nwe filter DROID trajectories whose instructions contain “marker”, yielding 6614 trajectories with\n1.4M samples, on which we fine-tune π0.5 for 5 epochs with a batch size of 64. The learned policy\nis evaluated on two tasks, “Marker to Cup” and “Remove Marker from Cup”, in which the robot\nmoves a marker into a cup on the tray and moves a marker inside the cup onto the tray, respectively.\nAs shown in Figure 7, SPACE significantly outperforms the control command policy, with gaps of\n80% on Marker to Cup and 84% on Remove Marker from Cup.5 It also outperforms policies using\n                   5\n     In the DROID experiment, the control command policy uses the Cartesian velocity command, since the\noriginal DROID dataset does not provide Cartesian delta commands.\n\n\n                                                                                        7\n\fother control command modalities such as joint velocity and joint position. This confirms SPACE\naddresses subtle dynamics differences across hardware units that affect policy performance.\n\n5.3                    Does SPACE Work under Dynamics Shift from Training Time?\n\nWe also test whether SPACE can handle dynamics variations within a single robot during operation.\nThese include changes in control frequency relative to training, as well as environmental variations\nsuch as object weight and controller gains. For example, increasing the control frequency above\nthat used during data collection sends control commands to the robot more frequently, causing it to\nexecute faster.\nSpecifically, we take the π0.5 model trained on the PnP Box task in Sectio"
           }
+        },
+        "fastumi-data": {
+          "post-training": {
+            "section": "Jev-selected PDF excerpt · 96%",
+            "evidence": "er-reaching in the FR3\nrobot, resulting in a 0% success rate (Figure 4b). In addition, replaying UR5 trajectories using\nrecorded Cartesian state deltas with Action Adapter achieves the lowest tracking errors, whereas re-\nplaying UR5 control commands leads to large deviations in FR3 (Appendix C.1). This confirms that\nSPACE effectively bridges the control command discrepancy between UR5 and FR3. In addition,\ndirectly executing the Cartesian state delta policy without Action Adapter achieves a 0% success\nrate across all tasks due to under-reaching, highlighting the necessity of Action Adapter.\nTransfer from human hand-held gripper data. We further test whether SPACE is also effective\nfor utilizing hand-held gripper data, specifically from the FastUMI dataset [30] (which we refer\nto as “UMI data” for simplicity). Since UMI data lacks control command, we naturally adopt the\nCartesian state delta as an action space. We study co-training with UMI and robot data to enable\nexecution in different domains beyond UMI data collection. We use the “PnP marker” task, which\ncomprises 550 UMI trajectories in which a marker is grasped and placed into a bowl, and co-train\nwith 10 FR3 robot trajectories collected for the same task. As shown in Figure 4c, SPACE (i.e.,\nco-training with Cartesian state delta) outperforms co-training with control command from robot\ndata by 50%. This confirms that using the Cartesian state delta as a robot data action leads to better\ntransfer with UMI data by matching the data action space.\n\n5.2                          Does SPACE Improve Cross-Hardware Learning?\n\nIn this section, we test whether SPACE improves performanc"
+          },
+          "transfer": {
+            "section": "Jev-selected PDF excerpt · 80%",
+            "evidence": "er-reaching in the FR3\nrobot, resulting in a 0% success rate (Figure 4b). In addition, replaying UR5 trajectories using\nrecorded Cartesian state deltas with Action Adapter achieves the lowest tracking errors, whereas re-\nplaying UR5 control commands leads to large deviations in FR3 (Appendix C.1). This confirms that\nSPACE effectively bridges the control command discrepancy between UR5 and FR3. In addition,\ndirectly executing the Cartesian state delta policy without Action Adapter achieves a 0% success\nrate across all tasks due to under-reaching, highlighting the necessity of Action Adapter.\nTransfer from human hand-held gripper data. We further test whether SPACE is also effective\nfor utilizing hand-held gripper data, specifically from the FastUMI dataset [30] (which we refer\nto as “UMI data” for simplicity). Since UMI data lacks control command, we naturally adopt the\nCartesian state delta as an action space. We study co-training with UMI and robot data to enable\nexecution in different domains beyond UMI data collection. We use the “PnP marker” task, which\ncomprises 550 UMI trajectories in which a marker is grasped and placed into a bowl, and co-train\nwith 10 FR3 robot trajectories collected for the same task. As shown in Figure 4c, SPACE (i.e.,\nco-training with Cartesian state delta) outperforms co-training with control command from robot\ndata by 50%. This confirms that using the Cartesian state delta as a robot data action leads to better\ntransfer with UMI data by matching the data action space.\n\n5.2                          Does SPACE Improve Cross-Hardware Learning?\n\nIn this section, we test whether SPACE improves performanc"
+          }
         }
       }
     },
@@ -38090,6 +38312,12 @@
       "title": "GigaBrain-0.7: Scaling Embodied Foundation Models to Emergent Capabilities with a Three-System Architecture",
       "month": "2026-08",
       "datasets": {
+        "jianzhi-10k": {
+          "post-training": {
+            "section": "Jev-selected PDF excerpt · 74%",
+            "evidence": "oyments and large-scale real-world robot datasets,\nincluding [2, 3, 22, 36, 58, 77]. After cleaning and standardization, the real-robot corpus spans 16 robot types,\n1,810,101 episodes, 2,077,837,071 frames, and a total of 20,535.65 hours. Maker H01, Maker M01, Agibot-G1,\nAgileX, Ark, and Galaxea R1 Lite constitute the major data sources, while Franka, UR5, Realman RMC-AIDA-L,\nand other platforms further extend cross-embodiment and cross-hardware coverage. This distribution provides\nthe basis for learning action patterns across different degrees of freedom, end-effectors, and locomotion\nmodalities. Tab. 2 reports the detailed statistics by robot type.\n\nUMI and EGO data.\nThe UMI corpus is composed of in-house Maker U01 demonstrations and the Jianzhi 10K dataset [26]. After\ncleaning, it contains 8,251.83 hours, including 6,876.25 hours of in-house data and 1,375.58 hours from\nJianzhi 10K. This data source provides large-scale human manipulation demonstrations from near-manipulation\nviewpoints that visually resemble local observations from wrist-mounted or end-effector-proximal robot cameras.\nIt therefore complements real-robot trajectories with supervision for hand-eye coordination, local spatial\n\n\n                                                                                                                       7\n\f                      GigaBrain-0.7: Scaling Embodied Foundation Models to Emergent Capabilities with a Three-System Architecture\n\n\n\n\n  Dataset Composition Overview\n\n                                                                                                                           Real Robot"
+          }
+        },
         "egodex": {
           "post-training": {
             "section": "Jev-selected PDF excerpt · 72%",
@@ -39300,6 +39528,16 @@
           "transfer": {
             "section": "Jev-selected PDF excerpt · 95%",
             "evidence": "ies differ from the original mixture in both embodiment and collection\nparadigm, and received only lightweight filtering without task-specific curation, we read this as evidence that\nthe recipe can absorb heterogeneous data rather than being disrupted by it.\n\n\nH    Details of Data Cleaning\n\nRobot Platforms and Action Spaces. We train our models on two robot platforms: a Franka single-arm\nplatform and an AgileX dual-arm platform. For the AgileX dual-arm setting, we train on AgileX data from\nInternData-A1 and RoboCoin, and evaluate the trained models on RoboTwin. The AgileX action space is\n14-dimensional, consisting of 12 absolute joint-angle dimensions for the two arms and 2 gripper dimensions.\nFor the Franka single-arm setting, we train on DROID and MolmoAct, where DROID includes both v1.0.0 and\nv1.0.1, and evaluate on LIBERO-Plus and VLA-Arena. The Franka action space is 7-dimensional, consisting\nof 6-dimensional delta end-effector actions and 1 gripper dimension.\n\nUnified Cleaning Pipeline. The training data are aggregated from multiple robot datasets collected with\ndifferent platforms, annotation conventions, control interfaces, action spaces, and preprocessing pipelines. As\na result, the raw data contain several sources of heterogeneity and noise. First, some trajectories have invalid or\nuninformative task names, which cannot provide meaningful language supervision for instruction-conditioned\npolicy learning. Second, some action sequences contain abnormal values with unrealistically large magnitudes,\nwhich are likely caused by data collection failures, logging errors, or preprocessing artifacts. Third, even when\nthe traject"
+          }
+        },
+        "jianzhi-10k": {
+          "post-training": {
+            "section": "Jev-selected PDF excerpt · 90%",
+            "evidence": "75.5\n              Unified joint space                             ✓                              78.6\n              Unified joint space + Wrap-aware loss           ✓                  ✓           80.5\n\n\nTable 11: Adding heterogeneous UMI trajectories to continued pre-training. Adding 20K trajectories\nfrom 10Kh-RealOmin-OpenData [37], collected with a different embodiment and a UMI-style interface,\nimproves downstream LIBERO-Plus performance. All other training and downstream fine-tuning settings are\nunchanged.\n                        Continued pre-training data                          LIBERO-Plus\n                        Original VLAct mixture                                    82.6\n                        Original VLAct mixture + 20K RealOmin trajectories        83.7\n\n\n\nSetup. We select 20K trajectories, filtering primarily on trajectory continuity and replayability, and convert\ntheir actions into delta end-effector representations so that they are compatible with our partially unified action\nlayout. All other settings are unchanged, including the model architecture, the rest of the pre-training mixture,\nthe optimization budget, and the downstream fine-tuning protocol.\n\nResult. As shown in Table 11, adding the 20K UMI trajectories improves LIBERO-Plus from 82.6 to 83.7, a\ngain of 1.1 points. Since these trajectories differ from the original mixture in both embodiment and collection\nparadigm, and received only lightweight filtering without task-specific curation, we read this as evidence that\nthe recipe can absorb heterogeneous data rather than being disrupted by it.\n\n\nH    Details of Data Cleaning\n\nRobot Platforms and Action"
+          },
+          "transfer": {
+            "section": "Jev-selected PDF excerpt · 95%",
+            "evidence": "75.5\n              Unified joint space                             ✓                              78.6\n              Unified joint space + Wrap-aware loss           ✓                  ✓           80.5\n\n\nTable 11: Adding heterogeneous UMI trajectories to continued pre-training. Adding 20K trajectories\nfrom 10Kh-RealOmin-OpenData [37], collected with a different embodiment and a UMI-style interface,\nimproves downstream LIBERO-Plus performance. All other training and downstream fine-tuning settings are\nunchanged.\n                        Continued pre-training data                          LIBERO-Plus\n                        Original VLAct mixture                                    82.6\n                        Original VLAct mixture + 20K RealOmin trajectories        83.7\n\n\n\nSetup. We select 20K trajectories, filtering primarily on trajectory continuity and replayability, and convert\ntheir actions into delta end-effector representations so that they are compatible with our partially unified action\nlayout. All other settings are unchanged, including the model architecture, the rest of the pre-training mixture,\nthe optimization budget, and the downstream fine-tuning protocol.\n\nResult. As shown in Table 11, adding the 20K UMI trajectories improves LIBERO-Plus from 82.6 to 83.7, a\ngain of 1.1 points. Since these trajectories differ from the original mixture in both embodiment and collection\nparadigm, and received only lightweight filtering without task-specific curation, we read this as evidence that\nthe recipe can absorb heterogeneous data rather than being disrupted by it.\n\n\nH    Details of Data Cleaning\n\nRobot Platforms and Action"
           }
         }
       }
@@ -45950,19 +46188,6 @@
       }
     },
     {
-      "version": "2610.01612v1",
-      "title": "ReCo: Response-Consistent Locomotion with Policy-Aware MPC for Legged Manipulation",
-      "month": "2026-10",
-      "datasets": {
-        "umi-on-legs": {
-          "evaluation": {
-            "section": "Jev-selected PDF excerpt · 73%",
-            "evidence": "Position                         Orientation        Progress\n                                       Controller                                   Paradigm                RMSE (m)↓                         RMSE (◦ )↓          (%)↑                 Success↑                   Falls↓\n                                       Ma et al. [9]                                RL+MPC                 0.199 ± 0.114                      32.7 ± 14.6               82.6               31/100              8/100\n                                       Pure MPC [25]                                Model-based            0.189 ± 0.038                      46.8 ± 14.2               80.5               19/100              12/100\n                                       UMI on Legs [16]                             Learning               0.883 ± 0.832                      81.1 ± 34.3               12.9               12/100              80/100\n                                       RoboDuet [8]+PP                              Learning               0.679 ± 0.603                      79.9 ± 29.0               65.7               42/100               9/100\n                                       Visual WBC [15]+PP                           Learning               1.454 ± 1.101                      68.2 ± 30.1               25.0               23/100              38/100\n                                       ReCo (Ours)                                  RL+MPC                 0.135 ± 0.091                      23.8 ± 13.7               94.0               75/100                 3/100\n\n                                                  (a) Index 5"
-          }
-        }
-      }
-    },
-    {
       "version": "2610.01698v1",
       "title": "ActiveWAM: Evidence-Aware Active Vision for World-Action Models",
       "month": "2026-10",
@@ -47626,6 +47851,24 @@
           "transfer": {
             "section": "Jev-selected PDF excerpt · 91%",
             "evidence": "40% from Dtask        ,\n4.1. Experimental Setup                                                  corresponding to η = 0.6 in Eq. 7.\nRobot-video pretraining and simulation. We initialize\nthe visual backbone from Wan2.2-5B [75] and further pre-                 Evaluation. Closed-loop task success is the primary policy\ntrain it without action supervision on heterogeneous robot               and composition metric. For forward dynamics, we report\nand human-interaction video, including UMI/MV-UMI [12,                   visual prediction error and outcome identification accuracy.\n64], AgiBot World [9], RoboMIND [81], InternData-                        Given K realized futures from the same state, the metric\nA1 [73], RoboCOIN [84], FastUMI [102], Ego-Exo4D [19],                   tests whether the prediction is closest in RGB MSE to its\nand Open X-Embodiment [58]. Unless otherwise stated,                     matching outcome. We report both pairwise identification\ndownstream O PEN WAM variants use this common initial-                   (K = 2) and identification among all 16 action branches\nization.                                                                 (K = 16).\n\n    The four interaction programs share the same dual-stream             4.2. Native Policy Performance\nMoT backbone and downstream training recipe; they differ                 Broad LIBERO evaluation. We compare the four inter-\nin generation order and future cross-modal attention. Video              action programs across the LIBERO suites and report the\nis processed in four-frame latent chunks, each predicting a              average success rate over three random seed"
+          }
+        },
+        "fastumi-data": {
+          "transfer": {
+            "section": "Jev-selected PDF excerpt · 70%",
+            "evidence": "s from Dcf and 40% from Dtask        ,\n4.1. Experimental Setup                                                  corresponding to η = 0.6 in Eq. 7.\nRobot-video pretraining and simulation. We initialize\nthe visual backbone from Wan2.2-5B [75] and further pre-                 Evaluation. Closed-loop task success is the primary policy\ntrain it without action supervision on heterogeneous robot               and composition metric. For forward dynamics, we report\nand human-interaction video, including UMI/MV-UMI [12,                   visual prediction error and outcome identification accuracy.\n64], AgiBot World [9], RoboMIND [81], InternData-                        Given K realized futures from the same state, the metric\nA1 [73], RoboCOIN [84], FastUMI [102], Ego-Exo4D [19],                   tests whether the prediction is closest in RGB MSE to its\nand Open X-Embodiment [58]. Unless otherwise stated,                     matching outcome. We report both pairwise identification\ndownstream O PEN WAM variants use this common initial-                   (K = 2) and identification among all 16 action branches\nization.                                                                 (K = 16).\n\n    The four interaction programs share the same dual-stream             4.2. Native Policy Performance\nMoT backbone and downstream training recipe; they differ                 Broad LIBERO evaluation. We compare the four inter-\nin generation order and future cross-modal attention. Video              action programs across the LIBERO suites and report the\nis processed in four-frame latent chunks, each predicting a              average success rate over"
+          }
+        },
+        "umi-on-legs": {
+          "transfer": {
+            "section": "Source review · §4.1 and Appendix B.1",
+            "evidence": "OpenWAM identifies UMI on Legs as a component of its robot-video pretraining corpus. Downstream policies use the resulting visual backbone for robotic control."
+          }
+        },
+        "umi": {
+          "transfer": {
+            "section": "Source review · §4.1 and Appendix B.1",
+            "evidence": "OpenWAM includes Chi et al.'s UMI recordings in its robot-video pretraining corpus. Downstream policies use the resulting visual backbone for robotic control."
           }
         }
       }
@@ -52929,6 +53172,16 @@
             "section": "Jev-selected PDF excerpt · 88%",
             "evidence": "X\n                             SPARC = −                      + ∆Ak ,\n                                                      f∗\n                                           fk ≤f∗\nwhere the cutoff f∗ is set by an amplitude threshold of 0.05 and a maximum of 10 Hz, which the\n15 Hz sampling limits to its Nyquist frequency of 7.5 Hz. A successful episode is evaluated up to its\ncompletion and a failed one up to the end of its recording. We report the mean over all episodes on\nwhich SPARC can be computed, including the failed ones.\n\nH    Z ERO - SHOT EVALUATION\nSetup. We evaluate the default policy and our policy of Section 5.2, which are fine-tuned only on\nDROID, on the Franka Research 3 of Section 5.3 fitted with the Robotiq 2F-85 gripper of DROID,\nwithout further fine-tuning, on two tasks. The robot has 30 s to put two bananas into a tray and 60 s\nto put nine gray cubes into a white bin (Figure 3). On both tasks, the default policy runs under the\nPD baseline and under our controller at α = 1, and our policy runs under our controller at α = 1\nand on its 0.99 tempo channel. Table 5 lists the other settings.\n\nMetrics. We run 30 episodes per condition. The operator marks each item with a key press as it\nlands in the tray or bin. The first cube episode of the default policy under the PD baseline ran away\nand was aborted, so that condition keeps the 30 episodes that follow it. An episode succeeds if it\nplaces all n items within tmax , with n = 2 and tmax = 30 s for bananas and n = 9 and tmax = 60 s\nfor cubes. UPH pools the N = 30 episodes of a condition,\n                                                      PN"
           }
+        },
+        "fastumi-100k": {
+          "post-training": {
+            "section": "Jev-selected PDF excerpt · 96%",
+            "evidence": "rate.\nThe spliced reference only sets these times and the point about which the dynamics are linearized,\nand the program places no target on the transition itself. The resulting plan is checked against the\nlimits before installation. If the program is infeasible or its plan fails the check, S MOOTH solves it\nagain with the boxes relaxed to a penalty, and a plan that still fails is replaced by a braking plan.\n\n5     E XPERIMENTS\n5.1    T RAINING PIPELINE\n\nOur experiments have two stages. In both, our policy learns the median clock and the tempo channels\nof the 0.9, 0.95 and 0.99 quantiles (Section 3.5), and every policy uses train-time RTC (Black et al.,\n2025b). In the first stage, we train the speed prior on the handheld demonstrations of FastUMI-100K\nand the teleoperated ones of DROID, retime all DROID episodes with the FastUMI-100K label, and\nfine-tune the released π0.5 DROID policy on them (Khazatsky et al., 2024; Liu et al., 2025; Physical\nIntelligence, 2025). We evaluate this policy in simulation on RoboLab (Section 5.2) and zero-shot on\nthe real robot (Section 5.3). In the second stage, we adapt both models to handheld demonstrations\ncollected with a YUBI gripper (Ohkawa et al., 2026). For each task, we fine-tune the speed prior\nwith the shortest quarter of episodes as the target domain and retime all demonstrations with the\n\n\n                                                               6\n\fPreprint\n\n\n\n\n                      Fine-tuned on handheld YUBI demonstrations                                                           Zero-shot\n      Stacking cups                 Folding towel                 Cleaning trash"
+          },
+          "transfer": {
+            "section": "Jev-selected PDF excerpt · 96%",
+            "evidence": "hin these limits, so fast targets can cause tracking lag or safety reflexes (Khazatsky et al., 2024;\nPhysical Intelligence, 2025). Consecutive action chunks may also disagree at their boundaries, and\neach new chunk must accommodate the pace of the ongoing motion. We therefore introduce a\ncontroller that treats the predicted pace as an upper bound and executes each chunk as fast as the\nrobot’s limits permit, slowing down only where a limit becomes active. When a new chunk arrives,\nthe controller smoothly connects it to the ongoing motion, preserving continuity in position, velocity,\nand acceleration while carrying the execution clock forward.\nWe train the speed prior on teleoperated demonstrations from DROID and handheld demonstrations\nfrom FastUMI-100K, and use it to give DROID the handheld pace before fine-tuning the released\nπ0.5 DROID policy (Khazatsky et al., 2024; Liu et al., 2025; Intelligence et al., 2025; Physical\nIntelligence, 2025). On 120 tasks of the RoboLab simulation benchmark, this policy succeeds more\noften than a uniformly accelerated policy at the same speed-up, and at 2.4× it does so with 52%\nless jerk (Yang et al., 2026c). Training only on fast demonstrations does not achieve this. A policy\ntrained on the fastest DROID episodes alone, although their pace is 1.5× that of all episodes, runs\njust 1.07× faster than the policy trained on all of them. We observe the same on a real robot,\nwhere we adapt the prior to handheld demonstrations collected with a YUBI gripper and retime\nthem to the pace of the shortest quarter of the episodes (Ohkawa et al., 2026). Our policy stacks\ncups in 3.50 s instead of 6.02 s and succeeds"
+          }
         }
       }
     },
@@ -53818,6 +54071,12 @@
             "evidence": "Augmentation           Statistics\n                           Egocentric Conversion 0.90M robot trajectories / 2,646 hours\n                           Subtask Annotation    1.79B annotated frames / 1.1M VL examples\n                           ECoT                  2.56M annotated keyframes\n\n\n2.2     VLA Data\n\n2.2.1    Real-Robot Data\nReal-robot trajectories expose the model to real-world dynamics, sensor variation, and contact-rich interactions. We\naggregate public datasets spanning different robots, environments, and task families.\nOur single-arm tabletop and in-the-wild manipulation data come from RoboSet [Bharadhwaj et al., 2024], DROID [Khaz-\natsky et al., 2024], BridgeData V2 [Walke et al., 2023], BC-Z [Jang et al., 2022], and RH20T [Fang et al., 2024].\nTogether, they cover diverse scenes, objects, operators, and manipulation skills, including pick-and-place, articulated-\nobject interaction, and tool use.\nWe extend the embodiment coverage with bimanual and multi-platform data from RoboMIND V1/V2 [Wu et al.,\n2025a, Hou et al., 2025], RoboCOIN [Wu et al., 2025b], and ABC-130K [Allshire et al., 2026]; humanoid, arm,\nand dexterous-hand data from Humanoid Everyday [Zhao et al., 2026a] and the Unitree UniFoLM releases [Unitree\nRobotics, 2026a,b,c,d,e,f]; and large-scale multi-robot data from AgiBot World Colosseo [Bu et al., 2025, AgiBot\nWorld Colosseum contributors, 2024, AgiBot World Team, 2026].\nREASSEMBLE [Sliwowski et al., 2025] contributes contact-rich assembly and disassembly trajectories, while\nFuSe [Jones et al., 2025] and MolmoAct [Lee et al., 2025] provide additional manipulation trajectories.\nSelected embodim"
           }
         },
+        "fastumi-100k": {
+          "transfer": {
+            "section": "Source review · §2.2.2, UMI Data, and Table 4",
+            "evidence": "The authors include FastUMI-100K in their VLA training mixture and report 83,648 annotated keyframes from that dataset."
+          }
+        },
         "hy-umi-10k": {
           "post-training": {
             "section": "Jev-selected PDF excerpt · 75%",
@@ -53830,10 +54089,28 @@
             "evidence": "obot community collections [HuggingFaceVLA Community,\n2025a,b,c] add further cross-institution and cross-embodiment coverage.\n\n2.2.2    UMI Data\nUMI data are collected with a handheld gripper and wrist-mounted camera rather than by teleoperating a particular\nrobot [Chi et al., 2024]. The resulting demonstrations record real-world interaction as camera observations and\nend-effector pose trajectories without tying the motion to a robot’s joint configuration.\nWe use six UMI datasets with different scales, capture systems, and task coverage: UMI [Chi et al., 2024], Fas-\ntUMI [Zhaxizhuoma et al., 2025], FastUMI-100K [Liu et al., 2025], Hy-Embodied-0.5-VLA-Data [Zhang et al., 2026],\n\n\n                                                           3\n\fHiFi-UMI-2K [Simple AI et al., 2026], and RealOmni-Open Data [GenRobot.AI (Jianzhi Robotics), 2025]. After\nsource-specific filtering, they contribute approximately 1.22 million episodes and 10,259 hours.\nBecause UMI demonstrations do not provide robot joint-space commands, we use their temporally aligned end-effector\nposes directly to construct the unified Cartesian action representation in Section 2.4.\n\n2.2.3    Simulation Data\nSimulation complements real-world data with controllable, reproducible interaction and access to ground-truth states\nand success signals. It also makes it practical to vary tasks and embodiments without additional hardware collection.\nThe simulation corpus covers three complementary settings: standardized skills and long-horizon tasks from Man-\niSkill2 [Gu et al., 2023], Meta-World [Yu et al., 2019], and RoboCasa [Nasiriany et al., 2024]; large-scale cross-\nembodiment traje"
           }
         },
+        "jianzhi-10k": {
+          "post-training": {
+            "section": "Jev-selected PDF excerpt · 77%",
+            "evidence": "Community,\n2025a,b,c] add further cross-institution and cross-embodiment coverage.\n\n2.2.2    UMI Data\nUMI data are collected with a handheld gripper and wrist-mounted camera rather than by teleoperating a particular\nrobot [Chi et al., 2024]. The resulting demonstrations record real-world interaction as camera observations and\nend-effector pose trajectories without tying the motion to a robot’s joint configuration.\nWe use six UMI datasets with different scales, capture systems, and task coverage: UMI [Chi et al., 2024], Fas-\ntUMI [Zhaxizhuoma et al., 2025], FastUMI-100K [Liu et al., 2025], Hy-Embodied-0.5-VLA-Data [Zhang et al., 2026],\n\n\n                                                           3\n\fHiFi-UMI-2K [Simple AI et al., 2026], and RealOmni-Open Data [GenRobot.AI (Jianzhi Robotics), 2025]. After\nsource-specific filtering, they contribute approximately 1.22 million episodes and 10,259 hours.\nBecause UMI demonstrations do not provide robot joint-space commands, we use their temporally aligned end-effector\nposes directly to construct the unified Cartesian action representation in Section 2.4.\n\n2.2.3    Simulation Data\nSimulation complements real-world data with controllable, reproducible interaction and access to ground-truth states\nand success signals. It also makes it practical to vary tasks and embodiments without additional hardware collection.\nThe simulation corpus covers three complementary settings: standardized skills and long-horizon tasks from Man-\niSkill2 [Gu et al., 2023], Meta-World [Yu et al., 2019], and RoboCasa [Nasiriany et al., 2024]; large-scale cross-\nembodiment trajectories from InternData-A1 [Tian et al."
+          }
+        },
         "robocasa": {
           "post-training": {
             "section": "Jev-selected PDF excerpt · 74%",
             "evidence": "), 2025]. After\nsource-specific filtering, they contribute approximately 1.22 million episodes and 10,259 hours.\nBecause UMI demonstrations do not provide robot joint-space commands, we use their temporally aligned end-effector\nposes directly to construct the unified Cartesian action representation in Section 2.4.\n\n2.2.3    Simulation Data\nSimulation complements real-world data with controllable, reproducible interaction and access to ground-truth states\nand success signals. It also makes it practical to vary tasks and embodiments without additional hardware collection.\nThe simulation corpus covers three complementary settings: standardized skills and long-horizon tasks from Man-\niSkill2 [Gu et al., 2023], Meta-World [Yu et al., 2019], and RoboCasa [Nasiriany et al., 2024]; large-scale cross-\nembodiment trajectories from InternData-A1 [Tian et al., 2026], GR00T-X-Embodiment-Sim [NVIDIA, 2025a], and\nInternVLA-M1 [Chen et al., 2025b]; and bimanual or dexterous manipulation from RoboTwin 2.0 [Chen et al., 2025a]\nand DexMimicGen [Jiang et al., 2025].\n\n2.3     VL Data\n\n2.3.1    General VL Data\nThe general VL mixture includes vision-centric instruction data from Cambrian-1 [Tong et al., 2024]; captioning and\nopen-ended visual question answering from COCO-Caption [LMMs-Lab, 2026] and VQAv2 [HuggingFaceM4, 2026];\nand image- and video-reasoning examples from OneThinker [Feng et al., 2025].\n\n2.3.2    Spatial and Embodied VL Data\nSpatial and embodied VL data bring the supervision closer to manipulation. We divide them into spatial reasoning over\ngeneral imagery and embodied or procedural reasoning drawn from robot data, simulation, and web v"
+          }
+        },
+        "fastumi-data": {
+          "post-training": {
+            "section": "Jev-selected PDF excerpt · 73%",
+            "evidence": "otes source-provided subtask labels.\n\n                     Source Group     Labels Examples       Source Group         Labels Examples\n                     EgoDex           VLM       125,000     RoboCasa-pretrain    VLM        40,000\n                     InternVLA-sim    VLM       103,415     UniFoLM              VLM        35,789\n                     ABC-130K         VLM        93,621     Table30              VLM        34,884\n                     RoboCOIN         Native     91,642     RW-RL                VLM        26,397\n                     OpenNeoData      VLM        83,917     Humanoid Everyday    VLM        24,866\n                     GALAXEA          Native     75,022     community-v3         VLM        20,838\n                     FastUMI          VLM        70,597     BC-Z                 VLM        20,000\n                     RealOmin         VLM        57,864     RoboCasa-target      Native     18,000\n                     RoboTwin2        VLM        52,691     E-Bench              VLM        10,983\n                     H-EmbodVis       VLM        48,376     community-v1         VLM         8,675\n                     Table30-v2       VLM        43,862     community-v2         VLM         8,506\n                      Total                                                               1,094,945\n\n\n2.5.3    ECoT Annotation\nSubtask labels identify the current intermediate goal but provide limited detail about the scene, task progress, and the\nmotion that follows. We therefore augment the segmented trajectories in Section 2.5.2 with ECoT annotations [Zawalski\net al., 2024, Feng et al., 2026, Sun et al., 2026] that connect eac"
+          }
+        },
+        "umi": {
+          "transfer": {
+            "section": "Source review · §2.2.2, UMI Data, and §5, Evaluation",
+            "evidence": "The authors list Chi et al.'s original UMI release in the VLA training mixture and report downstream robot manipulation results."
           }
         }
       }

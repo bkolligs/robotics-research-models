@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "source_database_sha256": "14b1bb188f9e791f1c452640571c1c6ce23667d7c3fce9a992825fffdb2af5de",
-  "scanner_sha256": "98018e2b8d721d0048268afef9e2b88d1271dfe2b7281763fd826b699136a51b",
+  "scanner_sha256": "f74f625dfd7b65481d2ea6a2ee62797cdc5ea792db3ac30ab410eb9c2506a761",
   "papers_scanned": 39512,
-  "candidate_pairs": 13398,
+  "candidate_pairs": 13626,
   "monthly": {
     "2023-01": {
       "papers_scanned": 332,
@@ -250,6 +250,7 @@
       "papers_scanned": 683,
       "mentions": {
         "rh20t": 6,
+        "maniwav": 1,
         "epic-kitchens": 9,
         "ego4d": 11,
         "open-x-embodiment": 16,
@@ -280,7 +281,8 @@
         "umi": 6,
         "calvin": 7,
         "bridge-data-v2": 7,
-        "rh20t": 3
+        "rh20t": 3,
+        "maniwav": 1
       }
     },
     "2024-07": {
@@ -317,6 +319,7 @@
         "epic-kitchens": 2,
         "ego4d": 4,
         "hoi4d": 2,
+        "maniwav": 1,
         "rh20t": 5,
         "bridge-data-v2": 6,
         "umi-on-legs": 1
@@ -336,10 +339,12 @@
         "bridge-data-v2": 9,
         "rh20t": 4,
         "calvin": 5,
+        "maniwav": 1,
         "epic-kitchens": 2,
         "umi-on-legs": 2,
         "roboset": 1,
-        "language-table": 2
+        "language-table": 2,
+        "fastumi-data": 1
       }
     },
     "2024-10": {
@@ -359,6 +364,7 @@
         "umi-on-legs": 1,
         "roboset": 1,
         "language-table": 5,
+        "maniwav": 4,
         "ego-exo4d": 2,
         "hoi4d": 1
       }
@@ -380,6 +386,7 @@
         "language-table": 2,
         "roboset": 1,
         "hoi4d": 2,
+        "maniwav": 1,
         "robotwin": 1,
         "robocasa": 1
       }
@@ -400,6 +407,7 @@
         "maniskill": 9,
         "umi-on-legs": 5,
         "language-table": 3,
+        "maniwav": 1,
         "epic-kitchens": 3,
         "roboset": 1,
         "ego-exo4d": 1
@@ -416,11 +424,13 @@
         "open-x-embodiment": 14,
         "ego-exo4d": 5,
         "umi": 7,
+        "fastumi-data": 2,
         "robocasa": 2,
         "droid": 20,
         "ego4d": 7,
         "epic-kitchens": 5,
         "hoi4d": 1,
+        "maniwav": 1,
         "umi-on-legs": 4,
         "rh20t": 4,
         "robotwin": 1
@@ -445,7 +455,8 @@
         "ego-exo4d": 2,
         "roboset": 2,
         "robotwin": 1,
-        "hoi4d": 4
+        "hoi4d": 4,
+        "maniwav": 2
       }
     },
     "2025-03": {
@@ -461,6 +472,8 @@
         "robocasa": 13,
         "calvin": 26,
         "libero": 12,
+        "fastumi-data": 5,
+        "maniwav": 5,
         "ego4d": 16,
         "epic-kitchens": 12,
         "hoi4d": 10,
@@ -486,6 +499,8 @@
         "maniskill": 7,
         "language-table": 3,
         "ego-exo4d": 1,
+        "fastumi-data": 1,
+        "maniwav": 5,
         "robocasa": 6,
         "robotwin": 2,
         "hoi4d": 3
@@ -509,8 +524,10 @@
         "umi-on-legs": 11,
         "epic-kitchens": 9,
         "ego4d": 15,
+        "maniwav": 5,
         "hoi4d": 3,
         "egodex": 1,
+        "fastumi-data": 4,
         "ego-exo4d": 1
       }
     },
@@ -524,6 +541,7 @@
         "open-x-embodiment": 70,
         "libero": 37,
         "maniskill": 20,
+        "fastumi-data": 1,
         "umi": 31,
         "rh20t": 16,
         "bridge-data-v2": 20,
@@ -532,6 +550,7 @@
         "calvin": 27,
         "ego4d": 8,
         "hoi4d": 2,
+        "maniwav": 4,
         "ego-exo4d": 5,
         "epic-kitchens": 3
       }
@@ -554,8 +573,10 @@
         "ego4d": 14,
         "language-table": 3,
         "hoi4d": 5,
+        "maniwav": 2,
         "umi-on-legs": 3,
         "roboset": 1,
+        "fastumi-data": 2,
         "egodex": 4
       }
     },
@@ -575,8 +596,10 @@
         "epic-kitchens": 8,
         "rh20t": 10,
         "language-table": 1,
+        "maniwav": 1,
         "ego4d": 10,
         "umi-on-legs": 5,
+        "fastumi-data": 1,
         "ego-exo4d": 3,
         "egodex": 2,
         "roboset": 1
@@ -598,10 +621,12 @@
         "robocasa": 10,
         "epic-kitchens": 12,
         "hoi4d": 4,
+        "fastumi-data": 5,
         "rh20t": 8,
         "umi-on-legs": 4,
         "language-table": 5,
         "roboset": 3,
+        "maniwav": 2,
         "ego-exo4d": 2
       }
     },
@@ -618,6 +643,7 @@
         "robocasa": 28,
         "bridge-data-v2": 39,
         "robotwin": 26,
+        "fastumi-data": 4,
         "roboset": 3,
         "rh20t": 15,
         "umi-on-legs": 6,
@@ -625,7 +651,9 @@
         "epic-kitchens": 9,
         "egodex": 10,
         "ego-exo4d": 5,
-        "language-table": 4
+        "language-table": 4,
+        "fastumi-100k": 1,
+        "maniwav": 1
       }
     },
     "2025-11": {
@@ -647,8 +675,10 @@
         "epic-kitchens": 9,
         "language-table": 4,
         "roboset": 3,
+        "maniwav": 4,
         "umi-on-legs": 4,
-        "ego-exo4d": 8
+        "ego-exo4d": 8,
+        "fastumi-data": 1
       }
     },
     "2025-12": {
@@ -671,7 +701,9 @@
         "umi-on-legs": 2,
         "epic-kitchens": 7,
         "hoi4d": 8,
-        "egodex": 14
+        "egodex": 14,
+        "maniwav": 2,
+        "fastumi-data": 1
       }
     },
     "2026-01": {
@@ -694,7 +726,11 @@
         "umi": 18,
         "roboset": 1,
         "hoi4d": 4,
-        "ego-exo4d": 2
+        "maniwav": 2,
+        "ego-exo4d": 2,
+        "jianzhi-10k": 1,
+        "fastumi-data": 5,
+        "fastumi-100k": 1
       }
     },
     "2026-02": {
@@ -713,10 +749,13 @@
         "bridge-data-v2": 33,
         "rh20t": 9,
         "robocasa": 20,
+        "fastumi-100k": 2,
+        "fastumi-data": 6,
         "ego-exo4d": 5,
         "hoi4d": 6,
         "language-table": 5,
-        "umi-on-legs": 6
+        "umi-on-legs": 6,
+        "maniwav": 3
       }
     },
     "2026-03": {
@@ -730,6 +769,7 @@
         "robocasa": 30,
         "maniskill": 57,
         "droid": 82,
+        "fastumi-data": 9,
         "umi": 36,
         "epic-kitchens": 11,
         "rh20t": 8,
@@ -739,7 +779,9 @@
         "umi-on-legs": 6,
         "ego-exo4d": 7,
         "hoi4d": 10,
-        "ego4d": 19
+        "ego4d": 19,
+        "maniwav": 1,
+        "fastumi-100k": 1
       }
     },
     "2026-04": {
@@ -761,8 +803,12 @@
         "hoi4d": 8,
         "egodex": 14,
         "language-table": 5,
+        "maniwav": 3,
+        "fastumi-data": 9,
+        "fastumi-100k": 3,
         "ego-exo4d": 8,
-        "roboset": 1
+        "roboset": 1,
+        "jianzhi-10k": 1
       }
     },
     "2026-05": {
@@ -785,7 +831,11 @@
         "language-table": 5,
         "umi-on-legs": 4,
         "calvin": 47,
-        "roboset": 2
+        "fastumi-data": 4,
+        "fastumi-100k": 2,
+        "jianzhi-10k": 3,
+        "roboset": 2,
+        "maniwav": 1
       }
     },
     "2026-06": {
@@ -799,6 +849,7 @@
         "bridge-data-v2": 66,
         "ego4d": 43,
         "epic-kitchens": 22,
+        "jianzhi-10k": 2,
         "robotwin": 86,
         "robocasa": 67,
         "open-x-embodiment": 201,
@@ -806,7 +857,10 @@
         "hoi4d": 15,
         "ego-exo4d": 21,
         "umi-on-legs": 8,
+        "maniwav": 8,
+        "fastumi-data": 11,
         "egodex": 35,
+        "fastumi-100k": 4,
         "roboset": 4,
         "language-table": 6,
         "hy-umi-10k": 1
@@ -832,7 +886,11 @@
         "umi-on-legs": 7,
         "language-table": 3,
         "roboset": 2,
+        "maniwav": 6,
+        "fastumi-data": 7,
         "rh20t": 7,
+        "jianzhi-10k": 2,
+        "fastumi-100k": 2,
         "hifi-umi": 1
       }
     },
@@ -850,11 +908,15 @@
         "umi": 27,
         "calvin": 37,
         "ego4d": 22,
+        "fastumi-data": 7,
         "egodex": 27,
         "epic-kitchens": 12,
         "ego-exo4d": 11,
         "hoi4d": 8,
+        "maniwav": 1,
+        "fastumi-100k": 2,
         "umi-on-legs": 2,
+        "jianzhi-10k": 2,
         "language-table": 6,
         "roboset": 1
       }
@@ -877,11 +939,14 @@
         "epic-kitchens": 19,
         "ego-exo4d": 23,
         "hoi4d": 10,
+        "fastumi-data": 13,
         "umi-on-legs": 8,
         "language-table": 5,
         "hy-umi-10k": 3,
         "hifi-umi": 6,
-        "roboset": 3
+        "maniwav": 5,
+        "roboset": 3,
+        "fastumi-100k": 1
       }
     },
     "2026-10": {
@@ -904,7 +969,11 @@
         "egodex": 56,
         "ego4d": 43,
         "ego-exo4d": 14,
+        "fastumi-data": 15,
+        "maniwav": 3,
+        "fastumi-100k": 5,
         "roboset": 4,
+        "jianzhi-10k": 2,
         "hifi-umi": 6,
         "hy-umi-10k": 1
       }
@@ -1010,6 +1079,26 @@
       "label": "HiFi-UMI-2K",
       "modality": "Handheld gripper demonstrations",
       "url": "https://huggingface.co/datasets/simple-world-lab/HiFi-UMI-2K"
+    },
+    "fastumi-100k": {
+      "label": "FastUMI-100K",
+      "modality": "Handheld gripper demonstrations",
+      "url": "https://huggingface.co/datasets/IPEC-COMMUNITY/FastUMI_100k_lerobot"
+    },
+    "fastumi-data": {
+      "label": "FastUMI-Data",
+      "modality": "Handheld gripper demonstrations",
+      "url": "https://huggingface.co/datasets/IPEC-COMMUNITY/FastUMI-Data"
+    },
+    "maniwav": {
+      "label": "ManiWAV demonstrations",
+      "modality": "Handheld gripper demonstrations",
+      "url": "https://mani-wav.github.io/"
+    },
+    "jianzhi-10k": {
+      "label": "Jianzhi 10K (RealOmni)",
+      "modality": "Handheld gripper demonstrations",
+      "url": "https://huggingface.co/datasets/genrobot2025/10Kh-RealOmin-OpenData"
     }
   }
 }
