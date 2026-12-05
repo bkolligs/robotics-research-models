@@ -179,6 +179,174 @@
       "actions": ["end-effector", "gripper"],
       "note": "The LeRobot release contains camera video, task text, and pose and gripper fields for both arms with frame validity masks.",
       "sources": {"LeRobot schema and release": "https://huggingface.co/datasets/simple-world-lab/HiFi-UMI-2K"}
+    },
+    "fastumi-100k": {
+      "collection": ["umi"],
+      "observations": ["rgb", "tool-pose", "language"],
+      "actions": ["end-effector", "gripper"],
+      "note": "The LeRobot release includes image streams, pose trajectories, gripper motion and task labels.",
+      "sources": {"LeRobot release": "https://huggingface.co/datasets/IPEC-COMMUNITY/FastUMI_100k_lerobot", "Collection paper": "https://arxiv.org/html/2510.08022"}
+    },
+    "fastumi-data": {
+      "collection": ["umi"],
+      "observations": ["rgb", "tool-pose"],
+      "actions": ["end-effector", "gripper"],
+      "note": "Handheld observations include camera images and independently tracked end-effector poses. The demonstrations pair those poses with gripper opening.",
+      "sources": {"Original demonstration release": "https://huggingface.co/datasets/IPEC-COMMUNITY/FastUMI-Data", "Collection paper": "https://arxiv.org/abs/2409.19499"}
+    },
+    "maniwav": {
+      "collection": ["umi"],
+      "observations": ["rgb", "audio", "tool-pose"],
+      "actions": ["end-effector", "gripper"],
+      "note": "A contact microphone records synchronized audio with wrist video. The UMI-derived interface records gripper pose and width for policy training.",
+      "sources": {"Dataset and project": "https://mani-wav.github.io/", "Data collection and policy interface": "https://arxiv.org/html/2406.19464v2"}
+    },
+    "jianzhi-10k": {
+      "collection": ["umi"],
+      "observations": ["rgb", "tool-pose"],
+      "actions": ["end-effector", "gripper"],
+      "note": "GenDAS gripper recordings include camera images, tracked end-effector poses and gripper opening. The release includes bimanual demonstrations.",
+      "sources": {"Published release and schema": "https://huggingface.co/datasets/genrobot2025/10Kh-RealOmin-OpenData/blob/main/README.md", "Release announcement": "https://agentren.cn/2026/0107/4208.shtml"}
+    },
+    "rlbench": {
+      "collection": ["simulation", "scripted"],
+      "observations": ["rgb", "depth", "point-cloud", "proprioception", "language"],
+      "actions": ["end-effector", "joint", "gripper"],
+      "note": "The benchmark supplies scripted demonstrations and configurable camera, robot-state, and action interfaces.",
+      "sources": {"Project or dataset documentation": "https://github.com/stepjam/RLBench", "Release reference": "https://arxiv.org/abs/1909.12271v1"}
+    },
+    "meta-world": {
+      "collection": ["simulation"],
+      "observations": ["proprioception"],
+      "actions": ["end-effector", "gripper"],
+      "note": "The original benchmark uses simulated Sawyer manipulation tasks with state observations and Cartesian gripper control.",
+      "sources": {"Project or dataset documentation": "https://github.com/Farama-Foundation/Metaworld", "Release reference": "https://arxiv.org/abs/1910.10897v1"}
+    },
+    "bc-z": {
+      "collection": ["teleop"],
+      "observations": ["rgb", "proprioception", "language"],
+      "actions": ["end-effector", "gripper"],
+      "note": "The released robot demonstrations include camera frames, arm or gripper state, task language, and manipulation actions.",
+      "sources": {"Project or dataset documentation": "https://www.tensorflow.org/datasets/catalog/bc_z", "Release reference": "https://arxiv.org/abs/2202.02005v1"}
+    },
+    "agibot-world": {
+      "collection": ["teleop"],
+      "observations": ["rgb", "proprioception", "language"],
+      "actions": ["end-effector", "joint", "gripper"],
+      "note": "The AgiBot World family documents robot trajectories, camera frames, robot state, and task annotations. Data fields vary by release.",
+      "sources": {"Project or dataset documentation": "https://github.com/OpenDriveLab/AgiBot-World", "Release reference": "https://huggingface.co/datasets/agibot-world/AgiBotWorld-Beta"}
+    },
+    "behavior-1k": {
+      "collection": ["simulation", "teleop"],
+      "observations": ["rgb", "proprioception"],
+      "actions": ["end-effector", "gripper", "base"],
+      "note": "The benchmark family includes OmniGibson household tasks and public challenge teleoperation demonstrations.",
+      "sources": {"Project or dataset documentation": "https://github.com/StanfordVL/BEHAVIOR-1K/blob/main/docs/challenge/dataset.md", "Release reference": "https://proceedings.mlr.press/v205/li23a.html"}
+    },
+    "roboturk": {
+      "collection": ["teleop", "simulation"],
+      "observations": ["rgb", "proprioception"],
+      "actions": ["end-effector", "gripper"],
+      "note": "The RoboTurk family includes simulation and physical demonstrations collected through remote human teleoperation.",
+      "sources": {"Project or dataset documentation": "https://roboturk.stanford.edu/dataset_real.html", "Release reference": "https://arxiv.org/abs/1811.02790v1"}
+    },
+    "simpler-env": {
+      "collection": ["simulation"],
+      "observations": ["rgb"],
+      "actions": ["end-effector", "gripper"],
+      "note": "An RGB-based simulated evaluation suite with robot action interfaces for the Google Robot and WidowX.",
+      "sources": {"Project or dataset documentation": "https://github.com/simpler-env/SimplerEnv", "Release reference": "https://arxiv.org/abs/2405.05941v1"}
+    },
+    "robomind": {
+      "collection": ["teleop"],
+      "observations": ["rgb", "proprioception", "language"],
+      "actions": ["end-effector", "joint", "gripper"],
+      "note": "The family provides multi-embodiment teleoperation demonstrations, including bimanual data in RoboMIND 2.0.",
+      "sources": {"Project or dataset documentation": "https://huggingface.co/datasets/x-humanoid-robomind/RoboMIND", "Release reference": "https://arxiv.org/abs/2412.13877v1"}
+    },
+    "furniturebench": {
+      "collection": ["teleop", "simulation"],
+      "observations": ["rgb", "proprioception"],
+      "actions": ["end-effector", "gripper"],
+      "note": "The benchmark releases human furniture assembly demonstrations and provides physical and simulated evaluation.",
+      "sources": {"Project or dataset documentation": "https://github.com/clvrai/furniture-bench", "Release reference": "https://arxiv.org/abs/2305.12821v1"}
+    },
+    "something-something": {
+      "collection": [],
+      "observations": ["rgb", "language"],
+      "actions": ["action-labels"],
+      "note": "Short human-object interaction clips are paired with templated action labels. The chart groups the original and V2 releases.",
+      "sources": {"Project or dataset documentation": "https://www.qualcomm.com/developer/software/something-something-v-2-dataset", "Release reference": "https://arxiv.org/abs/1706.04261v1"}
+    },
+    "robovqa": {
+      "collection": ["teleop", "mixture"],
+      "observations": ["rgb", "language"],
+      "actions": ["action-labels"],
+      "note": "Robot and human manipulation videos are paired with high-level task and question-answer annotations.",
+      "sources": {"Project or dataset documentation": "https://robovqa.github.io/", "Release reference": "https://arxiv.org/abs/2311.00899v1"}
+    },
+    "robocoin": {
+      "collection": ["teleop"],
+      "observations": ["rgb", "proprioception", "language"],
+      "actions": ["end-effector", "gripper"],
+      "note": "Bimanual real-world robot demonstrations pair camera observations with robot trajectories and task descriptions.",
+      "sources": {"Project or dataset documentation": "https://flagopen.github.io/RoboCOIN/", "Release reference": "https://arxiv.org/abs/2511.17441v1"}
+    },
+    "interndata-a1": {
+      "collection": ["teleop", "simulation", "mixture"],
+      "observations": ["rgb", "proprioception", "language"],
+      "actions": ["end-effector", "gripper"],
+      "note": "The public collection spans several embodiments and combines real-world and generated robot trajectories.",
+      "sources": {"Project or dataset documentation": "https://huggingface.co/datasets/InternRobotics/InternData-A1", "Release reference": "https://huggingface.co/datasets/InternRobotics/InternData-A1"}
+    },
+    "dobb-e": {
+      "collection": ["umi"],
+      "observations": ["rgb", "depth", "tool-pose"],
+      "actions": ["end-effector", "gripper"],
+      "note": "Homes of New York demonstrations use a handheld reacher and phone to capture RGB-D views and motion.",
+      "sources": {"Project or dataset documentation": "https://dobb-e.com/", "Release reference": "https://arxiv.org/abs/2311.16098v1"}
+    },
+    "taco-play": {
+      "collection": ["teleop"],
+      "observations": ["rgb", "depth", "proprioception", "language"],
+      "actions": ["end-effector", "gripper"],
+      "note": "The linked RLDS release documents external and gripper RGB-D views, robot state, language, and relative actions.",
+      "sources": {"Project or dataset documentation": "https://www.tensorflow.org/datasets/catalog/taco_play", "Release reference": "https://arxiv.org/abs/2209.08959v1"}
+    },
+    "berkeley-ur5": {
+      "collection": ["teleop"],
+      "observations": ["rgb", "depth", "proprioception", "language"],
+      "actions": ["end-effector", "gripper"],
+      "note": "The separately named Open X component documents UR5 actions, image and depth observations, robot state, and language.",
+      "sources": {"Project or dataset documentation": "https://www.tensorflow.org/datasets/catalog/berkeley_autolab_ur5", "Release reference": "https://arxiv.org/abs/2310.08864v1"}
+    },
+    "holoassist": {
+      "collection": ["ego"],
+      "observations": ["rgb", "depth", "audio", "imu", "language"],
+      "actions": ["hand-pose", "action-labels"],
+      "note": "Head-mounted recordings capture a task performer and remote instructor, with synchronized video, tracking, audio, and task annotations.",
+      "sources": {"Project or dataset documentation": "https://holoassist.github.io/", "Release reference": "https://arxiv.org/abs/2309.17024v1"}
+    },
+    "aloha": {
+      "collection": ["teleop"],
+      "observations": ["rgb", "proprioception"],
+      "actions": ["joint", "gripper", "base"],
+      "note": "The family covers publicly released ALOHA and Mobile ALOHA recordings. Mobile ALOHA supplies base commands in addition to bimanual arm and gripper trajectories.",
+      "sources": {"Project or dataset documentation": "https://github.com/tonyzhaozh/aloha", "Release reference": "https://arxiv.org/abs/2304.13705v1"}
+    },
+    "bridge-data-v1": {
+      "collection": ["teleop"],
+      "observations": ["rgb", "proprioception"],
+      "actions": ["end-effector", "gripper"],
+      "note": "The original Bridge Data release contains teleoperated WidowX manipulation trajectories across household setups.",
+      "sources": {"Project or dataset documentation": "https://sites.google.com/view/bridgedata", "Release reference": "https://arxiv.org/abs/2109.13396v1"}
+    },
+    "reassemble": {
+      "collection": ["teleop"],
+      "observations": ["rgb", "proprioception", "force-torque", "audio"],
+      "actions": ["end-effector", "gripper"],
+      "note": "Assembly and disassembly demonstrations include synchronized robot state, RGB, force and torque, and microphone recordings.",
+      "sources": {"Project or dataset documentation": "https://tuwien-asl.github.io/REASSEMBLE_page/", "Release reference": "https://arxiv.org/abs/2502.05086v1"}
     }
   }
 }

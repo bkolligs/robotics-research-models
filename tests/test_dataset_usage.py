@@ -52,6 +52,34 @@ class DatasetUsageTests(unittest.TestCase):
 
 
 class CorpusDatasetSurveyTests(unittest.TestCase):
+    def test_audit_aliases_distinguish_releases_and_capture_benchmarks(self):
+        from mentions.dataset_survey import candidate_contexts
+
+        sample = (
+            "We train on Bridge V2, BridgeData V1, and Robo Set, "
+            "and evaluate on RoboCasa365, RoboTwin2.0, RLBench and Meta-World."
+        )
+        self.assertEqual(
+            set(candidate_contexts(sample)),
+            {"bridge-data-v2", "bridge-data-v1", "roboset", "robocasa", "robotwin", "rlbench", "meta-world"},
+        )
+        self.assertEqual(
+            set(candidate_contexts("Pretraining uses EgoExo4D, EPICKitchens and REASSEMBLE [Sliwowski et al.].")),
+            {"ego-exo4d", "epic-kitchens", "reassemble"},
+        )
+        self.assertEqual(candidate_contexts("The machine will reassemble the parts."), {})
+
+    def test_source_reviews_apply_to_the_reviewed_paper_version_and_dataset(self):
+        from mentions.dataset_survey import review_uses
+
+        jev = {"post-training": {}, "evaluation": {}}
+        self.assertEqual(review_uses("ego4d", "2412.04835v1", jev), {})
+        self.assertEqual(review_uses("ego4d", "2412.04835v2", jev), jev)
+        self.assertEqual(review_uses("droid", "2412.04835v1", jev), jev)
+        self.assertEqual(set(review_uses("epic-kitchens", "2610.34356v2", jev)), {"transfer"})
+        self.assertEqual(review_uses("fastumi-data", "2610.07922v1", jev), {})
+        self.assertEqual(set(review_uses("fastumi-100k", "2610.07922v1", {})), {"transfer"})
+
     def test_original_umi_requires_release_specific_evidence(self):
         from mentions.dataset_survey import review_original_umi
 
@@ -63,6 +91,9 @@ class CorpusDatasetSurveyTests(unittest.TestCase):
         self.assertEqual(review_original_umi("unreviewed", confirmed), confirmed)
         self.assertIn("post-training", review_original_umi("2402.10329v3", {}))
         self.assertEqual(review_original_umi("2402.10329v2", {}), {})
+        self.assertEqual(set(review_original_umi("2407.10353v1", generic)), {"evaluation"})
+        self.assertEqual(review_original_umi("2407.10353v2", generic), {})
+        self.assertEqual(set(review_original_umi("2610.37381v3", {})), {"transfer"})
 
     def test_full_text_scan_and_evidence_gated_classification(self):
         from tempfile import TemporaryDirectory
@@ -77,6 +108,11 @@ class CorpusDatasetSurveyTests(unittest.TestCase):
         self.assertEqual(set(candidate_contexts(sample)), {"droid", "open-x-embodiment"})
         self.assertEqual(candidate_contexts("This names androidxyz or a nondataset."), {})
         self.assertEqual(candidate_contexts("EgoDex-R supplies unrelated demonstrations."), {})
+        self.assertEqual(
+            set(candidate_contexts("We compare Fast-UMI, ManiWAV, and 10Kh-RealOmin-OpenData.")),
+            {"fastumi-data", "maniwav", "jianzhi-10k"},
+        )
+        self.assertEqual(set(candidate_contexts("FastUMI-100K contains demonstrations.")), {"fastumi-100k"})
         records = [
             {"id": "1", "version": "1v1", "title": "Training with DROID", "month": "2025-01", "full_text_path": "1.txt"},
             {"id": "2", "version": "2v1", "title": "No named dataset", "month": "2025-02", "full_text_path": "2.txt"},

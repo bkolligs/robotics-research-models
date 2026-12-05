@@ -65,4 +65,7 @@ class DatasetLifecycleTests(unittest.TestCase):
             with self.subTest(dataset=dataset):
                 date.fromisoformat(release["released"])
                 self.assertTrue(release["source"].startswith("https://"))
-                self.assertTrue(release["intro_paper_ids"])
+                if "basis" not in release:
+                    self.assertTrue(release["intro_paper_ids"])
+                for paper_id in release["intro_paper_ids"]:
+                    self.assertRegex(paper_id, r"^\d{4}\.\d{5}$")

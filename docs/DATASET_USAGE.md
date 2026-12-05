@@ -11,19 +11,25 @@ The survey scans the cached full text of every successfully scanned `cs.RO`
 paper in the selected catalog. It uses the catalog’s source Volume for each
 paper and checks for exact paper-ID coverage before exporting. Library and
 benchmark names are matched against the [dataset registry](../src/mentions/dataset_survey.py).
-The registry covers publicly released robot demonstrations, simulated
-demonstrations, and human video, including research releases with restricted
-terms. Dataset links lead to the releases and their terms. New dataset names
-and aliases can be added to the registry.
+The registry covers publicly released robot demonstrations, simulation
+benchmarks and their demonstration releases, and human video, including
+research releases with restricted terms. Dataset links lead to the releases
+and their terms. The coverage audit added names such as `Bridge V2` and
+`RoboCasa365` within their existing rows, and added rows for releases and
+benchmarks such as AgiBot World, RoboMIND, BC-Z, RLBench, and Meta-World.
 
 An alias hit gives Jev a candidate. Mentions can include citations and
 benchmarks, and the complete set of named datasets depends on registry
 coverage. Jev receives the paper title and up to eight full-text windows
 around each dataset’s aliases, prioritizing excerpts about training and
-evaluation. Each role requires at least 70% probability and a selected
-supporting excerpt. For the original UMI release, we also check the evidence
-for release-specific wording. Two version-pinned source reviews cover the
-release paper and the Diffusion Meets DAgger replication.
+evaluation. Each automated role requires at least 70% probability and a
+selected supporting excerpt. Jev looks for the reporting authors' own data
+mixture, training procedure, or evaluation results. For the original UMI
+release, we also check the evidence for release-specific wording.
+[Version-pinned source reviews](../src/mentions/dataset_survey.py) can
+replace an automated decision after checking the original paper. The evidence
+view labels these records as source reviews, and the downloadable corpus
+retains the original Jev probabilities.
 
 - **Post-training and co-training.** The authors use the data to adapt an
   existing model, train a downstream robot policy, or co-train a policy for a
@@ -38,8 +44,10 @@ release paper and the Diffusion Meets DAgger replication.
   and evaluation lets the same paper count in both views.
 
 Citations, inherited checkpoint provenance, copied results, and proposed
-experiments are excluded from usage. A mixture and its components can
-each count when the evidence names them and establishes use.
+experiments are excluded from usage. A study can run a simulator's named
+tasks for evaluation. Training requires the released demonstrations or
+documented derivatives of the data. A mixture and its components can each
+count when the evidence names them and establishes use.
 
 The counting unit is a versionless arXiv paper × dataset. The monthly
 denominator is all successfully scanned papers that month, including papers
@@ -62,8 +70,10 @@ formats and named subsets with release sources. For example, DROID's depth
 comes from the raw ZED release and RH20T's tactile observations are limited
 to configuration 7. A dataset can combine simulation and teleoperation,
 as LIBERO does. UMI refers to handheld gripper capture. The Jev survey
-requires evidence for a named public UMI release or an explicit derivative
-of its recordings.
+tracks named public releases, including FastUMI-Data, FastUMI-100K,
+ManiWAV, and Jianzhi 10K. The training and evaluation views require evidence
+for a release, an explicit derivative of its recordings, or its benchmark
+in evaluation.
 
 These charts describe the data available from datasets and benchmark
 releases used in the papers. They do not establish which channels each
@@ -81,11 +91,12 @@ classifications as the other dataset charts and rebuilds from the committed
 survey and corpus during the Pages build.
 
 [Dataset release references](dataset_releases.json) use the original paper’s
-first arXiv submission unless a public release announcement is specified. These
-references can precede the date data were downloadable. RoboCasa, RoboTwin,
-ManiSkill, and EPIC-KITCHENS are tracked as families and use the original
-generation as the reference for the family. The public subset of Hy-UMI-10K
-uses the dated release announcement.
+first arXiv submission or another documented public reference, such as a
+dataset release announcement or conference presentation. These references
+can precede the date data were downloadable. Dataset families, including
+RoboCasa, RoboTwin, ManiSkill, EPIC-KITCHENS, AgiBot World, RoboMIND, and
+ALOHA, use the original generation as their reference. The public subset of
+Hy-UMI-10K uses the dated release announcement.
 
 A qualifying paper’s first-submission date must fall on or after the reference
 date. The registered papers introducing a dataset or tracked generation are

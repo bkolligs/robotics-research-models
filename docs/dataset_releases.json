@@ -58,5 +58,122 @@
   },
   "hifi-umi": {
     "released": "2026-07-28", "source": "https://arxiv.org/abs/2607.25895v1", "intro_paper_ids": ["2607.25895"]
+  },
+  "fastumi-100k": {
+    "released": "2025-10-09", "source": "https://arxiv.org/abs/2510.08022v1", "intro_paper_ids": ["2510.08022"]
+  },
+  "fastumi-data": {
+    "released": "2024-09-29", "source": "https://arxiv.org/abs/2409.19499v1", "intro_paper_ids": ["2409.19499"]
+  },
+  "maniwav": {
+    "released": "2024-06-27", "source": "https://arxiv.org/abs/2406.19464v1", "intro_paper_ids": ["2406.19464"]
+  },
+  "jianzhi-10k": {
+    "released": "2026-01-07", "source": "https://agentren.cn/2026/0107/4208.shtml",
+    "basis": "Publication of the GenRobot release announcement", "intro_paper_ids": []
+  },
+  "rlbench": {
+    "released": "2019-09-26",
+    "source": "https://arxiv.org/abs/1909.12271v1",
+    "intro_paper_ids": ["1909.12271"]
+  },
+  "meta-world": {
+    "released": "2019-10-24",
+    "source": "https://arxiv.org/abs/1910.10897v1",
+    "intro_paper_ids": ["1910.10897"]
+  },
+  "bc-z": {
+    "released": "2022-02-04",
+    "source": "https://arxiv.org/abs/2202.02005v1",
+    "intro_paper_ids": ["2202.02005"]
+  },
+  "agibot-world": {
+    "released": "2024-12-30",
+    "source": "https://huggingface.co/datasets/agibot-world/AgiBotWorld-Beta",
+    "basis": "AgiBot World Alpha release announcement",
+    "intro_paper_ids": ["2503.06669"]
+  },
+  "behavior-1k": {
+    "released": "2022-12-14",
+    "source": "https://proceedings.mlr.press/v205/li23a.html",
+    "basis": "CoRL 2022 conference opening date",
+    "intro_paper_ids": ["2403.09227"]
+  },
+  "roboturk": {
+    "released": "2018-11-07",
+    "source": "https://arxiv.org/abs/1811.02790v1",
+    "intro_paper_ids": ["1811.02790", "1911.04052"]
+  },
+  "simpler-env": {
+    "released": "2024-05-09",
+    "source": "https://arxiv.org/abs/2405.05941v1",
+    "intro_paper_ids": ["2405.05941"]
+  },
+  "robomind": {
+    "released": "2024-12-18",
+    "source": "https://arxiv.org/abs/2412.13877v1",
+    "intro_paper_ids": ["2412.13877", "2512.24653"]
+  },
+  "furniturebench": {
+    "released": "2023-05-22",
+    "source": "https://arxiv.org/abs/2305.12821v1",
+    "intro_paper_ids": ["2305.12821"]
+  },
+  "something-something": {
+    "released": "2017-06-13",
+    "source": "https://arxiv.org/abs/1706.04261v1",
+    "intro_paper_ids": ["1706.04261"]
+  },
+  "robovqa": {
+    "released": "2023-11-01",
+    "source": "https://arxiv.org/abs/2311.00899v1",
+    "intro_paper_ids": ["2311.00899"]
+  },
+  "robocoin": {
+    "released": "2025-11-21",
+    "source": "https://arxiv.org/abs/2511.17441v1",
+    "intro_paper_ids": ["2511.17441"]
+  },
+  "interndata-a1": {
+    "released": "2025-07-26",
+    "source": "https://huggingface.co/datasets/InternRobotics/InternData-A1",
+    "basis": "Dataset card release date",
+    "intro_paper_ids": []
+  },
+  "dobb-e": {
+    "released": "2023-11-27",
+    "source": "https://arxiv.org/abs/2311.16098v1",
+    "intro_paper_ids": ["2311.16098"]
+  },
+  "taco-play": {
+    "released": "2022-09-19",
+    "source": "https://arxiv.org/abs/2209.08959v1",
+    "intro_paper_ids": ["2209.08959", "2210.01911"]
+  },
+  "berkeley-ur5": {
+    "released": "2023-10-13",
+    "source": "https://arxiv.org/abs/2310.08864v1",
+    "basis": "Open X-Embodiment catalog announcement",
+    "intro_paper_ids": []
+  },
+  "holoassist": {
+    "released": "2023-09-29",
+    "source": "https://arxiv.org/abs/2309.17024v1",
+    "intro_paper_ids": ["2309.17024"]
+  },
+  "aloha": {
+    "released": "2023-04-23",
+    "source": "https://arxiv.org/abs/2304.13705v1",
+    "intro_paper_ids": ["2304.13705", "2401.02117"]
+  },
+  "bridge-data-v1": {
+    "released": "2021-09-27",
+    "source": "https://arxiv.org/abs/2109.13396v1",
+    "intro_paper_ids": ["2109.13396"]
+  },
+  "reassemble": {
+    "released": "2025-02-07",
+    "source": "https://arxiv.org/abs/2502.05086v1",
+    "intro_paper_ids": ["2502.05086"]
   }
 }
