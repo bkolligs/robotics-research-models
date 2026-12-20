@@ -1,20 +1,20 @@
 {
-  "database_sha256": "14b1bb188f9e791f1c452640571c1c6ce23667d7c3fce9a992825fffdb2af5de",
-  "generated_at": "2026-11-19T06:12:14.931396+00:00",
+  "database_sha256": "4ff5345228d97c4a7af25c6457e5418e7064400a83c39d1082d8903753c23eec",
+  "generated_at": "2026-12-20T17:43:18.460512+00:00",
   "methodology_sha256": "8fb66e1e285c499c889438cde3902eeb71a7f9ef798496d9ac96a4690c95ed6e",
   "database_integrity": "ok",
   "sql_aggregation_checks": "passed",
-  "discovered": 39754,
-  "scanned": 39512,
-  "model_papers": 9352,
-  "unavailable": 242,
+  "discovered": 41890,
+  "scanned": 41609,
+  "model_papers": 10305,
+  "unavailable": 281,
   "statuses": {
-    "complete": 39512,
-    "missing_from_snapshot": 242
+    "complete": 41609,
+    "missing_from_snapshot": 281
   },
   "first_scanned": "2023-01-01T03:31:15Z",
-  "last_scanned": "2026-10-30T17:59:25Z",
-  "last_discovered": "2026-10-31T21:34:22Z",
+  "last_scanned": "2026-11-30T18:59:48Z",
+  "last_discovered": "2026-11-30T23:35:12Z",
   "limitations": [
     "Mentions include bibliography and do not establish use as a backbone.",
     "No release-date gate is applied.",

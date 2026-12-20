@@ -1,21 +1,21 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-19T06:26:00.195547+00:00",
-  "source_database_sha256": "14b1bb188f9e791f1c452640571c1c6ce23667d7c3fce9a992825fffdb2af5de",
+  "generated_at": "2026-12-20T17:50:45.883169+00:00",
+  "source_database_sha256": "4ff5345228d97c4a7af25c6457e5418e7064400a83c39d1082d8903753c23eec",
   "question_set_sha256": "d7d46ac8faa8e21b45a7ce53cbf803adb147ad7bfd5c010cb6fd4dd8ff4f6399",
   "population": "model-papers",
   "evidence": "paper title and abstract",
   "threshold": 0.5,
-  "papers_classified": 9352,
-  "trend_positive": 8298,
-  "share_trend_positive": 0.8872968349016254,
+  "papers_classified": 10305,
+  "trend_positive": 9178,
+  "share_trend_positive": 0.8906356137797186,
   "trend_gate": "at least one named trend or other-architecture Noul at or above threshold",
   "models_returned": {
-    "jev-1.14.0": 9352
+    "jev-1.14.0": 10305
   },
   "usage": {
-    "input_tokens": 27630501,
-    "output_tokens": 6408831
+    "input_tokens": 30472555,
+    "output_tokens": 7061959
   },
   "trend_definitions": {
     "vision_language_action": {
@@ -98,120 +98,120 @@
   "primary_trends": [
     {
       "trend": "generative_action_policy",
-      "papers": 1047,
-      "share_of_trend_positive": 0.12617498192335502
+      "papers": 1117,
+      "share_of_trend_positive": 0.12170407496186533
     },
     {
       "trend": "dataset_benchmark_evaluation",
-      "papers": 705,
-      "share_of_trend_positive": 0.08496023138105567
+      "papers": 837,
+      "share_of_trend_positive": 0.09119633907169318
     },
     {
       "trend": "vision_language_action",
-      "papers": 664,
-      "share_of_trend_positive": 0.08001928175463967
+      "papers": 708,
+      "share_of_trend_positive": 0.07714098932229244
     },
     {
       "trend": "not_architecture",
-      "papers": 613,
-      "share_of_trend_positive": 0.07387322246324415
+      "papers": 693,
+      "share_of_trend_positive": 0.07550664632817607
     },
     {
       "trend": "application_control_hardware",
-      "papers": 560,
-      "share_of_trend_positive": 0.06748614123885273
-    },
-    {
-      "trend": "hierarchical_planning_control",
-      "papers": 498,
-      "share_of_trend_positive": 0.060014461315979754
+      "papers": 586,
+      "share_of_trend_positive": 0.063848332970146
     },
     {
       "trend": "world_action_model",
-      "papers": 456,
-      "share_of_trend_positive": 0.0549530007230658
+      "papers": 557,
+      "share_of_trend_positive": 0.06068860318152103
+    },
+    {
+      "trend": "hierarchical_planning_control",
+      "papers": 529,
+      "share_of_trend_positive": 0.05763782959250381
     },
     {
       "trend": "runtime_adaptation_recovery",
-      "papers": 394,
-      "share_of_trend_positive": 0.047481320800192815
-    },
-    {
-      "trend": "critics_verifiers",
-      "papers": 347,
-      "share_of_trend_positive": 0.04181730537478911
-    },
-    {
-      "trend": "spatial_3d_reasoning",
-      "papers": 339,
-      "share_of_trend_positive": 0.040853217642805494
+      "papers": 448,
+      "share_of_trend_positive": 0.04881237742427544
     },
     {
       "trend": "agentic_robotics",
-      "papers": 338,
-      "share_of_trend_positive": 0.040732706676307545
+      "papers": 391,
+      "share_of_trend_positive": 0.04260187404663325
     },
     {
-      "trend": "other_architecture",
-      "papers": 311,
-      "share_of_trend_positive": 0.03747891058086286
+      "trend": "critics_verifiers",
+      "papers": 384,
+      "share_of_trend_positive": 0.04183918064937895
+    },
+    {
+      "trend": "spatial_3d_reasoning",
+      "papers": 367,
+      "share_of_trend_positive": 0.03998692525604707
     },
     {
       "trend": "world_model",
-      "papers": 307,
-      "share_of_trend_positive": 0.036996866714871054
+      "papers": 333,
+      "share_of_trend_positive": 0.03628241446938331
+    },
+    {
+      "trend": "other_architecture",
+      "papers": 325,
+      "share_of_trend_positive": 0.03541076487252125
     },
     {
       "trend": "data_efficient_adaptation",
-      "papers": 271,
-      "share_of_trend_positive": 0.03265847192094481
+      "papers": 289,
+      "share_of_trend_positive": 0.03148834168664197
     },
     {
       "trend": "efficient_deployment",
-      "papers": 245,
-      "share_of_trend_positive": 0.029525186791998073
+      "papers": 287,
+      "share_of_trend_positive": 0.03127042928742645
     },
     {
       "trend": "memory_retrieval",
-      "papers": 224,
-      "share_of_trend_positive": 0.026994456495541094
+      "papers": 249,
+      "share_of_trend_positive": 0.027130093702331663
     },
     {
       "trend": "action_representation_tokenization",
-      "papers": 205,
-      "share_of_trend_positive": 0.02470474813208002
+      "papers": 229,
+      "share_of_trend_positive": 0.024950969710176508
     },
     {
       "trend": "cross_embodiment_generalist",
-      "papers": 196,
-      "share_of_trend_positive": 0.023620149433598456
+      "papers": 213,
+      "share_of_trend_positive": 0.023207670516452387
     },
     {
       "trend": "multisensory_tactile",
-      "papers": 182,
-      "share_of_trend_positive": 0.02193299590262714
+      "papers": 198,
+      "share_of_trend_positive": 0.02157332752233602
     },
     {
       "trend": "data_scaling_pretraining",
-      "papers": 151,
-      "share_of_trend_positive": 0.01819715594119065
+      "papers": 161,
+      "share_of_trend_positive": 0.017541948136848985
     },
     {
       "trend": "action_expert_modularity",
-      "papers": 130,
-      "share_of_trend_positive": 0.01566642564473367
+      "papers": 150,
+      "share_of_trend_positive": 0.016343429941163654
     },
     {
       "trend": "safety_alignment",
-      "papers": 115,
-      "share_of_trend_positive": 0.013858761147264401
+      "papers": 127,
+      "share_of_trend_positive": 0.013837437350185226
     }
   ],
   "multi_label_trends": [
     {
       "trend": "vision_language_action",
       "label": "Vision-language-action",
-      "papers": 2822,
+      "papers": 3227,
       "examples": [
         {
           "id": "2312.14457",
@@ -239,13 +239,13 @@
           "probability": 0.99
         }
       ],
-      "share_of_population": 0.3017536355859709,
-      "share_of_trend_positive": 0.3400819474572186
+      "share_of_population": 0.3131489568170791,
+      "share_of_trend_positive": 0.35160165613423405
     },
     {
       "trend": "other_architecture",
       "label": "Other architecture",
-      "papers": 2808,
+      "papers": 3066,
       "examples": [
         {
           "id": "2603.14047",
@@ -273,13 +273,13 @@
           "probability": 0.71
         }
       ],
-      "share_of_population": 0.30025662959794697,
-      "share_of_trend_positive": 0.3383947939262473
+      "share_of_population": 0.2975254730713246,
+      "share_of_trend_positive": 0.33405970799738505
     },
     {
       "trend": "generative_action_policy",
       "label": "Generative action policies",
-      "papers": 2631,
+      "papers": 2908,
       "examples": [
         {
           "id": "2303.04137",
@@ -307,13 +307,13 @@
           "probability": 0.99
         }
       ],
-      "share_of_population": 0.28133019674935844,
-      "share_of_trend_positive": 0.3170643528561099
+      "share_of_population": 0.2821931101407084,
+      "share_of_trend_positive": 0.31684462845935935
     },
     {
       "trend": "spatial_3d_reasoning",
       "label": "Spatial and 3D reasoning",
-      "papers": 1899,
+      "papers": 2075,
       "examples": [
         {
           "id": "2306.17817",
@@ -341,13 +341,13 @@
           "probability": 0.99
         }
       ],
-      "share_of_population": 0.20305816937553464,
-      "share_of_trend_positive": 0.22885032537960953
+      "share_of_population": 0.20135856380397865,
+      "share_of_trend_positive": 0.2260841141860972
     },
     {
       "trend": "runtime_adaptation_recovery",
       "label": "Runtime adaptation and recovery",
-      "papers": 1693,
+      "papers": 1922,
       "examples": [
         {
           "id": "2507.16713",
@@ -375,47 +375,13 @@
           "probability": 0.99
         }
       ],
-      "share_of_population": 0.18103079555175364,
-      "share_of_trend_positive": 0.20402506628103156
-    },
-    {
-      "trend": "hierarchical_planning_control",
-      "label": "Hierarchical planning and control",
-      "papers": 1583,
-      "examples": [
-        {
-          "id": "2409.16451",
-          "title": "ARCH: Hierarchical Hybrid Learning for Long-Horizon Contact-Rich Robotic Assembly",
-          "probability": 0.99
-        },
-        {
-          "id": "2505.10251",
-          "title": "SRT-H: A Hierarchical Framework for Autonomous Surgery via Language Conditioned Imitation Learning",
-          "probability": 0.99
-        },
-        {
-          "id": "2506.22827",
-          "title": "Hierarchical Vision-Language Planning for Multi-Step Humanoid Manipulation",
-          "probability": 0.99
-        },
-        {
-          "id": "2511.01472",
-          "title": "AERMANI-VLM: Structured Prompting and Reasoning for Aerial Manipulation with Vision Language Models",
-          "probability": 0.99
-        },
-        {
-          "id": "2512.17321",
-          "title": "Neuro-Symbolic Control with Large Language Models for Language-Guided Spatial Tasks",
-          "probability": 0.99
-        }
-      ],
-      "share_of_population": 0.16926860564585117,
-      "share_of_trend_positive": 0.19076885996625692
+      "share_of_population": 0.18651140223192625,
+      "share_of_trend_positive": 0.20941381564611025
     },
     {
       "trend": "agentic_robotics",
       "label": "Agentic robotics",
-      "papers": 1526,
+      "papers": 1738,
       "examples": [
         {
           "id": "2502.05907",
@@ -443,13 +409,47 @@
           "probability": 0.99
         }
       ],
-      "share_of_population": 0.1631736526946108,
-      "share_of_trend_positive": 0.18389973487587372
+      "share_of_population": 0.16865599223677827,
+      "share_of_trend_positive": 0.18936587491828286
+    },
+    {
+      "trend": "hierarchical_planning_control",
+      "label": "Hierarchical planning and control",
+      "papers": 1727,
+      "examples": [
+        {
+          "id": "2409.16451",
+          "title": "ARCH: Hierarchical Hybrid Learning for Long-Horizon Contact-Rich Robotic Assembly",
+          "probability": 0.99
+        },
+        {
+          "id": "2505.10251",
+          "title": "SRT-H: A Hierarchical Framework for Autonomous Surgery via Language Conditioned Imitation Learning",
+          "probability": 0.99
+        },
+        {
+          "id": "2506.22827",
+          "title": "Hierarchical Vision-Language Planning for Multi-Step Humanoid Manipulation",
+          "probability": 0.99
+        },
+        {
+          "id": "2511.01472",
+          "title": "AERMANI-VLM: Structured Prompting and Reasoning for Aerial Manipulation with Vision Language Models",
+          "probability": 0.99
+        },
+        {
+          "id": "2512.17321",
+          "title": "Neuro-Symbolic Control with Large Language Models for Language-Guided Spatial Tasks",
+          "probability": 0.99
+        }
+      ],
+      "share_of_population": 0.1675885492479379,
+      "share_of_trend_positive": 0.18816735672259752
     },
     {
       "trend": "world_model",
       "label": "World models",
-      "papers": 1347,
+      "papers": 1553,
       "examples": [
         {
           "id": "2502.07600",
@@ -477,13 +477,13 @@
           "probability": 0.99
         }
       ],
-      "share_of_population": 0.1440333618477331,
-      "share_of_trend_positive": 0.16232827187274043
+      "share_of_population": 0.1507035419699175,
+      "share_of_trend_positive": 0.1692089779908477
     },
     {
       "trend": "world_action_model",
       "label": "World-action models",
-      "papers": 1161,
+      "papers": 1377,
       "examples": [
         {
           "id": "2601.03782",
@@ -511,13 +511,13 @@
           "probability": 0.99
         }
       ],
-      "share_of_population": 0.12414456800684345,
-      "share_of_trend_positive": 0.1399132321041215
+      "share_of_population": 0.13362445414847163,
+      "share_of_trend_positive": 0.15003268685988233
     },
     {
       "trend": "data_efficient_adaptation",
       "label": "Data-efficient adaptation",
-      "papers": 1156,
+      "papers": 1275,
       "examples": [
         {
           "id": "2405.13178",
@@ -545,13 +545,13 @@
           "probability": 0.99
         }
       ],
-      "share_of_population": 0.12360992301112061,
-      "share_of_trend_positive": 0.1393106772716317
+      "share_of_population": 0.12372634643377002,
+      "share_of_trend_positive": 0.13891915449989103
     },
     {
       "trend": "data_scaling_pretraining",
       "label": "Data scaling and pretraining",
-      "papers": 1114,
+      "papers": 1238,
       "examples": [
         {
           "id": "2410.06158",
@@ -579,13 +579,13 @@
           "probability": 0.98
         }
       ],
-      "share_of_population": 0.11911890504704876,
-      "share_of_trend_positive": 0.13424921667871775
+      "share_of_population": 0.12013585638039787,
+      "share_of_trend_positive": 0.134887775114404
     },
     {
       "trend": "critics_verifiers",
       "label": "Critics and verifiers",
-      "papers": 1101,
+      "papers": 1237,
       "examples": [
         {
           "id": "2405.19988",
@@ -613,17 +613,22 @@
           "probability": 0.99
         }
       ],
-      "share_of_population": 0.11772882805816938,
-      "share_of_trend_positive": 0.1326825741142444
+      "share_of_population": 0.12003881610868511,
+      "share_of_trend_positive": 0.13477881891479626
     },
     {
       "trend": "action_representation_tokenization",
       "label": "Action representations and tokenization",
-      "papers": 1002,
+      "papers": 1093,
       "examples": [
         {
           "id": "2501.09747",
           "title": "FAST: Efficient Action Tokenization for Vision-Language-Action Models",
+          "probability": 0.99
+        },
+        {
+          "id": "2611.15490",
+          "title": "ActionCodec2: A Streaming Action Tokenizer",
           "probability": 0.99
         },
         {
@@ -640,54 +645,15 @@
           "id": "2602.04215",
           "title": "OAT: Ordered Action Tokenization",
           "probability": 0.98
-        },
-        {
-          "id": "2602.08602",
-          "title": "Mimic Intent, Not Just Trajectories",
-          "probability": 0.98
         }
       ],
-      "share_of_population": 0.10714285714285714,
-      "share_of_trend_positive": 0.12075198843094721
-    },
-    {
-      "trend": "action_expert_modularity",
-      "label": "Action experts and modularity",
-      "papers": 942,
-      "examples": [
-        {
-          "id": "2604.14125",
-          "title": "HiVLA: A Visual-Grounded-Centric Hierarchical Embodied Manipulation System",
-          "probability": 0.99
-        },
-        {
-          "id": "2606.30552",
-          "title": "Training Vision-Language-Action Models with Dense Embodied Chain-of-Thought Supervision",
-          "probability": 0.99
-        },
-        {
-          "id": "2607.15621",
-          "title": "Think at 5 Hz, Act at 20 Hz: Asynchronous Fast-Slow Vision-Language-Action Inference for Closed-Loop Driving",
-          "probability": 0.99
-        },
-        {
-          "id": "2609.17021",
-          "title": "sensVLA: Spatially-Grounded Vision-Language-Action Model for Autonomous Wheel Loader",
-          "probability": 0.99
-        },
-        {
-          "id": "2411.19650",
-          "title": "CogACT: A Foundational Vision-Language-Action Model for Synergizing Cognition and Action in Robotic Manipulation",
-          "probability": 0.98
-        }
-      ],
-      "share_of_population": 0.10072711719418306,
-      "share_of_trend_positive": 0.11352133044107014
+      "share_of_population": 0.10606501698204755,
+      "share_of_trend_positive": 0.11908912617127915
     },
     {
       "trend": "efficient_deployment",
       "label": "Efficient deployment",
-      "papers": 942,
+      "papers": 1089,
       "examples": [
         {
           "id": "2410.21257",
@@ -715,13 +681,47 @@
           "probability": 0.99
         }
       ],
-      "share_of_population": 0.10072711719418306,
-      "share_of_trend_positive": 0.11352133044107014
+      "share_of_population": 0.1056768558951965,
+      "share_of_trend_positive": 0.11865330137284812
+    },
+    {
+      "trend": "action_expert_modularity",
+      "label": "Action experts and modularity",
+      "papers": 1071,
+      "examples": [
+        {
+          "id": "2604.14125",
+          "title": "HiVLA: A Visual-Grounded-Centric Hierarchical Embodied Manipulation System",
+          "probability": 0.99
+        },
+        {
+          "id": "2606.30552",
+          "title": "Training Vision-Language-Action Models with Dense Embodied Chain-of-Thought Supervision",
+          "probability": 0.99
+        },
+        {
+          "id": "2607.15621",
+          "title": "Think at 5 Hz, Act at 20 Hz: Asynchronous Fast-Slow Vision-Language-Action Inference for Closed-Loop Driving",
+          "probability": 0.99
+        },
+        {
+          "id": "2609.17021",
+          "title": "sensVLA: Spatially-Grounded Vision-Language-Action Model for Autonomous Wheel Loader",
+          "probability": 0.99
+        },
+        {
+          "id": "2611.11854",
+          "title": "Decoupled Asynchronous System for Humanoids (DASH): Latency-Agnostic Scaling of Vision-Language-Action Models for Humanoid Manipulation",
+          "probability": 0.99
+        }
+      ],
+      "share_of_population": 0.10393013100436681,
+      "share_of_trend_positive": 0.11669208977990847
     },
     {
       "trend": "memory_retrieval",
       "label": "Memory and retrieval",
-      "papers": 910,
+      "papers": 1061,
       "examples": [
         {
           "id": "2310.15127",
@@ -749,13 +749,13 @@
           "probability": 0.99
         }
       ],
-      "share_of_population": 0.09730538922155689,
-      "share_of_trend_positive": 0.1096649795131357
+      "share_of_population": 0.1029597282872392,
+      "share_of_trend_positive": 0.1156025277838309
     },
     {
       "trend": "multisensory_tactile",
       "label": "Multisensory and tactile",
-      "papers": 654,
+      "papers": 727,
       "examples": [
         {
           "id": "2512.10946",
@@ -783,13 +783,13 @@
           "probability": 0.98
         }
       ],
-      "share_of_population": 0.06993156544054747,
-      "share_of_trend_positive": 0.07881417208966016
+      "share_of_population": 0.0705482775351771,
+      "share_of_trend_positive": 0.07921115711483984
     },
     {
       "trend": "cross_embodiment_generalist",
       "label": "Cross-embodiment generalists",
-      "papers": 555,
+      "papers": 632,
       "examples": [
         {
           "id": "2307.03719",
@@ -817,13 +817,13 @@
           "probability": 0.99
         }
       ],
-      "share_of_population": 0.059345594525235246,
-      "share_of_trend_positive": 0.06688358640636298
+      "share_of_population": 0.061329451722464824,
+      "share_of_trend_positive": 0.06886031815210285
     },
     {
       "trend": "safety_alignment",
       "label": "Safety and alignment",
-      "papers": 554,
+      "papers": 602,
       "examples": [
         {
           "id": "2309.09919",
@@ -851,8 +851,8 @@
           "probability": 0.99
         }
       ],
-      "share_of_population": 0.059238665526090674,
-      "share_of_trend_positive": 0.06676307543986502
+      "share_of_population": 0.058418243571081996,
+      "share_of_trend_positive": 0.06559163216387012
     }
   ],
   "monthly": [
@@ -8721,6 +8721,177 @@
       "trend_positive": 870,
       "share_of_population": 0.20908130939809927,
       "share_of_trend_positive": 0.22758620689655173
+    },
+    {
+      "month": "2026-11",
+      "trend": "action_expert_modularity",
+      "papers": 129,
+      "population": 953,
+      "trend_positive": 880,
+      "share_of_population": 0.1353620146904512,
+      "share_of_trend_positive": 0.14659090909090908
+    },
+    {
+      "month": "2026-11",
+      "trend": "action_representation_tokenization",
+      "papers": 91,
+      "population": 953,
+      "trend_positive": 880,
+      "share_of_population": 0.09548793284365163,
+      "share_of_trend_positive": 0.10340909090909091
+    },
+    {
+      "month": "2026-11",
+      "trend": "agentic_robotics",
+      "papers": 212,
+      "population": 953,
+      "trend_positive": 880,
+      "share_of_population": 0.22245540398740818,
+      "share_of_trend_positive": 0.2409090909090909
+    },
+    {
+      "month": "2026-11",
+      "trend": "critics_verifiers",
+      "papers": 136,
+      "population": 953,
+      "trend_positive": 880,
+      "share_of_population": 0.14270724029380902,
+      "share_of_trend_positive": 0.15454545454545454
+    },
+    {
+      "month": "2026-11",
+      "trend": "cross_embodiment_generalist",
+      "papers": 77,
+      "population": 953,
+      "trend_positive": 880,
+      "share_of_population": 0.080797481636936,
+      "share_of_trend_positive": 0.0875
+    },
+    {
+      "month": "2026-11",
+      "trend": "data_efficient_adaptation",
+      "papers": 119,
+      "population": 953,
+      "trend_positive": 880,
+      "share_of_population": 0.1248688352570829,
+      "share_of_trend_positive": 0.13522727272727272
+    },
+    {
+      "month": "2026-11",
+      "trend": "data_scaling_pretraining",
+      "papers": 124,
+      "population": 953,
+      "trend_positive": 880,
+      "share_of_population": 0.13011542497376705,
+      "share_of_trend_positive": 0.1409090909090909
+    },
+    {
+      "month": "2026-11",
+      "trend": "efficient_deployment",
+      "papers": 147,
+      "population": 953,
+      "trend_positive": 880,
+      "share_of_population": 0.15424973767051417,
+      "share_of_trend_positive": 0.16704545454545455
+    },
+    {
+      "month": "2026-11",
+      "trend": "generative_action_policy",
+      "papers": 277,
+      "population": 953,
+      "trend_positive": 880,
+      "share_of_population": 0.2906610703043022,
+      "share_of_trend_positive": 0.31477272727272726
+    },
+    {
+      "month": "2026-11",
+      "trend": "hierarchical_planning_control",
+      "papers": 144,
+      "population": 953,
+      "trend_positive": 880,
+      "share_of_population": 0.15110178384050368,
+      "share_of_trend_positive": 0.16363636363636364
+    },
+    {
+      "month": "2026-11",
+      "trend": "memory_retrieval",
+      "papers": 151,
+      "population": 953,
+      "trend_positive": 880,
+      "share_of_population": 0.1584470094438615,
+      "share_of_trend_positive": 0.1715909090909091
+    },
+    {
+      "month": "2026-11",
+      "trend": "multisensory_tactile",
+      "papers": 73,
+      "population": 953,
+      "trend_positive": 880,
+      "share_of_population": 0.07660020986358866,
+      "share_of_trend_positive": 0.08295454545454546
+    },
+    {
+      "month": "2026-11",
+      "trend": "other_architecture",
+      "papers": 258,
+      "population": 953,
+      "trend_positive": 880,
+      "share_of_population": 0.2707240293809024,
+      "share_of_trend_positive": 0.29318181818181815
+    },
+    {
+      "month": "2026-11",
+      "trend": "runtime_adaptation_recovery",
+      "papers": 229,
+      "population": 953,
+      "trend_positive": 880,
+      "share_of_population": 0.2402938090241343,
+      "share_of_trend_positive": 0.26022727272727275
+    },
+    {
+      "month": "2026-11",
+      "trend": "safety_alignment",
+      "papers": 48,
+      "population": 953,
+      "trend_positive": 880,
+      "share_of_population": 0.05036726128016789,
+      "share_of_trend_positive": 0.05454545454545454
+    },
+    {
+      "month": "2026-11",
+      "trend": "spatial_3d_reasoning",
+      "papers": 176,
+      "population": 953,
+      "trend_positive": 880,
+      "share_of_population": 0.18467995802728226,
+      "share_of_trend_positive": 0.2
+    },
+    {
+      "month": "2026-11",
+      "trend": "vision_language_action",
+      "papers": 405,
+      "population": 953,
+      "trend_positive": 880,
+      "share_of_population": 0.4249737670514166,
+      "share_of_trend_positive": 0.4602272727272727
+    },
+    {
+      "month": "2026-11",
+      "trend": "world_action_model",
+      "papers": 216,
+      "population": 953,
+      "trend_positive": 880,
+      "share_of_population": 0.2266526757607555,
+      "share_of_trend_positive": 0.24545454545454545
+    },
+    {
+      "month": "2026-11",
+      "trend": "world_model",
+      "papers": 206,
+      "population": 953,
+      "trend_positive": 880,
+      "share_of_population": 0.2161594963273872,
+      "share_of_trend_positive": 0.2340909090909091
     }
   ],
   "limitations": [
@@ -8730,7 +8901,7 @@
     "The default population is scanned papers naming at least one tracked robotics model, so it is not all cs.RO papers.",
     "Other-architecture results require human review because Jev makes typed decisions and does not generate new taxonomy labels."
   ],
-  "through": "2026-10",
+  "through": "2026-11",
   "snapshot_sources": [
     {
       "through": "2026-09",
@@ -8741,6 +8912,11 @@
       "through": "2026-10",
       "generated_at": "2026-11-19T06:25:20.640207+00:00",
       "source_database_sha256": "e3069c6281266c69a4eb4b8475f086c1afd8f0a2b2972a001adb02abe69646ee"
+    },
+    {
+      "through": "2026-11",
+      "generated_at": "2026-12-20T17:50:12.978661+00:00",
+      "source_database_sha256": "db3844d23703d7441bae112b1169d96492cd831db1840ef860cfb63fffc53d0d"
     }
   ]
 }

@@ -1,14 +1,14 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-19T06:26:00.241863+00:00",
+  "generated_at": "2026-12-20T17:50:45.940441+00:00",
   "policy_sha256": "8e45eea40dbfe178e583c66f0b1561415e7d1b5113c982f8b3a1874b5dcdece4",
   "model_requested": "jev-1.14.0",
   "threshold": 0.7,
   "evidence": "PDF full-text excerpts with preserved table layout; title and abstract",
-  "papers_classified": 9352,
-  "paper_model_pairs": 40778,
+  "papers_classified": 10305,
+  "paper_model_pairs": 45653,
   "complete": true,
-  "papers_scanned": 39512,
+  "papers_scanned": 41609,
   "monthly_population": {
     "2023-01": 332,
     "2023-02": 419,
@@ -55,79 +55,81 @@
     "2026-07": 1178,
     "2026-08": 1165,
     "2026-09": 2129,
-    "2026-10": 2188
+    "2026-10": 2188,
+    "2026-11": 2097
   },
   "execution_verification": {
     "policy_sha256": "ead457796cd5175f9019c401abf288561e6bd49360026a1b6cd6a7e5a1f0d094",
-    "papers": 4009,
+    "papers": 4575,
     "release_recheck_pending": 37,
     "source_counts": {
-      "component_only": 61,
-      "own_runs": 5541,
-      "unspecified": 2047,
-      "published_scores": 841
+      "component_only": 72,
+      "own_runs": 6376,
+      "unspecified": 2275,
+      "published_scores": 981
     },
     "usage": {
-      "input_tokens": 44276955,
-      "output_tokens": 442415
+      "input_tokens": 50910263,
+      "output_tokens": 506049
     }
   },
   "totals": [
     {
       "model_id": "pi05",
       "label": "π0.5",
-      "mentions": 2479,
-      "evaluations": 922,
+      "mentions": 3010,
+      "evaluations": 1173,
       "outcomes": {
-        "not_baseline": 915,
-        "beaten": 422,
-        "unclear": 369,
-        "uncertain_baseline": 642,
-        "no_proposed_method": 96,
-        "mixed": 34,
+        "not_baseline": 1048,
+        "beaten": 523,
+        "unclear": 480,
+        "uncertain_baseline": 789,
+        "no_proposed_method": 129,
+        "mixed": 40,
         "baseline_wins": 1
       }
     },
     {
       "model_id": "diffusion_policy",
       "label": "Diffusion Policy",
-      "mentions": 4510,
-      "evaluations": 617,
+      "mentions": 4928,
+      "evaluations": 674,
       "outcomes": {
-        "mixed": 24,
-        "not_baseline": 2607,
-        "uncertain_baseline": 1286,
-        "unclear": 257,
-        "beaten": 286,
-        "no_proposed_method": 50
+        "mixed": 25,
+        "not_baseline": 2882,
+        "uncertain_baseline": 1372,
+        "unclear": 276,
+        "beaten": 313,
+        "no_proposed_method": 60
       }
     },
     {
       "model_id": "pi0",
       "label": "π0",
-      "mentions": 3708,
-      "evaluations": 493,
+      "mentions": 4242,
+      "evaluations": 556,
       "outcomes": {
-        "not_baseline": 2489,
-        "uncertain_baseline": 726,
-        "unclear": 206,
-        "beaten": 226,
-        "no_proposed_method": 53,
+        "not_baseline": 2840,
+        "uncertain_baseline": 846,
+        "unclear": 228,
+        "beaten": 253,
+        "no_proposed_method": 66,
         "mixed": 6,
-        "tied": 2
+        "tied": 2,
+        "baseline_wins": 1
       }
     },
     {
       "model_id": "openvla",
       "label": "OpenVLA",
-      "mentions": 3389,
-      "evaluations": 313,
+      "mentions": 3876,
+      "evaluations": 336,
       "outcomes": {
-        "not_baseline": 2419,
-        "uncertain_baseline": 657,
-        "unclear": 120,
-        "beaten": 166,
-        "no_proposed_method": 25,
+        "not_baseline": 2787,
+        "uncertain_baseline": 753,
+        "unclear": 127,
+        "beaten": 175,
+        "no_proposed_method": 32,
         "mixed": 1,
         "baseline_wins": 1
       }
@@ -135,56 +137,72 @@
     {
       "model_id": "openvla_oft",
       "label": "OpenVLA-OFT",
-      "mentions": 756,
-      "evaluations": 215,
+      "mentions": 909,
+      "evaluations": 265,
       "outcomes": {
-        "not_baseline": 177,
-        "uncertain_baseline": 364,
-        "unclear": 81,
-        "beaten": 109,
-        "no_proposed_method": 24,
+        "not_baseline": 219,
+        "uncertain_baseline": 425,
+        "unclear": 102,
+        "beaten": 129,
+        "no_proposed_method": 33,
         "tied": 1
       }
     },
     {
       "model_id": "smolvla",
       "label": "SmolVLA",
-      "mentions": 644,
-      "evaluations": 193,
+      "mentions": 757,
+      "evaluations": 237,
       "outcomes": {
-        "not_baseline": 344,
-        "unclear": 86,
-        "uncertain_baseline": 107,
-        "no_proposed_method": 21,
-        "beaten": 84,
+        "not_baseline": 395,
+        "unclear": 106,
+        "uncertain_baseline": 125,
+        "no_proposed_method": 29,
+        "beaten": 98,
+        "mixed": 3,
+        "baseline_wins": 1
+      }
+    },
+    {
+      "model_id": "gr00t_n1_7",
+      "label": "GR00T N1.7",
+      "mentions": 287,
+      "evaluations": 151,
+      "outcomes": {
+        "uncertain_baseline": 89,
+        "not_baseline": 47,
+        "no_proposed_method": 35,
+        "unclear": 53,
+        "beaten": 60,
+        "baseline_wins": 1,
         "mixed": 2
       }
     },
     {
       "model_id": "gr00t_n1_5",
       "label": "GR00T N1.5",
-      "mentions": 257,
-      "evaluations": 111,
+      "mentions": 306,
+      "evaluations": 130,
       "outcomes": {
-        "uncertain_baseline": 86,
-        "unclear": 42,
-        "not_baseline": 60,
-        "beaten": 52,
-        "no_proposed_method": 15,
+        "uncertain_baseline": 99,
+        "unclear": 50,
+        "not_baseline": 77,
+        "beaten": 62,
+        "no_proposed_method": 16,
         "mixed": 2
       }
     },
     {
       "model_id": "act",
       "label": "ACT",
-      "mentions": 346,
-      "evaluations": 106,
+      "mentions": 366,
+      "evaluations": 116,
       "outcomes": {
-        "unclear": 48,
-        "uncertain_baseline": 131,
-        "no_proposed_method": 12,
-        "not_baseline": 109,
-        "beaten": 42,
+        "unclear": 52,
+        "uncertain_baseline": 136,
+        "no_proposed_method": 14,
+        "not_baseline": 114,
+        "beaten": 46,
         "mixed": 3,
         "baseline_wins": 1
       }
@@ -192,239 +210,250 @@
     {
       "model_id": "dp3",
       "label": "3D Diffusion Policy",
-      "mentions": 837,
-      "evaluations": 104,
+      "mentions": 889,
+      "evaluations": 109,
       "outcomes": {
-        "not_baseline": 481,
-        "uncertain_baseline": 252,
-        "beaten": 71,
-        "unclear": 29,
+        "not_baseline": 513,
+        "uncertain_baseline": 267,
+        "beaten": 73,
+        "unclear": 32,
         "mixed": 1,
         "no_proposed_method": 3
       }
     },
     {
-      "model_id": "gr00t_n1_7",
-      "label": "GR00T N1.7",
-      "mentions": 184,
-      "evaluations": 99,
-      "outcomes": {
-        "uncertain_baseline": 59,
-        "not_baseline": 26,
-        "no_proposed_method": 22,
-        "unclear": 35,
-        "beaten": 39,
-        "baseline_wins": 1,
-        "mixed": 2
-      }
-    },
-    {
       "model_id": "octo",
       "label": "Octo",
-      "mentions": 1214,
-      "evaluations": 83,
+      "mentions": 1334,
+      "evaluations": 87,
       "outcomes": {
-        "not_baseline": 939,
-        "unclear": 37,
-        "uncertain_baseline": 192,
-        "beaten": 36,
+        "not_baseline": 1039,
+        "unclear": 40,
+        "uncertain_baseline": 208,
+        "beaten": 37,
         "no_proposed_method": 10
       }
     },
     {
       "model_id": "gr00t_n1_6",
       "label": "GR00T N1.6",
-      "mentions": 195,
-      "evaluations": 71,
+      "mentions": 242,
+      "evaluations": 84,
       "outcomes": {
-        "no_proposed_method": 9,
-        "uncertain_baseline": 84,
-        "beaten": 33,
-        "not_baseline": 40,
-        "unclear": 27,
+        "no_proposed_method": 10,
+        "uncertain_baseline": 105,
+        "beaten": 36,
+        "not_baseline": 53,
+        "unclear": 36,
         "mixed": 2
       }
     },
     {
       "model_id": "xvla",
       "label": "X-VLA",
-      "mentions": 407,
-      "evaluations": 67,
+      "mentions": 513,
+      "evaluations": 83,
       "outcomes": {
-        "not_baseline": 175,
-        "no_proposed_method": 17,
-        "uncertain_baseline": 165,
-        "beaten": 24,
-        "unclear": 26
+        "not_baseline": 216,
+        "no_proposed_method": 23,
+        "uncertain_baseline": 214,
+        "beaten": 27,
+        "unclear": 33
       }
     },
     {
       "model_id": "rdt_1b",
       "label": "RDT-1B",
-      "mentions": 900,
-      "evaluations": 52,
+      "mentions": 977,
+      "evaluations": 53,
       "outcomes": {
-        "not_baseline": 739,
-        "uncertain_baseline": 109,
+        "not_baseline": 804,
+        "uncertain_baseline": 120,
         "unclear": 15,
         "no_proposed_method": 12,
-        "beaten": 24,
+        "beaten": 25,
         "mixed": 1
       }
     },
     {
       "model_id": "r3m",
       "label": "R3M",
-      "mentions": 799,
-      "evaluations": 46,
+      "mentions": 848,
+      "evaluations": 48,
       "outcomes": {
-        "not_baseline": 640,
-        "uncertain_baseline": 113,
-        "unclear": 12,
+        "not_baseline": 678,
+        "uncertain_baseline": 122,
+        "unclear": 13,
         "no_proposed_method": 5,
-        "beaten": 27,
+        "beaten": 28,
         "mixed": 2
+      }
+    },
+    {
+      "model_id": "molmoact2",
+      "label": "MolmoAct2",
+      "mentions": 143,
+      "evaluations": 43,
+      "outcomes": {
+        "uncertain_baseline": 31,
+        "not_baseline": 69,
+        "unclear": 17,
+        "no_proposed_method": 12,
+        "beaten": 13,
+        "mixed": 1
       }
     },
     {
       "model_id": "cogact",
       "label": "CogACT",
-      "mentions": 448,
-      "evaluations": 36,
+      "mentions": 493,
+      "evaluations": 39,
       "outcomes": {
-        "not_baseline": 327,
-        "uncertain_baseline": 85,
+        "not_baseline": 362,
+        "uncertain_baseline": 92,
         "unclear": 13,
         "beaten": 18,
-        "no_proposed_method": 5
+        "no_proposed_method": 8
       }
     },
     {
       "model_id": "gr00t_n1",
       "label": "GR00T N1",
-      "mentions": 1543,
-      "evaluations": 36,
+      "mentions": 1810,
+      "evaluations": 38,
       "outcomes": {
-        "not_baseline": 1296,
-        "uncertain_baseline": 211,
-        "beaten": 18,
-        "unclear": 15,
+        "not_baseline": 1533,
+        "uncertain_baseline": 239,
+        "beaten": 19,
+        "unclear": 16,
         "no_proposed_method": 3
       }
     },
     {
       "model_id": "internvla",
       "label": "InternVLA",
-      "mentions": 274,
-      "evaluations": 31,
+      "mentions": 319,
+      "evaluations": 37,
       "outcomes": {
-        "not_baseline": 155,
-        "uncertain_baseline": 88,
-        "unclear": 8,
-        "beaten": 16,
-        "no_proposed_method": 6,
-        "mixed": 1
-      }
-    },
-    {
-      "model_id": "molmoact2",
-      "label": "MolmoAct2",
-      "mentions": 103,
-      "evaluations": 29,
-      "outcomes": {
-        "uncertain_baseline": 24,
-        "not_baseline": 50,
+        "not_baseline": 175,
+        "uncertain_baseline": 107,
         "unclear": 10,
-        "no_proposed_method": 8,
-        "beaten": 10,
+        "beaten": 19,
+        "no_proposed_method": 7,
         "mixed": 1
       }
     },
     {
       "model_id": "vc1",
       "label": "VC-1",
-      "mentions": 104,
-      "evaluations": 28,
+      "mentions": 116,
+      "evaluations": 29,
       "outcomes": {
-        "unclear": 12,
-        "not_baseline": 36,
-        "uncertain_baseline": 40,
+        "unclear": 13,
+        "not_baseline": 40,
+        "uncertain_baseline": 47,
         "beaten": 15,
         "no_proposed_method": 1
       }
     },
     {
+      "model_id": "spatialvla",
+      "label": "SpatialVLA",
+      "mentions": 655,
+      "evaluations": 27,
+      "outcomes": {
+        "not_baseline": 392,
+        "unclear": 9,
+        "uncertain_baseline": 236,
+        "beaten": 13,
+        "no_proposed_method": 5
+      }
+    },
+    {
       "model_id": "pi0_fast",
       "label": "π0-FAST",
-      "mentions": 59,
+      "mentions": 65,
+      "evaluations": 26,
+      "outcomes": {
+        "unclear": 12,
+        "uncertain_baseline": 26,
+        "beaten": 10,
+        "not_baseline": 13,
+        "no_proposed_method": 4
+      }
+    },
+    {
+      "model_id": "lingbot_vla",
+      "label": "LingBot-VLA",
+      "mentions": 126,
       "evaluations": 23,
       "outcomes": {
-        "unclear": 10,
-        "uncertain_baseline": 25,
-        "beaten": 9,
-        "not_baseline": 11,
-        "no_proposed_method": 4
+        "unclear": 5,
+        "uncertain_baseline": 55,
+        "not_baseline": 48,
+        "beaten": 10,
+        "no_proposed_method": 8
       }
     },
     {
       "model_id": "rt1",
       "label": "RT-1",
-      "mentions": 2411,
+      "mentions": 2558,
       "evaluations": 23,
       "outcomes": {
-        "not_baseline": 2287,
+        "not_baseline": 2428,
         "beaten": 14,
-        "uncertain_baseline": 101,
+        "uncertain_baseline": 107,
         "no_proposed_method": 4,
         "unclear": 5
       }
     },
     {
-      "model_id": "spatialvla",
-      "label": "SpatialVLA",
-      "mentions": 588,
-      "evaluations": 23,
+      "model_id": "robobrain",
+      "label": "RoboBrain",
+      "mentions": 255,
+      "evaluations": 22,
       "outcomes": {
-        "not_baseline": 346,
+        "not_baseline": 156,
+        "uncertain_baseline": 77,
         "unclear": 8,
-        "uncertain_baseline": 219,
-        "beaten": 11,
-        "no_proposed_method": 4
+        "no_proposed_method": 8,
+        "beaten": 6
       }
     },
     {
       "model_id": "peract",
       "label": "PerAct",
-      "mentions": 678,
-      "evaluations": 19,
+      "mentions": 701,
+      "evaluations": 20,
       "outcomes": {
-        "not_baseline": 591,
-        "no_proposed_method": 2,
+        "not_baseline": 611,
+        "no_proposed_method": 3,
         "unclear": 6,
-        "uncertain_baseline": 68,
+        "uncertain_baseline": 70,
         "beaten": 11
       }
     },
     {
-      "model_id": "robobrain",
-      "label": "RoboBrain",
-      "mentions": 233,
+      "model_id": "gr00t_unspecified",
+      "label": "GR00T (version unspecified)",
+      "mentions": 760,
       "evaluations": 19,
       "outcomes": {
-        "not_baseline": 144,
-        "uncertain_baseline": 70,
-        "unclear": 6,
-        "no_proposed_method": 8,
-        "beaten": 5
+        "not_baseline": 599,
+        "uncertain_baseline": 142,
+        "unclear": 9,
+        "beaten": 9,
+        "no_proposed_method": 1
       }
     },
     {
       "model_id": "cliport",
       "label": "CLIPort",
-      "mentions": 604,
+      "mentions": 619,
       "evaluations": 18,
       "outcomes": {
-        "not_baseline": 536,
+        "not_baseline": 551,
         "beaten": 12,
         "uncertain_baseline": 50,
         "no_proposed_method": 2,
@@ -432,38 +461,26 @@
       }
     },
     {
-      "model_id": "lingbot_vla",
-      "label": "LingBot-VLA",
-      "mentions": 96,
-      "evaluations": 15,
+      "model_id": "xiaomi_robotics",
+      "label": "Xiaomi-Robotics-1",
+      "mentions": 171,
+      "evaluations": 18,
       "outcomes": {
-        "unclear": 2,
-        "uncertain_baseline": 42,
-        "not_baseline": 39,
-        "beaten": 6,
-        "no_proposed_method": 7
-      }
-    },
-    {
-      "model_id": "gr00t_unspecified",
-      "label": "GR00T (version unspecified)",
-      "mentions": 609,
-      "evaluations": 14,
-      "outcomes": {
-        "not_baseline": 479,
-        "uncertain_baseline": 116,
-        "unclear": 6,
-        "beaten": 8
+        "not_baseline": 110,
+        "unclear": 9,
+        "uncertain_baseline": 43,
+        "beaten": 7,
+        "no_proposed_method": 2
       }
     },
     {
       "model_id": "saycan",
       "label": "SayCan",
-      "mentions": 688,
+      "mentions": 742,
       "evaluations": 11,
       "outcomes": {
-        "not_baseline": 626,
-        "uncertain_baseline": 51,
+        "not_baseline": 677,
+        "uncertain_baseline": 54,
         "beaten": 10,
         "unclear": 1
       }
@@ -471,11 +488,11 @@
     {
       "model_id": "molmoact",
       "label": "MolmoAct",
-      "mentions": 255,
+      "mentions": 289,
       "evaluations": 10,
       "outcomes": {
-        "uncertain_baseline": 60,
-        "not_baseline": 185,
+        "uncertain_baseline": 74,
+        "not_baseline": 205,
         "unclear": 4,
         "no_proposed_method": 4,
         "beaten": 2
@@ -484,138 +501,137 @@
     {
       "model_id": "roboflamingo",
       "label": "RoboFlamingo",
-      "mentions": 174,
-      "evaluations": 9,
+      "mentions": 187,
+      "evaluations": 10,
       "outcomes": {
-        "not_baseline": 112,
+        "not_baseline": 120,
         "unclear": 3,
-        "uncertain_baseline": 53,
+        "uncertain_baseline": 57,
         "beaten": 5,
-        "no_proposed_method": 1
+        "no_proposed_method": 2
       }
     },
     {
       "model_id": "rt1_x",
       "label": "RT-1-X",
-      "mentions": 144,
+      "mentions": 149,
       "evaluations": 9,
       "outcomes": {
         "unclear": 4,
-        "not_baseline": 45,
-        "uncertain_baseline": 90,
+        "not_baseline": 49,
+        "uncertain_baseline": 91,
         "no_proposed_method": 2,
         "beaten": 3
       }
     },
     {
-      "model_id": "xiaomi_robotics",
-      "label": "Xiaomi-Robotics-1",
-      "mentions": 117,
+      "model_id": "lingbot_vla2",
+      "label": "LingBot-VLA 2.0",
+      "mentions": 32,
       "evaluations": 8,
       "outcomes": {
-        "not_baseline": 83,
-        "unclear": 4,
-        "uncertain_baseline": 26,
+        "uncertain_baseline": 10,
+        "not_baseline": 14,
         "beaten": 2,
-        "no_proposed_method": 2
+        "no_proposed_method": 2,
+        "unclear": 4
       }
     },
     {
       "model_id": "rt2",
       "label": "RT-2",
-      "mentions": 3416,
-      "evaluations": 7,
+      "mentions": 3740,
+      "evaluations": 8,
       "outcomes": {
-        "not_baseline": 3357,
+        "not_baseline": 3673,
         "unclear": 1,
-        "uncertain_baseline": 52,
-        "beaten": 6
+        "uncertain_baseline": 59,
+        "beaten": 7
       }
     },
     {
       "model_id": "ecot",
       "label": "ECoT",
-      "mentions": 506,
+      "mentions": 543,
       "evaluations": 6,
       "outcomes": {
-        "not_baseline": 469,
+        "not_baseline": 504,
         "unclear": 1,
         "beaten": 4,
-        "uncertain_baseline": 31,
+        "uncertain_baseline": 33,
         "mixed": 1
       }
     },
     {
       "model_id": "gemini_robotics_15",
       "label": "Gemini Robotics 1.5",
-      "mentions": 132,
+      "mentions": 159,
       "evaluations": 5,
       "outcomes": {
-        "not_baseline": 114,
+        "not_baseline": 139,
         "unclear": 2,
         "beaten": 2,
-        "uncertain_baseline": 13,
+        "uncertain_baseline": 15,
         "no_proposed_method": 1
       }
     },
     {
       "model_id": "lapa",
       "label": "LAPA",
-      "mentions": 354,
+      "mentions": 399,
       "evaluations": 5,
       "outcomes": {
-        "uncertain_baseline": 44,
-        "not_baseline": 305,
+        "uncertain_baseline": 56,
+        "not_baseline": 338,
         "unclear": 1,
         "beaten": 4
       }
     },
     {
-      "model_id": "lingbot_vla2",
-      "label": "LingBot-VLA 2.0",
-      "mentions": 19,
-      "evaluations": 5,
+      "model_id": "hpt",
+      "label": "HPT",
+      "mentions": 129,
+      "evaluations": 4,
       "outcomes": {
-        "uncertain_baseline": 6,
-        "not_baseline": 8,
+        "not_baseline": 117,
+        "uncertain_baseline": 8,
         "beaten": 2,
-        "no_proposed_method": 2,
-        "unclear": 1
+        "unclear": 2
       }
     },
     {
       "model_id": "pi06",
       "label": "π0.6",
-      "mentions": 370,
+      "mentions": 431,
       "evaluations": 4,
       "outcomes": {
-        "not_baseline": 357,
+        "not_baseline": 416,
         "beaten": 2,
         "unclear": 2,
-        "uncertain_baseline": 9
+        "uncertain_baseline": 11
       }
     },
     {
-      "model_id": "hpt",
-      "label": "HPT",
-      "mentions": 118,
-      "evaluations": 3,
+      "model_id": "qwen_vla",
+      "label": "Qwen-VLA",
+      "mentions": 87,
+      "evaluations": 4,
       "outcomes": {
-        "not_baseline": 107,
-        "uncertain_baseline": 8,
-        "beaten": 2,
-        "unclear": 1
+        "unclear": 1,
+        "beaten": 3,
+        "uncertain_baseline": 33,
+        "not_baseline": 50
       }
     },
     {
       "model_id": "rdt2",
       "label": "RDT2",
-      "mentions": 68,
-      "evaluations": 3,
+      "mentions": 77,
+      "evaluations": 4,
       "outcomes": {
-        "not_baseline": 63,
+        "not_baseline": 71,
         "unclear": 2,
-        "beaten": 1,
+        "beaten": 2,
         "uncertain_baseline": 2
       }
     },
@@ -631,69 +647,57 @@
       }
     },
     {
-      "model_id": "qwen_vla",
-      "label": "Qwen-VLA",
-      "mentions": 73,
-      "evaluations": 2,
-      "outcomes": {
-        "unclear": 1,
-        "beaten": 1,
-        "uncertain_baseline": 29,
-        "not_baseline": 42
-      }
-    },
-    {
       "model_id": "rt2_x",
       "label": "RT-2-X",
-      "mentions": 2363,
+      "mentions": 2537,
       "evaluations": 2,
       "outcomes": {
-        "not_baseline": 2307,
+        "not_baseline": 2479,
         "unclear": 1,
-        "uncertain_baseline": 54,
+        "uncertain_baseline": 56,
         "beaten": 1
       }
     },
     {
       "model_id": "tracevla",
       "label": "TraceVLA",
-      "mentions": 325,
+      "mentions": 350,
       "evaluations": 2,
       "outcomes": {
-        "not_baseline": 209,
+        "not_baseline": 228,
         "unclear": 2,
-        "uncertain_baseline": 114
+        "uncertain_baseline": 120
       }
     },
     {
       "model_id": "gr3",
       "label": "GR-3",
-      "mentions": 134,
+      "mentions": 142,
       "evaluations": 1,
       "outcomes": {
-        "not_baseline": 130,
+        "not_baseline": 137,
         "beaten": 1,
-        "uncertain_baseline": 3
+        "uncertain_baseline": 4
       }
     },
     {
       "model_id": "palm_e",
       "label": "PaLM-E",
-      "mentions": 1322,
+      "mentions": 1371,
       "evaluations": 1,
       "outcomes": {
-        "not_baseline": 1283,
-        "uncertain_baseline": 38,
+        "not_baseline": 1329,
+        "uncertain_baseline": 41,
         "beaten": 1
       }
     },
     {
       "model_id": "pi07",
       "label": "π0.7",
-      "mentions": 197,
+      "mentions": 240,
       "evaluations": 1,
       "outcomes": {
-        "not_baseline": 193,
+        "not_baseline": 236,
         "unclear": 1,
         "uncertain_baseline": 3
       }
@@ -701,21 +705,21 @@
     {
       "model_id": "tinyvla",
       "label": "TinyVLA",
-      "mentions": 386,
+      "mentions": 403,
       "evaluations": 1,
       "outcomes": {
-        "not_baseline": 361,
-        "uncertain_baseline": 24,
+        "not_baseline": 377,
+        "uncertain_baseline": 25,
         "no_proposed_method": 1
       }
     },
     {
       "model_id": "vla_3d",
       "label": "3D-VLA",
-      "mentions": 292,
+      "mentions": 308,
       "evaluations": 1,
       "outcomes": {
-        "not_baseline": 283,
+        "not_baseline": 299,
         "unclear": 1,
         "uncertain_baseline": 8
       }
@@ -723,11 +727,11 @@
     {
       "model_id": "gemini_robotics",
       "label": "Gemini Robotics",
-      "mentions": 622,
+      "mentions": 710,
       "evaluations": 0,
       "outcomes": {
-        "not_baseline": 551,
-        "uncertain_baseline": 71
+        "not_baseline": 623,
+        "uncertain_baseline": 87
       }
     },
     {
@@ -742,20 +746,20 @@
     {
       "model_id": "pi06_star",
       "label": "π*0.6",
-      "mentions": 34,
+      "mentions": 39,
       "evaluations": 0,
       "outcomes": {
-        "not_baseline": 33,
+        "not_baseline": 38,
         "uncertain_baseline": 1
       }
     },
     {
       "model_id": "rt_h",
       "label": "RT-H",
-      "mentions": 259,
+      "mentions": 279,
       "evaluations": 0,
       "outcomes": {
-        "not_baseline": 254,
+        "not_baseline": 274,
         "uncertain_baseline": 5
       }
     }
@@ -13928,6 +13932,544 @@
         "unclear": 9,
         "no_proposed_method": 3
       }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "act",
+      "evaluations": 10,
+      "outcomes": {
+        "uncertain_baseline": 5,
+        "no_proposed_method": 2,
+        "not_baseline": 5,
+        "beaten": 4,
+        "unclear": 4
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "cliport",
+      "evaluations": 0,
+      "outcomes": {
+        "not_baseline": 15
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "cogact",
+      "evaluations": 3,
+      "outcomes": {
+        "not_baseline": 35,
+        "no_proposed_method": 3,
+        "uncertain_baseline": 7
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "diffusion_policy",
+      "evaluations": 57,
+      "outcomes": {
+        "not_baseline": 275,
+        "beaten": 27,
+        "uncertain_baseline": 86,
+        "no_proposed_method": 10,
+        "unclear": 19,
+        "mixed": 1
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "dp3",
+      "evaluations": 5,
+      "outcomes": {
+        "uncertain_baseline": 15,
+        "unclear": 3,
+        "not_baseline": 32,
+        "beaten": 2
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "ecot",
+      "evaluations": 0,
+      "outcomes": {
+        "not_baseline": 35,
+        "uncertain_baseline": 2
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "gemini_robotics",
+      "evaluations": 0,
+      "outcomes": {
+        "not_baseline": 72,
+        "uncertain_baseline": 16
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "gemini_robotics_15",
+      "evaluations": 0,
+      "outcomes": {
+        "not_baseline": 25,
+        "uncertain_baseline": 2
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "gr00t_n1",
+      "evaluations": 2,
+      "outcomes": {
+        "not_baseline": 237,
+        "uncertain_baseline": 28,
+        "unclear": 1,
+        "beaten": 1
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "gr00t_n1_5",
+      "evaluations": 19,
+      "outcomes": {
+        "beaten": 10,
+        "uncertain_baseline": 13,
+        "not_baseline": 17,
+        "unclear": 8,
+        "no_proposed_method": 1
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "gr00t_n1_6",
+      "evaluations": 13,
+      "outcomes": {
+        "not_baseline": 13,
+        "unclear": 9,
+        "uncertain_baseline": 21,
+        "beaten": 3,
+        "no_proposed_method": 1
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "gr00t_n1_7",
+      "evaluations": 52,
+      "outcomes": {
+        "beaten": 21,
+        "no_proposed_method": 13,
+        "uncertain_baseline": 30,
+        "unclear": 18,
+        "not_baseline": 21
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "gr00t_unspecified",
+      "evaluations": 5,
+      "outcomes": {
+        "not_baseline": 120,
+        "uncertain_baseline": 26,
+        "beaten": 1,
+        "unclear": 3,
+        "no_proposed_method": 1
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "gr3",
+      "evaluations": 0,
+      "outcomes": {
+        "not_baseline": 7,
+        "uncertain_baseline": 1
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "hpt",
+      "evaluations": 1,
+      "outcomes": {
+        "not_baseline": 10,
+        "unclear": 1
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "internvla",
+      "evaluations": 6,
+      "outcomes": {
+        "not_baseline": 20,
+        "uncertain_baseline": 19,
+        "no_proposed_method": 1,
+        "beaten": 3,
+        "unclear": 2
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "lapa",
+      "evaluations": 0,
+      "outcomes": {
+        "not_baseline": 33,
+        "uncertain_baseline": 12
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "lingbot_vla",
+      "evaluations": 8,
+      "outcomes": {
+        "no_proposed_method": 1,
+        "uncertain_baseline": 13,
+        "not_baseline": 9,
+        "unclear": 3,
+        "beaten": 4
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "lingbot_vla2",
+      "evaluations": 3,
+      "outcomes": {
+        "not_baseline": 6,
+        "uncertain_baseline": 4,
+        "unclear": 3
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "molmoact",
+      "evaluations": 0,
+      "outcomes": {
+        "uncertain_baseline": 14,
+        "not_baseline": 20
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "molmoact2",
+      "evaluations": 14,
+      "outcomes": {
+        "no_proposed_method": 4,
+        "beaten": 3,
+        "not_baseline": 19,
+        "unclear": 7,
+        "uncertain_baseline": 7
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "octo",
+      "evaluations": 4,
+      "outcomes": {
+        "not_baseline": 100,
+        "uncertain_baseline": 16,
+        "beaten": 1,
+        "unclear": 3
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "openvla",
+      "evaluations": 23,
+      "outcomes": {
+        "not_baseline": 368,
+        "uncertain_baseline": 96,
+        "beaten": 9,
+        "unclear": 7,
+        "no_proposed_method": 7
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "openvla_oft",
+      "evaluations": 50,
+      "outcomes": {
+        "not_baseline": 42,
+        "uncertain_baseline": 61,
+        "unclear": 21,
+        "no_proposed_method": 9,
+        "beaten": 20
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "palm_e",
+      "evaluations": 0,
+      "outcomes": {
+        "not_baseline": 46,
+        "uncertain_baseline": 3
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "peract",
+      "evaluations": 1,
+      "outcomes": {
+        "not_baseline": 20,
+        "uncertain_baseline": 2,
+        "no_proposed_method": 1
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "pi0",
+      "evaluations": 63,
+      "outcomes": {
+        "not_baseline": 351,
+        "uncertain_baseline": 120,
+        "beaten": 27,
+        "unclear": 22,
+        "no_proposed_method": 13,
+        "baseline_wins": 1
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "pi05",
+      "evaluations": 251,
+      "outcomes": {
+        "beaten": 101,
+        "unclear": 111,
+        "uncertain_baseline": 147,
+        "not_baseline": 133,
+        "no_proposed_method": 33,
+        "mixed": 6
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "pi06",
+      "evaluations": 0,
+      "outcomes": {
+        "not_baseline": 59,
+        "uncertain_baseline": 2
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "pi06_star",
+      "evaluations": 0,
+      "outcomes": {
+        "not_baseline": 5
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "pi07",
+      "evaluations": 0,
+      "outcomes": {
+        "not_baseline": 43
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "pi0_fast",
+      "evaluations": 3,
+      "outcomes": {
+        "not_baseline": 2,
+        "beaten": 1,
+        "unclear": 2,
+        "uncertain_baseline": 1
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "qwen_vla",
+      "evaluations": 2,
+      "outcomes": {
+        "not_baseline": 8,
+        "beaten": 2,
+        "uncertain_baseline": 4
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "r3m",
+      "evaluations": 2,
+      "outcomes": {
+        "uncertain_baseline": 9,
+        "not_baseline": 38,
+        "beaten": 1,
+        "unclear": 1
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "rdt2",
+      "evaluations": 1,
+      "outcomes": {
+        "not_baseline": 8,
+        "beaten": 1
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "rdt_1b",
+      "evaluations": 1,
+      "outcomes": {
+        "not_baseline": 65,
+        "uncertain_baseline": 11,
+        "beaten": 1
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "robobrain",
+      "evaluations": 3,
+      "outcomes": {
+        "not_baseline": 12,
+        "unclear": 2,
+        "beaten": 1,
+        "uncertain_baseline": 7
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "roboflamingo",
+      "evaluations": 1,
+      "outcomes": {
+        "uncertain_baseline": 4,
+        "not_baseline": 8,
+        "no_proposed_method": 1
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "rt1",
+      "evaluations": 0,
+      "outcomes": {
+        "not_baseline": 141,
+        "uncertain_baseline": 6
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "rt1_x",
+      "evaluations": 0,
+      "outcomes": {
+        "uncertain_baseline": 1,
+        "not_baseline": 4
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "rt2",
+      "evaluations": 1,
+      "outcomes": {
+        "not_baseline": 316,
+        "uncertain_baseline": 7,
+        "beaten": 1
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "rt2_x",
+      "evaluations": 0,
+      "outcomes": {
+        "not_baseline": 172,
+        "uncertain_baseline": 2
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "rt_h",
+      "evaluations": 0,
+      "outcomes": {
+        "not_baseline": 20
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "saycan",
+      "evaluations": 0,
+      "outcomes": {
+        "not_baseline": 51,
+        "uncertain_baseline": 3
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "smolvla",
+      "evaluations": 44,
+      "outcomes": {
+        "beaten": 14,
+        "not_baseline": 51,
+        "uncertain_baseline": 18,
+        "no_proposed_method": 8,
+        "unclear": 20,
+        "mixed": 1,
+        "baseline_wins": 1
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "spatialvla",
+      "evaluations": 4,
+      "outcomes": {
+        "not_baseline": 46,
+        "beaten": 2,
+        "uncertain_baseline": 17,
+        "no_proposed_method": 1,
+        "unclear": 1
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "tinyvla",
+      "evaluations": 0,
+      "outcomes": {
+        "not_baseline": 16,
+        "uncertain_baseline": 1
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "tracevla",
+      "evaluations": 0,
+      "outcomes": {
+        "not_baseline": 19,
+        "uncertain_baseline": 6
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "vc1",
+      "evaluations": 1,
+      "outcomes": {
+        "uncertain_baseline": 7,
+        "not_baseline": 4,
+        "unclear": 1
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "vla_3d",
+      "evaluations": 0,
+      "outcomes": {
+        "not_baseline": 16
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "xiaomi_robotics",
+      "evaluations": 10,
+      "outcomes": {
+        "not_baseline": 27,
+        "beaten": 5,
+        "uncertain_baseline": 17,
+        "unclear": 5
+      }
+    },
+    {
+      "month": "2026-11",
+      "model_id": "xvla",
+      "evaluations": 16,
+      "outcomes": {
+        "not_baseline": 41,
+        "uncertain_baseline": 49,
+        "unclear": 7,
+        "beaten": 3,
+        "no_proposed_method": 6
+      }
     }
   ],
   "outcome_definitions": {
@@ -13940,8 +14482,8 @@
     "not_baseline": "The model is cited, discussed, used only as a backbone or component, or its performance is copied from another work without running it as an experimental comparator in this paper."
   },
   "usage": {
-    "input_tokens": 98244885,
-    "output_tokens": 4223951
+    "input_tokens": 110156887,
+    "output_tokens": 4731645
   },
   "source_audit": {
     "reviewer": "Codex agent source-text review; not a human review or independent replication",
@@ -13961,8 +14503,8 @@
     "Mixed results retain tradeoffs. Uncertain baseline roles are excluded from evaluation counts.",
     "Months use first submission; later revisions can discuss later model releases."
   ],
-  "source_database_sha256": "14b1bb188f9e791f1c452640571c1c6ce23667d7c3fce9a992825fffdb2af5de",
-  "through": "2026-10",
+  "source_database_sha256": "4ff5345228d97c4a7af25c6457e5418e7064400a83c39d1082d8903753c23eec",
+  "through": "2026-11",
   "snapshot_sources": [
     {
       "through": "2026-09",
@@ -13972,6 +14514,11 @@
     {
       "through": "2026-10",
       "generated_at": "2026-11-19T06:25:58.196996+00:00",
+      "source_database_sha256": null
+    },
+    {
+      "through": "2026-11",
+      "generated_at": "2026-12-20T17:50:43.916375+00:00",
       "source_database_sha256": null
     }
   ]
